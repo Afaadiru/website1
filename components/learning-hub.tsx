@@ -45,12 +45,20 @@ function Latex({ children }: { children: string }) {
   )
 }
 
+function calculateAccuracyPoints(correct: number, total: number, mode: "bank-soal" | "tryout") {
+  const wrong = Math.max(0, total - correct)
+  // Semakin sedikit salahnya, semakin besar poin yang diperoleh
+  const earned = mode === "tryout" ? 10 + correct * 3 : 5 + correct * 2
+  return { correct, wrong, earned }
+}
+
 export default function LearningHub({ section }: { section: Section }) {
   const { isOnline } = useNetworkStatus()
   const { dataSaver } = usePwaSettings()
   const { data: session, status: sessionStatus } = useSession()
   const { points, pendingPoints, isStoredLocallyOnly, awardedKeys, addPoints } = useUserPoints()
   const [pointNotice, setPointNotice] = useState<string | null>(null)
+  const [quizSummary, setQuizSummary] = useState<{ correct: number; wrong: number; earned: number } | null>(null)
 
   const [curriculum, setCurriculum] = useState<string>(curricula[0])
   const [level, setLevel] = useState<string>("X")
@@ -108,6 +116,19 @@ export default function LearningHub({ section }: { section: Section }) {
       setCompletedChapters(map)
     })
   }, [])
+
+  // Tambah +5 poin setiap mempelajari bab baru di Materi atau Diktat (unik per bab)
+  useEffect(() => {
+    if (section !== "materi" && section !== "diktat") return
+    const res = addPoints(5, `belajar:${courseId}:${chapter}`)
+    if (res.added) {
+      setPointNotice(
+        isOnline
+          ? `+5 poin belajar materi "${chapter}" ditambahkan!`
+          : `+5 poin belajar materi "${chapter}" (Poin tersimpan lokal)`
+      )
+    }
+  }, [section, courseId, chapter, addPoints, isOnline])
 
   // Simpan progres belajar otomatis ke IndexedDB (offline-first)
   useEffect(() => {
@@ -187,10 +208,15 @@ export default function LearningHub({ section }: { section: Section }) {
     })
     setCompletedChapters((prev) => ({ ...prev, [chapterKey]: true }))
 
-    // 2. Tambah +10 poin belajar untuk user
-    const ptsResult = addPoints(10, `tryout:${courseId}:${chapter}:${attemptId}`)
+    // 2. Tambah poin tryout: semakin sedikit salahnya semakin besar poinnya
+    const { wrong, earned } = calculateAccuracyPoints(score, questions.length, "tryout")
+    const ptsResult = addPoints(earned, `tryout:${courseId}:${chapter}:${attemptId}`)
     if (ptsResult.added) {
-      setPointNotice(isOnline ? "+10 poin belajar ditambahkan!" : "+10 poin ditambahkan (Poin tersimpan lokal)")
+      setPointNotice(
+        isOnline
+          ? `Tryout selesai! Benar ${score}/${questions.length} (Salah ${wrong}) → +${earned} poin belajar!`
+          : `Tryout selesai! Benar ${score}/${questions.length} (Salah ${wrong}) → +${earned} poin (Poin tersimpan lokal)`
+      )
     }
 
     // 3. Masukkan ke Outbox queue untuk dikirim ke server
@@ -203,16 +229,16 @@ export default function LearningHub({ section }: { section: Section }) {
     })
 
     if (!isOnline) {
-      setAttemptStatus(`Skor ${score}/20 tersimpan lokal. Akan otomatis dikirim saat online.`)
+      setAttemptStatus(`Skor ${score}/20 (Salah ${wrong}, +${earned} poin) tersimpan lokal. Akan otomatis dikirim saat online.`)
       return
     }
 
     setAttemptStatus("Menyimpan hasil tryout ke server…")
     const result = await flushOutbox()
     if (result.synced > 0) {
-      setAttemptStatus(`Hasil tersimpan & tersinkron: ${score}/20.`)
+      setAttemptStatus(`Hasil tersimpan & tersinkron: ${score}/20 (Salah ${wrong}) · +${earned} poin!`)
     } else {
-      setAttemptStatus(`Skor ${score}/20 tersimpan lokal (menunggu sinkronisasi server).`)
+      setAttemptStatus(`Skor ${score}/20 (Salah ${wrong}, +${earned} poin) tersimpan lokal (menunggu sinkronisasi server).`)
     }
   }
 
@@ -233,6 +259,7 @@ export default function LearningHub({ section }: { section: Section }) {
     setSelected(null)
     setChecked(false)
     setAnswers({})
+    setQuizSummary(null)
   }
   const changeCourse = (id: string) => {
     setCourseId(id)
@@ -241,6 +268,7 @@ export default function LearningHub({ section }: { section: Section }) {
     setSelected(null)
     setChecked(false)
     setAnswers({})
+    setQuizSummary(null)
   }
   const choose = (index: number) => {
     setSelected(index)
@@ -255,23 +283,37 @@ export default function LearningHub({ section }: { section: Section }) {
   }
 
   const leaderboardEntries = useMemo(() => {
-    const mockPeers = [
-      { id: "peer-1", name: "Raka Pratama", points: 140, isCurrentUser: false },
-      { id: "peer-2", name: "Siti Rahmawati", points: 120, isCurrentUser: false },
-      { id: "peer-3", name: "Budi Santoso", points: 90, isCurrentUser: false },
-      { id: "peer-4", name: "Nadia Putri", points: 70, isCurrentUser: false },
-      { id: "peer-5", name: "Dimas Wijaya", points: 50, isCurrentUser: false },
-      { id: "peer-6", name: "Aulia Zahra", points: 30, isCurrentUser: false },
+    if (sessionStatus !== "authenticated" || !session?.user) return []
+    const currentName = session.user.name || session.user.email || "Kamu"
+    const entries: { id: string; name: string; points: number; isCurrentUser: boolean }[] = [
+      {
+        id: "current-user",
+        name: currentName,
+        points,
+        isCurrentUser: true,
+      },
     ]
-    if (sessionStatus !== "authenticated" || !session?.user) return mockPeers
-    const currentUserEntry = {
-      id: "current-user",
-      name: session.user.name || session.user.email || "Kamu",
-      points,
-      isCurrentUser: true,
+
+    // Gabungkan data peserta asli dari server (tanpa nama template/dummy)
+    if (rankingReady && ranking.length > 0) {
+      const serverTotals = new Map<string, number>()
+      for (const item of ranking) {
+        if (!item.username || item.username === currentName) continue
+        const pts = 10 + item.score * 3
+        serverTotals.set(item.username, (serverTotals.get(item.username) ?? 0) + pts)
+      }
+      serverTotals.forEach((pts, username) => {
+        entries.push({
+          id: `server-${username}`,
+          name: username,
+          points: pts,
+          isCurrentUser: false,
+        })
+      })
     }
-    return [...mockPeers, currentUserEntry].sort((a, b) => b.points - a.points)
-  }, [points, session?.user, sessionStatus])
+
+    return entries.sort((a, b) => b.points - a.points)
+  }, [points, ranking, rankingReady, session?.user, sessionStatus])
 
   const timer = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`
   const title = {
@@ -308,9 +350,9 @@ export default function LearningHub({ section }: { section: Section }) {
             href="/materi"
             className="hub-start"
             onClick={() => {
-              const res = addPoints(10, `materi:${courseId}:${chapter}`)
+              const res = addPoints(5, `belajar:${courseId}:${chapter}`)
               if (res.added) {
-                setPointNotice(isOnline ? "+10 poin belajar!" : "+10 poin (Poin tersimpan lokal)")
+                setPointNotice(isOnline ? "+5 poin belajar!" : "+5 poin (Poin tersimpan lokal)")
               }
             }}
           >
@@ -457,31 +499,26 @@ export default function LearningHub({ section }: { section: Section }) {
                   <button
                     type="button"
                     className="hub-button subtle"
-                    disabled={awardedKeys.includes(`materi:${courseId}:${chapter}`)}
+                    disabled={awardedKeys.includes(`tamat:${courseId}:${chapter}`)}
                     onClick={() => {
-                      const res = addPoints(10, `materi:${courseId}:${chapter}`)
+                      const res = addPoints(15, `tamat:${courseId}:${chapter}`)
                       if (res.added) {
                         setCompletedChapters((prev) => ({ ...prev, [chapterKey]: true }))
-                        setPointNotice(isOnline ? "+10 poin belajar ditambahkan!" : "+10 poin ditambahkan (Poin tersimpan lokal)")
+                        setPointNotice(
+                          isOnline
+                            ? `Bab "${chapter}" ditamatkan! +15 poin belajar ditambahkan.`
+                            : `Bab "${chapter}" ditamatkan! +15 poin (Poin tersimpan lokal)`
+                        )
                       }
                     }}
                   >
                     <Award size={16} />
-                    {awardedKeys.includes(`materi:${courseId}:${chapter}`) ? "Bab selesai (+10 poin)" : "Tandai selesai (+10 poin)"}
+                    {awardedKeys.includes(`tamat:${courseId}:${chapter}`) ? "Materi tamat (+15 poin)" : "Tamatkan materi (+15 poin)"}
                   </button>
                   <Link href="/diktat" className="hub-button subtle">
                     Buka diktat <ArrowRight size={16} />
                   </Link>
-                  <Link
-                    href="/bank-soal"
-                    className="hub-button"
-                    onClick={() => {
-                      const res = addPoints(10, `materi:${courseId}:${chapter}`)
-                      if (res.added) {
-                        setPointNotice(isOnline ? "+10 poin belajar ditambahkan!" : "+10 poin ditambahkan (Poin tersimpan lokal)")
-                      }
-                    }}
-                  >
+                  <Link href="/bank-soal" className="hub-button">
                     Latihan bab <ArrowRight size={16} />
                   </Link>
                 </div>
@@ -571,6 +608,36 @@ export default function LearningHub({ section }: { section: Section }) {
                     </span>
                     <ArrowRight size={17} />
                   </a>
+                )}
+
+                <div className="hub-actions mt-4">
+                  <button
+                    type="button"
+                    className="hub-button subtle"
+                    disabled={awardedKeys.includes(`tamat:${courseId}:${chapter}`)}
+                    onClick={() => {
+                      const res = addPoints(15, `tamat:${courseId}:${chapter}`)
+                      if (res.added) {
+                        setCompletedChapters((prev) => ({ ...prev, [chapterKey]: true }))
+                        setPointNotice(
+                          isOnline
+                            ? `Bab "${chapter}" ditamatkan! +15 poin belajar ditambahkan.`
+                            : `Bab "${chapter}" ditamatkan! +15 poin (Poin tersimpan lokal)`
+                        )
+                      }
+                    }}
+                  >
+                    <Award size={16} />
+                    {awardedKeys.includes(`tamat:${courseId}:${chapter}`) ? "Materi tamat (+15 poin)" : "Tamatkan materi (+15 poin)"}
+                  </button>
+                  <Link href="/bank-soal" className="hub-button">
+                    Latihan bab <ArrowRight size={16} />
+                  </Link>
+                </div>
+                {pointNotice && (
+                  <p className="mt-2 text-xs font-medium text-emerald-300" role="status">
+                    {pointNotice}
+                  </p>
                 )}
               </>
             )}
@@ -667,15 +734,30 @@ export default function LearningHub({ section }: { section: Section }) {
                       ) : (
                         <button
                           className="hub-button"
+                          disabled={section === "bank-soal" && quizSummary !== null}
                           onClick={
                             section === "tryout"
                               ? finishTryout
                               : () => {
+                                  if (quizSummary) return
                                   setChecked(true)
-                                  const res = addPoints(10, `quiz:${courseId}:${chapter}`)
-                                  if (res.added) {
-                                    setPointNotice(isOnline ? "+10 poin latihan ditambahkan!" : "+10 poin (Poin tersimpan lokal)")
-                                  }
+                                  const correct = questions.reduce(
+                                    (sum, item, idx) => sum + (answers[idx] === item.answer ? 1 : 0),
+                                    0
+                                  )
+                                  const { wrong, earned } = calculateAccuracyPoints(
+                                    correct,
+                                    questions.length,
+                                    "bank-soal"
+                                  )
+                                  setQuizSummary({ correct, wrong, earned })
+                                  const sessionKey = `quiz:${courseId}:${chapter}:${Date.now()}`
+                                  addPoints(earned, sessionKey)
+                                  setPointNotice(
+                                    isOnline
+                                      ? `Latihan selesai! Benar ${correct}/${questions.length} (Salah ${wrong}) → +${earned} poin belajar!`
+                                      : `Latihan selesai! Benar ${correct}/${questions.length} (Salah ${wrong}) → +${earned} poin (Poin tersimpan lokal)`
+                                  )
                                 }
                           }
                         >
@@ -683,6 +765,32 @@ export default function LearningHub({ section }: { section: Section }) {
                         </button>
                       )}
                     </div>
+                    {section === "bank-soal" && quizSummary && (
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-700/60 bg-emerald-950/50 p-3 text-xs text-emerald-200">
+                        <span>
+                          Benar <b>{quizSummary.correct}/{questions.length}</b> · Salah <b>{quizSummary.wrong}</b> →{" "}
+                          <b>+{quizSummary.earned} poin belajar</b> (semakin sedikit salahnya, semakin besar poinnya)
+                        </span>
+                        <button
+                          type="button"
+                          className="hub-button subtle"
+                          onClick={() => {
+                            setAnswers({})
+                            setQuestionIndex(0)
+                            setSelected(null)
+                            setChecked(false)
+                            setQuizSummary(null)
+                          }}
+                        >
+                          Ulangi latihan
+                        </button>
+                      </div>
+                    )}
+                    {pointNotice && (
+                      <p className="mt-2 text-xs font-medium text-emerald-300" role="status">
+                        {pointNotice}
+                      </p>
+                    )}
                   </>
                 )}
               </>
@@ -773,25 +881,6 @@ export default function LearningHub({ section }: { section: Section }) {
                             </div>
                           ))}
                         </div>
-                      </div>
-                    )}
-
-                    {rankingReady && ranking.length > 0 && (
-                      <div className="ranking-table">
-                        <div className="ranking-head">
-                          <span>POSISI</span>
-                          <span>NAMA PENGGUNA (SERVER)</span>
-                          <span>NILAI TRYOUT</span>
-                        </div>
-                        {ranking.map((entry, i) => (
-                          <div className="ranking-row" key={`${entry.username}-${i}`}>
-                            <span>{String(i + 1).padStart(2, "0")}</span>
-                            <b>{entry.username}</b>
-                            <strong>
-                              {entry.score}/{entry.total}
-                            </strong>
-                          </div>
-                        ))}
                       </div>
                     )}
                   </>

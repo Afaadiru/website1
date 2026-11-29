@@ -56,7 +56,7 @@ function Navbar({ onModeChange }: { onModeChange: (mode: StudyMode) => void }) {
         </nav>
         <div className="nav__actions">
           <UserMenu className="nav__link" />
-          <a className="btn btn--primary" href="/materi" onClick={() => addPoints(10, "start:home")}>Mulai Belajar <Arrow /></a>
+          <a className="btn btn--primary" href="/materi" onClick={() => addPoints(5, "start:home")}>Mulai Belajar <Arrow /></a>
         </div>
         <button className="nav__toggle" type="button" aria-expanded={menuOpen} aria-label={menuOpen ? "Tutup menu" : "Buka menu"} onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}</button>
       </div>
