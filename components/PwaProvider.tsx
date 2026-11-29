@@ -1,6 +1,7 @@
 "use client"
 
 import { createContext, useContext, useEffect, useState } from "react"
+import { SessionProvider } from "next-auth/react"
 import { OfflineBanner } from "@/components/OfflineBanner"
 import { useNetworkStatus } from "@/hooks/useNetworkStatus"
 import { getMeta, setMeta } from "@/lib/db"
@@ -64,9 +65,11 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
   }, [isOnline])
 
   return (
-    <PwaContext.Provider value={{ dataSaver, setDataSaver }}>
-      <OfflineBanner dataSaver={dataSaver} onToggleDataSaver={setDataSaver} />
-      {children}
-    </PwaContext.Provider>
+    <SessionProvider refetchOnWindowFocus={false}>
+      <PwaContext.Provider value={{ dataSaver, setDataSaver }}>
+        <OfflineBanner dataSaver={dataSaver} onToggleDataSaver={setDataSaver} />
+        {children}
+      </PwaContext.Provider>
+    </SessionProvider>
   )
 }

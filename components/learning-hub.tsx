@@ -2,15 +2,18 @@
 
 import { useMemo, useState, useEffect } from "react"
 import Link from "next/link"
-import { BookOpen, FileText, GraduationCap, Trophy, Clock3, ArrowLeft, ArrowRight, Play, CheckCircle2 } from "lucide-react"
+import { useSession } from "next-auth/react"
+import { BookOpen, FileText, GraduationCap, Trophy, Clock3, ArrowLeft, ArrowRight, Play, CheckCircle2, Award } from "lucide-react"
 import { chaptersFor, courses, curricula, levels, makeQuestions } from "@/lib/catalog"
 import { getLesson } from "@/lib/learning-content"
 import { dbGet, dbGetAll, dbPut, type LocalAttemptRecord, type NoteRecord, type ProgressRecord } from "@/lib/db"
 import { enqueueOutbox, flushOutbox } from "@/lib/sync-queue"
 import { useNetworkStatus } from "@/hooks/useNetworkStatus"
+import { useUserPoints } from "@/hooks/useUserPoints"
 import { usePwaSettings } from "@/components/PwaProvider"
 import { DownloadButton } from "@/components/DownloadButton"
 import { SyncStatus } from "@/components/SyncStatus"
+import { UserMenu } from "@/components/UserMenu"
 import katex from "katex"
 
 type Section = "materi" | "diktat" | "bank-soal" | "tryout" | "ranking"
@@ -45,6 +48,9 @@ function Latex({ children }: { children: string }) {
 export default function LearningHub({ section }: { section: Section }) {
   const { isOnline } = useNetworkStatus()
   const { dataSaver } = usePwaSettings()
+  const { data: session, status: sessionStatus } = useSession()
+  const { points, pendingPoints, isStoredLocallyOnly, awardedKeys, addPoints } = useUserPoints()
+  const [pointNotice, setPointNotice] = useState<string | null>(null)
 
   const [curriculum, setCurriculum] = useState<string>(curricula[0])
   const [level, setLevel] = useState<string>("X")
@@ -181,7 +187,13 @@ export default function LearningHub({ section }: { section: Section }) {
     })
     setCompletedChapters((prev) => ({ ...prev, [chapterKey]: true }))
 
-    // 2. Masukkan ke Outbox queue untuk dikirim ke server
+    // 2. Tambah +10 poin belajar untuk user
+    const ptsResult = addPoints(10, `tryout:${courseId}:${chapter}:${attemptId}`)
+    if (ptsResult.added) {
+      setPointNotice(isOnline ? "+10 poin belajar ditambahkan!" : "+10 poin ditambahkan (Poin tersimpan lokal)")
+    }
+
+    // 3. Masukkan ke Outbox queue untuk dikirim ke server
     const payload = JSON.stringify({ score, durationSec, section: sectionLabel })
     await enqueueOutbox({
       url: "/api/attempts",
@@ -242,6 +254,25 @@ export default function LearningHub({ section }: { section: Section }) {
     setChecked(false)
   }
 
+  const leaderboardEntries = useMemo(() => {
+    const mockPeers = [
+      { id: "peer-1", name: "Raka Pratama", points: 140, isCurrentUser: false },
+      { id: "peer-2", name: "Siti Rahmawati", points: 120, isCurrentUser: false },
+      { id: "peer-3", name: "Budi Santoso", points: 90, isCurrentUser: false },
+      { id: "peer-4", name: "Nadia Putri", points: 70, isCurrentUser: false },
+      { id: "peer-5", name: "Dimas Wijaya", points: 50, isCurrentUser: false },
+      { id: "peer-6", name: "Aulia Zahra", points: 30, isCurrentUser: false },
+    ]
+    if (sessionStatus !== "authenticated" || !session?.user) return mockPeers
+    const currentUserEntry = {
+      id: "current-user",
+      name: session.user.name || session.user.email || "Kamu",
+      points,
+      isCurrentUser: true,
+    }
+    return [...mockPeers, currentUserEntry].sort((a, b) => b.points - a.points)
+  }, [points, session?.user, sessionStatus])
+
   const timer = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`
   const title = {
     materi: "Materi belajar",
@@ -272,14 +303,17 @@ export default function LearningHub({ section }: { section: Section }) {
         </nav>
         <div className="hub-nav-actions">
           <SyncStatus />
+          <UserMenu />
           <Link
-            href="/masuk"
-            className="hub-account"
-            title={!isOnline ? "Butuh internet untuk login baru (sesi lama tetap aktif)" : undefined}
+            href="/materi"
+            className="hub-start"
+            onClick={() => {
+              const res = addPoints(10, `materi:${courseId}:${chapter}`)
+              if (res.added) {
+                setPointNotice(isOnline ? "+10 poin belajar!" : "+10 poin (Poin tersimpan lokal)")
+              }
+            }}
           >
-            Masuk
-          </Link>
-          <Link href="/materi" className="hub-start">
             Mulai belajar <ArrowRight size={16} />
           </Link>
         </div>
@@ -420,13 +454,42 @@ export default function LearningHub({ section }: { section: Section }) {
                 </div>
 
                 <div className="hub-actions">
+                  <button
+                    type="button"
+                    className="hub-button subtle"
+                    disabled={awardedKeys.includes(`materi:${courseId}:${chapter}`)}
+                    onClick={() => {
+                      const res = addPoints(10, `materi:${courseId}:${chapter}`)
+                      if (res.added) {
+                        setCompletedChapters((prev) => ({ ...prev, [chapterKey]: true }))
+                        setPointNotice(isOnline ? "+10 poin belajar ditambahkan!" : "+10 poin ditambahkan (Poin tersimpan lokal)")
+                      }
+                    }}
+                  >
+                    <Award size={16} />
+                    {awardedKeys.includes(`materi:${courseId}:${chapter}`) ? "Bab selesai (+10 poin)" : "Tandai selesai (+10 poin)"}
+                  </button>
                   <Link href="/diktat" className="hub-button subtle">
                     Buka diktat <ArrowRight size={16} />
                   </Link>
-                  <Link href="/bank-soal" className="hub-button">
+                  <Link
+                    href="/bank-soal"
+                    className="hub-button"
+                    onClick={() => {
+                      const res = addPoints(10, `materi:${courseId}:${chapter}`)
+                      if (res.added) {
+                        setPointNotice(isOnline ? "+10 poin belajar ditambahkan!" : "+10 poin ditambahkan (Poin tersimpan lokal)")
+                      }
+                    }}
+                  >
                     Latihan bab <ArrowRight size={16} />
                   </Link>
                 </div>
+                {pointNotice && (
+                  <p className="mt-2 text-xs font-medium text-emerald-300" role="status">
+                    {pointNotice}
+                  </p>
+                )}
               </>
             )}
 
@@ -602,7 +665,20 @@ export default function LearningHub({ section }: { section: Section }) {
                           Berikutnya <ArrowRight size={16} />
                         </button>
                       ) : (
-                        <button className="hub-button" onClick={section === "tryout" ? finishTryout : () => setChecked(true)}>
+                        <button
+                          className="hub-button"
+                          onClick={
+                            section === "tryout"
+                              ? finishTryout
+                              : () => {
+                                  setChecked(true)
+                                  const res = addPoints(10, `quiz:${courseId}:${chapter}`)
+                                  if (res.added) {
+                                    setPointNotice(isOnline ? "+10 poin latihan ditambahkan!" : "+10 poin (Poin tersimpan lokal)")
+                                  }
+                                }
+                          }
+                        >
                           Selesai <CheckCircle2 size={16} />
                         </button>
                       )}
@@ -615,74 +691,110 @@ export default function LearningHub({ section }: { section: Section }) {
             {section === "ranking" && (
               <>
                 <div className="content-meta">
-                  PAPAN PERINGKAT & RIWAYAT LOKAL <i>·</i> SKOR TRYOUT
+                  PAPAN PERINGKAT <i>·</i> POIN BELAJAR
                 </div>
-                <h2>Belajar konsisten, maju bersama.</h2>
-
-                {localAttempts.length > 0 && (
-                  <div className="mb-6">
-                    <h3 className="mb-2 text-sm font-semibold text-slate-200">Riwayat Tryout Lokal (Tersedia Offline)</h3>
-                    <div className="ranking-table">
-                      <div className="ranking-head">
-                        <span>BAB</span>
-                        <span>STATUS SYNC</span>
-                        <span>NILAI</span>
-                      </div>
-                      {localAttempts.map((att) => (
-                        <div className="ranking-row" key={att.id}>
-                          <span className="truncate">{att.section}</span>
-                          <b>{att.synced ? "✓ Tersinkron" : "⏳ Tersimpan lokal"}</b>
-                          <strong>
-                            {att.score}/{att.total}
-                          </strong>
-                        </div>
-                      ))}
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="m-0">Belajar konsisten, maju bersama.</h2>
+                  {sessionStatus === "authenticated" && (
+                    <div className="inline-flex items-center gap-2">
+                      <span className="inline-flex items-center gap-1 rounded-md border border-emerald-700/60 bg-emerald-950/60 px-2.5 py-1 text-xs font-semibold text-emerald-300">
+                        <Award size={14} aria-hidden="true" />
+                        Poin kamu: {points}
+                      </span>
+                      {isStoredLocallyOnly && (
+                        <span className="rounded-md border border-amber-600/60 bg-amber-950/60 px-2 py-1 text-xs font-medium text-amber-200">
+                          Poin tersimpan lokal{pendingPoints > 0 ? ` (+${pendingPoints})` : ""}
+                        </span>
+                      )}
                     </div>
-                  </div>
-                )}
+                  )}
+                </div>
 
-                {rankingReady && ranking.length ? (
-                  <div className="ranking-table">
-                    <div className="ranking-head">
-                      <span>POSISI</span>
-                      <span>NAMA PENGGUNA</span>
-                      <span>NILAI</span>
-                    </div>
-                    {ranking.map((entry, i) => (
-                      <div className="ranking-row" key={`${entry.username}-${i}`}>
-                        <span>{String(i + 1).padStart(2, "0")}</span>
-                        <b>{entry.username}</b>
-                        <strong>
-                          {entry.score}/{entry.total}
-                        </strong>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
+                {sessionStatus !== "authenticated" ? (
                   <div className="empty-ranking">
                     <Trophy size={24} />
-                    <b>
-                      {!isOnline
-                        ? "Peringkat global butuh koneksi internet"
-                        : rankingReady
-                          ? "Belum ada hasil tryout tersimpan"
-                          : "Basis data belum tersedia"}
-                    </b>
-                    <span>
-                      {!isOnline
-                        ? "Riwayat tryout lokalmu tetap tersimpan di atas dan akan otomatis dikirim saat online."
-                        : rankingReady
-                          ? "Selesaikan tryout untuk mengisi peringkat."
-                          : "Tambahkan DATABASE_URL PostgreSQL untuk mengaktifkan peringkat global."}
-                    </span>
+                    <b>Silakan masuk untuk melihat peringkat</b>
+                    <span>Masuk dengan akun Google atau nama pengguna untuk melihat posisi poin belajarmu di papan peringkat.</span>
                     <Link
-                      href="/daftar"
+                      href="/masuk"
                       className="hub-button"
                       title={!isOnline ? "Butuh internet untuk fitur ini" : undefined}
                     >
-                      Buat akun <ArrowRight size={16} />
+                      Masuk sekarang <ArrowRight size={16} />
                     </Link>
                   </div>
+                ) : (
+                  <>
+                    <div className="ranking-table mb-6">
+                      <div className="ranking-head">
+                        <span>POSISI</span>
+                        <span>NAMA PELAJAR</span>
+                        <span>POIN</span>
+                      </div>
+                      {leaderboardEntries.map((entry, i) => (
+                        <div
+                          className={`ranking-row ${
+                            entry.isCurrentUser
+                              ? "!border-emerald-500/70 !bg-emerald-950/60 text-emerald-100"
+                              : ""
+                          }`}
+                          key={entry.id}
+                        >
+                          <span>{String(i + 1).padStart(2, "0")}</span>
+                          <b className="flex items-center gap-2">
+                            <span>{entry.name}</span>
+                            {entry.isCurrentUser && (
+                              <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold uppercase text-emerald-300">
+                                Kamu
+                              </span>
+                            )}
+                          </b>
+                          <strong>{entry.points} pts</strong>
+                        </div>
+                      ))}
+                    </div>
+
+                    {localAttempts.length > 0 && (
+                      <div className="mb-6">
+                        <h3 className="mb-2 text-sm font-semibold text-slate-200">Riwayat Tryout Lokal (Tersedia Offline)</h3>
+                        <div className="ranking-table">
+                          <div className="ranking-head">
+                            <span>BAB</span>
+                            <span>STATUS SYNC</span>
+                            <span>NILAI</span>
+                          </div>
+                          {localAttempts.map((att) => (
+                            <div className="ranking-row" key={att.id}>
+                              <span className="truncate">{att.section}</span>
+                              <b>{att.synced ? "✓ Tersinkron" : "⏳ Tersimpan lokal"}</b>
+                              <strong>
+                                {att.score}/{att.total}
+                              </strong>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {rankingReady && ranking.length > 0 && (
+                      <div className="ranking-table">
+                        <div className="ranking-head">
+                          <span>POSISI</span>
+                          <span>NAMA PENGGUNA (SERVER)</span>
+                          <span>NILAI TRYOUT</span>
+                        </div>
+                        {ranking.map((entry, i) => (
+                          <div className="ranking-row" key={`${entry.username}-${i}`}>
+                            <span>{String(i + 1).padStart(2, "0")}</span>
+                            <b>{entry.username}</b>
+                            <strong>
+                              {entry.score}/{entry.total}
+                            </strong>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </>
                 )}
               </>
             )}

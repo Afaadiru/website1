@@ -5,6 +5,8 @@ import { Menu, X } from "lucide-react"
 import katex from "katex";
 import FeaturesWithPanel from "@/components/ui/features-with-panel";
 import MotionFooter from "@/components/ui/motion-footer";
+import { UserMenu } from "@/components/UserMenu";
+import { useUserPoints } from "@/hooks/useUserPoints";
 
 type StudyMode = "materi" | "latihan" | "tryout"
 
@@ -36,6 +38,7 @@ function MathInline({ math }: { math: string }) {
 
 function Navbar({ onModeChange }: { onModeChange: (mode: StudyMode) => void }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { addPoints } = useUserPoints()
   return (
     <header className={`nav nav--centre${menuOpen ? " is-open" : ""}`}>
       <div className="wrap nav__bar">
@@ -52,7 +55,8 @@ function Navbar({ onModeChange }: { onModeChange: (mode: StudyMode) => void }) {
           <div className="nav__item"><a className="nav__link" href="/ranking" onClick={() => setMenuOpen(false)}>Peringkat</a></div>
         </nav>
         <div className="nav__actions">
-          <a className="btn btn--primary" href="/materi">Mulai Belajar <Arrow /></a>
+          <UserMenu className="nav__link" />
+          <a className="btn btn--primary" href="/materi" onClick={() => addPoints(10, "start:home")}>Mulai Belajar <Arrow /></a>
         </div>
         <button className="nav__toggle" type="button" aria-expanded={menuOpen} aria-label={menuOpen ? "Tutup menu" : "Buka menu"} onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}</button>
       </div>
