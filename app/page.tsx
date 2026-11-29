@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import katex from "katex";
 import FeaturesWithPanel from "@/components/ui/features-with-panel";
@@ -38,6 +39,8 @@ function MathInline({ math }: { math: string }) {
 
 function Navbar({ onModeChange }: { onModeChange: (mode: StudyMode) => void }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const pathname = usePathname()
+  const isHomePage = pathname === "/" || pathname === "/home"
   const { addPoints } = useUserPoints()
   return (
     <header className={`nav nav--centre${menuOpen ? " is-open" : ""}`}>
@@ -56,7 +59,11 @@ function Navbar({ onModeChange }: { onModeChange: (mode: StudyMode) => void }) {
         </nav>
         <div className="nav__actions">
           <UserMenu className="nav__link" />
-          <a className="btn btn--primary" href="/materi" onClick={() => addPoints(5, "start:home")}>Mulai Belajar <Arrow /></a>
+          {isHomePage && (
+            <a className="btn btn--primary" href="/materi" onClick={() => addPoints(5, "start:home")}>
+              Mulai Belajar <Arrow />
+            </a>
+          )}
         </div>
         <button className="nav__toggle" type="button" aria-expanded={menuOpen} aria-label={menuOpen ? "Tutup menu" : "Buka menu"} onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}</button>
       </div>

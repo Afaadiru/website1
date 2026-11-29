@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useEffect } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useSession } from "next-auth/react"
 import { BookOpen, FileText, GraduationCap, Trophy, Clock3, ArrowLeft, ArrowRight, Play, CheckCircle2, Award } from "lucide-react"
 import { chaptersFor, courses, curricula, levels, makeQuestions } from "@/lib/catalog"
@@ -53,6 +54,8 @@ function calculateAccuracyPoints(correct: number, total: number, mode: "bank-soa
 }
 
 export default function LearningHub({ section }: { section: Section }) {
+  const pathname = usePathname()
+  const isHomePage = pathname === "/" || pathname === "/home"
   const { isOnline } = useNetworkStatus()
   const { dataSaver } = usePwaSettings()
   const { data: session, status: sessionStatus } = useSession()
@@ -346,18 +349,20 @@ export default function LearningHub({ section }: { section: Section }) {
         <div className="hub-nav-actions">
           <SyncStatus />
           <UserMenu />
-          <Link
-            href="/materi"
-            className="hub-start"
-            onClick={() => {
-              const res = addPoints(5, `belajar:${courseId}:${chapter}`)
-              if (res.added) {
-                setPointNotice(isOnline ? "+5 poin belajar!" : "+5 poin (Poin tersimpan lokal)")
-              }
-            }}
-          >
-            Mulai belajar <ArrowRight size={16} />
-          </Link>
+          {isHomePage && (
+            <Link
+              href="/materi"
+              className="hub-start"
+              onClick={() => {
+                const res = addPoints(5, `belajar:${courseId}:${chapter}`)
+                if (res.added) {
+                  setPointNotice(isOnline ? "+5 poin belajar!" : "+5 poin (Poin tersimpan lokal)")
+                }
+              }}
+            >
+              Mulai belajar <ArrowRight size={16} />
+            </Link>
+          )}
         </div>
       </header>
 

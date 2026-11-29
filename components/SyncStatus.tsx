@@ -25,25 +25,25 @@ export function SyncStatus() {
   }
 
   return (
-    <div className="inline-flex flex-wrap items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/70 px-2.5 py-1.5 text-xs text-slate-200">
+    <div className="inline-flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-medium text-slate-700">
       {state === "syncing" ? (
         <>
-          <Loader2 size={14} className="animate-spin text-sky-400" aria-hidden="true" />
+          <Loader2 size={14} className="animate-spin text-sky-600" aria-hidden="true" />
           <span>Menyinkronkan... ({pendingCount})</span>
         </>
       ) : state === "error" ? (
         <>
-          <AlertTriangle size={14} className="text-rose-400" aria-hidden="true" />
+          <AlertTriangle size={14} className="text-red-600" aria-hidden="true" />
           <span title={lastError}>Gagal sync ({pendingCount} tertunda)</span>
         </>
       ) : state === "saved-local" || pendingCount > 0 ? (
         <>
-          <CloudOff size={14} className="text-amber-400" aria-hidden="true" />
+          <CloudOff size={14} className="text-amber-600" aria-hidden="true" />
           <span>Tersimpan lokal ({pendingCount} menunggu sinyal)</span>
         </>
       ) : (
         <>
-          <CheckCircle2 size={14} className="text-emerald-400" aria-hidden="true" />
+          <CheckCircle2 size={14} className="text-emerald-600" aria-hidden="true" />
           <span>Tersinkron</span>
         </>
       )}
@@ -54,7 +54,7 @@ export function SyncStatus() {
           onClick={handleRetry}
           disabled={!isOnline || state === "syncing"}
           title={!isOnline ? "Butuh internet untuk fitur ini" : "Sinkronkan ulang sekarang"}
-          className="inline-flex items-center gap-1 rounded border border-slate-600 bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <RefreshCw size={11} aria-hidden="true" />
           <span>{state === "syncing" ? "Proses" : "Sync"}</span>

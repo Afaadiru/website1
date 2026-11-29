@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { signOut, useSession } from "next-auth/react"
-import { ChevronDown, LogOut, Award } from "lucide-react"
+import { ChevronDown, LogOut, Award, Settings } from "lucide-react"
 import { useNetworkStatus } from "@/hooks/useNetworkStatus"
 import { useUserPoints } from "@/hooks/useUserPoints"
 
@@ -21,8 +21,15 @@ export function UserMenu({ className = "hub-account" }: { className?: string }) 
         setOpen(false)
       }
     }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false)
+    }
     document.addEventListener("mousedown", onDocClick)
-    return () => document.removeEventListener("mousedown", onDocClick)
+    document.addEventListener("keydown", onKeyDown)
+    return () => {
+      document.removeEventListener("mousedown", onDocClick)
+      document.removeEventListener("keydown", onKeyDown)
+    }
   }, [])
 
   if (status !== "authenticated" || !session?.user) {
@@ -52,42 +59,60 @@ export function UserMenu({ className = "hub-account" }: { className?: string }) 
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="inline-flex items-center gap-2 rounded-full border border-slate-600/70 bg-slate-900/80 py-1 pl-1.5 pr-2.5 text-xs font-medium text-slate-100 hover:border-slate-500"
+        className="inline-flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 shadow-sm transition hover:border-slate-300 hover:bg-slate-50"
       >
         {session.user.image && !imgFailed ? (
           <img
             src={session.user.image}
             alt={name}
-            width={24}
-            height={24}
+            width={32}
+            height={32}
             onError={() => setImgFailed(true)}
-            className="h-6 w-6 rounded-full object-cover"
+            className="h-8 w-8 shrink-0 rounded-full object-cover"
           />
         ) : (
-          <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-700 text-xs font-semibold text-white">
             {initials}
           </span>
         )}
-        <span className="max-w-[110px] truncate">{name}</span>
-        <ChevronDown size={13} aria-hidden="true" className="text-slate-400" />
+        <span className="max-w-[120px] truncate text-left md:max-w-[150px]">{name}</span>
+        <ChevronDown
+          size={15}
+          aria-hidden="true"
+          className={`shrink-0 text-slate-500 transition-transform ${open ? "rotate-180" : ""}`}
+        />
       </button>
 
       {open && (
         <div
           role="menu"
-          className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-slate-700 bg-slate-900 p-2 text-xs text-slate-200 shadow-xl"
+          className="absolute right-0 z-50 mt-2 w-64 rounded-lg border border-slate-200 bg-white p-1.5 text-sm text-slate-700 shadow-lg"
         >
-          <div className="border-b border-slate-800 px-2 py-2">
-            <div className="truncate font-semibold text-white">{name}</div>
+          {/* Header dropdown: Nama Lengkap, Email, dan Poin */}
+          <div className="px-3 py-2.5">
+            <div className="truncate font-semibold text-slate-900">{name}</div>
             {session.user.email && (
-              <div className="truncate text-[11px] text-slate-400">{session.user.email}</div>
+              <div className="mt-0.5 truncate text-xs text-slate-500">{session.user.email}</div>
             )}
-            <div className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-emerald-950/70 px-2 py-0.5 text-[11px] font-medium text-emerald-300">
-              <Award size={12} aria-hidden="true" />
+            <div className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700">
+              <Award size={13} aria-hidden="true" />
               <span>{points} Poin Belajar</span>
-              {pendingPoints > 0 && <span className="text-amber-300">(lokal)</span>}
+              {pendingPoints > 0 && <span className="text-amber-700">(tersimpan lokal)</span>}
             </div>
           </div>
+
+          <hr className="my-1 border-slate-200" />
+
+          {/* Body dropdown */}
+          <Link
+            href="/ranking"
+            role="menuitem"
+            onClick={() => setOpen(false)}
+            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-slate-700 transition hover:bg-slate-100"
+          >
+            <Settings size={15} aria-hidden="true" className="text-slate-500" />
+            <span>Peringkat &amp; Poin Saya</span>
+          </Link>
 
           <button
             type="button"
@@ -96,9 +121,9 @@ export function UserMenu({ className = "hub-account" }: { className?: string }) 
               setOpen(false)
               void signOut({ callbackUrl: "/masuk" })
             }}
-            className="mt-1 flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-xs font-medium text-rose-300 hover:bg-rose-950/50"
+            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium text-red-600 transition hover:bg-red-50"
           >
-            <LogOut size={14} aria-hidden="true" />
+            <LogOut size={15} aria-hidden="true" />
             <span>Keluar</span>
           </button>
         </div>
