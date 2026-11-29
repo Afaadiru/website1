@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from "next"
 import "katex/dist/katex.min.css"
 import "./globals.css"
+import { PwaProvider } from "@/components/PwaProvider"
 
 export const metadata: Metadata = {
   title: "Triks — Aplikasi persiapan ujian untuk pelajar",
   description:
     "Pelajari materi, kerjakan bank soal, ikuti tryout TKA, dan tinjau pembahasan dalam satu alur belajar.",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Triks",
+  },
   openGraph: {
     title: "Triks — Aplikasi persiapan ujian untuk pelajar",
     description:
@@ -26,14 +33,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <meta name="page-type" content="software" />
         <meta name="site-kind" content="software" />
-        <meta name="theme-color" content="#0f0f0f" />
+        <meta name="theme-color" content="#0f172a" />
+        <link rel="manifest" href="/manifest.json" />
+        <link rel="apple-touch-icon" href="/icons/icon-192.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet" />
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)" }} />
       </head>
       <body>
-        {children}
+        <PwaProvider>{children}</PwaProvider>
       </body>
     </html>
   )

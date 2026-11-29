@@ -2,7 +2,9 @@
 
 import { useState } from "react"
 import { Menu, X } from "lucide-react"
-import katex from "katex"
+import katex from "katex";
+import FeaturesWithPanel from "@/components/ui/features-with-panel";
+import MotionFooter from "@/components/ui/motion-footer";
 
 type StudyMode = "materi" | "latihan" | "tryout"
 
@@ -67,32 +69,32 @@ function PracticePreview({ mode, onModeChange }: { mode: StudyMode; onModeChange
       <div className="window-bar">
         <div className="window-dots" aria-hidden="true"><i /><i /><i /></div>
         <span>triks / ruang-belajar</span>
-        <span className="window-account">A</span>
+        <span className="window-account">Contoh</span>
       </div>
       <div className="study-layout">
         <aside className="study-sidebar" aria-label="Menu belajar">
           <a className="side-brand" href="#top"><span className="mark" data-mark="stack" aria-hidden="true" />Triks</a>
           <span className="side-label">Ruang belajar</span>
-          <a className="side-link side-link--active" href="#materi"><span className="side-symbol">01</span>Materi</a>
-          <a className="side-link" href="#latihan"><span className="side-symbol">02</span>Latihan</a>
-          <a className="side-link" href="#tryout"><span className="side-symbol">03</span>Tryout UTBK</a>
-          <a className="side-link" href="#pembahasan"><span className="side-symbol">04</span>Pembahasan</a>
+          <a className="side-link side-link--active" href="/materi"><span className="side-symbol">01</span>Materi</a>
+          <a className="side-link" href="/bank-soal"><span className="side-symbol">02</span>Latihan</a>
+          <a className="side-link" href="/tryout"><span className="side-symbol">03</span>Tryout</a>
+          <a className="side-link" href="/bank-soal"><span className="side-symbol">04</span>Pembahasan</a>
           <div className="sidebar-progress">
-            <span className="side-label">Topik berikutnya</span>
+            <span className="side-label">Contoh bab</span>
             <span className="progress-copy"><b>Persamaan linear</b></span>
           </div>
         </aside>
         <section className="study-main" aria-label="Materi dan latihan">
           <div className="study-topline">
             <div><span className="crumb">Persiapan ujian <span>/</span> Matematika</span><h2>Ruang belajar</h2></div>
-            <span className="study-date">Sesi belajar</span>
+            <span className="study-date">Contoh</span>
           </div>
           <div className="study-welcome">
-            <div><p className="study-kicker">Rencana belajar hari ini</p><h3>Mulai dari satu soal.</h3><p>Kerjakan satu langkah, lalu lanjutkan ke materi berikutnya.</p></div>
+            <div><p className="study-kicker">Pratinjau interaktif</p><h3>Materi, latihan, dan tryout.</h3><p>Contoh tampilan untuk satu topik matematika.</p></div>
           </div>
           <div className="study-tabs" role="group" aria-label="Mode belajar">
             {modeTabs.map((tab) => (
-              <button key={tab.id} id={tab.id === "materi" ? undefined : tab.id} className="study-tab" type="button" aria-pressed={mode === tab.id} onClick={() => { setAnswer(null); setChecked(false); onModeChange(tab.id) }}>
+              <button key={tab.id} className="study-tab" type="button" aria-pressed={mode === tab.id} onClick={() => { setAnswer(null); setChecked(false); onModeChange(tab.id) }}>
                 {tab.label}
               </button>
             ))}
@@ -100,15 +102,15 @@ function PracticePreview({ mode, onModeChange }: { mode: StudyMode; onModeChange
           <div className="exercise-panel" id="study-panel" aria-live="polite">
             {mode === "materi" ? (
               <div className="mode-content">
-                <div className="exercise-heading"><div><span className="exercise-label">Materi · Aljabar</span><h3>Persamaan linear</h3></div><span className="exercise-time">6 menit</span></div>
+                <div className="exercise-heading"><div><span className="exercise-label">Contoh materi · Aljabar</span><h3>Persamaan linear</h3></div></div>
                 <p className="lesson-line">Persamaan linear memiliki variabel berpangkat satu. Untuk mencari nilainya, lakukan operasi yang sama pada kedua sisi.</p>
                 <div className="math-example"><span>Contoh</span><MathInline math="3x + 5 = 20" /><span>Kurangi 5 di kedua sisi, lalu bagi dengan 3.</span></div>
               </div>
             ) : mode === "tryout" ? (
               <div className="mode-content">
-                <div className="exercise-heading"><div><span className="exercise-label">Tryout UTBK · Matematika</span><h3>Simulasi ujian</h3></div><span className="timer-chip"><span /> Batas waktu</span></div>
-                <p className="lesson-line">Selesaikan soal dalam batas waktu, lalu tinjau nilai dan pembahasan setiap jawaban.</p>
-                <div className="tryout-progress"><div className="tryout-progress__labels"><span>Urutan simulasi</span><b>Kerjakan → Tinjau hasil</b></div></div>
+                <div className="exercise-heading"><div><span className="exercise-label">Contoh tryout · Matematika</span><h3>Simulasi per bab</h3></div><span className="timer-chip"><span />30 menit</span></div>
+                <p className="lesson-line">Tryout per bab menampilkan satu soal di setiap layar dan memakai timer.</p>
+                <div className="tryout-progress"><div className="tryout-progress__labels"><span>Isi simulasi</span><b>20 soal · 30 menit</b></div></div>
               </div>
             ) : (
               <div className="mode-content">
@@ -138,25 +140,20 @@ function PracticePreview({ mode, onModeChange }: { mode: StudyMode; onModeChange
 
 function Hero({ mode, onModeChange }: { mode: StudyMode; onModeChange: (mode: StudyMode) => void }) {
   return (
-    <section className="hero hero--split" data-enter aria-labelledby="hero-title">
+    <section className="hero hero--split" aria-labelledby="hero-title">
       <div className="wrap">
         <div className="hero-text grid hero__grid">
           <div className="hero__text span-5">
-            <p className="hero__kicker"><span className="status-dot" />Platform persiapan ujian</p>
-            <h1 id="hero-title">Belajar terarah. Hadapi ujian lebih siap.</h1>
-            <p className="hero__lead">Pilih bab, pahami konsep, lalu uji pemahaman lewat latihan dan tryout bertimer.</p>
+            <p className="hero__kicker">Persiapan ujian SMA · Kelas X–XII</p>
+            <h1 id="hero-title">Belajar satu bab. Pahami sampai tuntas.</h1>
+            <p className="hero__lead">Baca materi, kerjakan soal per bab, lalu ukur kesiapan lewat tryout bertimer.</p>
             <div className="btn-row">
               <a className="btn btn--primary" href="/materi">Jelajahi materi <Arrow /></a>
               <a className="btn btn--secondary" href="#fitur">Lihat fitur <Arrow /></a>
             </div>
-            <dl className="hero-facts">
-              <div><dt>Modul belajar</dt><dd>5 bagian</dd></div>
-              <div><dt>Latihan</dt><dd>Ribuan soal</dd></div>
-              <div><dt>Simulasi</dt><dd>Tryout UTBK</dd></div>
-            </dl>
+            <p className="hero-subjects">Matematika <span>·</span> Bahasa Indonesia <span>·</span> Bahasa Inggris <span>·</span> UTBK-SNBT</p>
           </div>
-          <div className="hero__media span-6 start-7" data-visual role="group" aria-label="Antarmuka ruang belajar Triks">
-            <div className="hero-mesh" data-fx="fluted-glass" data-fx-seed="328db722" aria-hidden="true" />
+          <div className="hero__media span-6 start-7" role="group" aria-label="Pratinjau interaktif ruang belajar Triks">
             <PracticePreview mode={mode} onModeChange={onModeChange} />
           </div>
         </div>
@@ -167,80 +164,16 @@ function Hero({ mode, onModeChange }: { mode: StudyMode; onModeChange: (mode: St
 
 function LearningMoment() {
   return (
-    <section className="section statement-section" id="materi" data-moment="letters-assemble" aria-labelledby="moment-title">
+    <section className="section statement-section" id="alur-belajar" aria-labelledby="moment-title">
       <div className="wrap">
-        <h2 className="mo-la__type" id="moment-title">Pahami setiap langkah</h2>
-        <p className="section-index">01 / Cara belajar</p>
+        <p className="section-index">01 / Cara Belajar</p>
+        <h2 className="mo-la__type" id="moment-title">Dari konsep ke latihan, lalu ke simulasi.</h2>
         <div className="moment-bottom">
-          <p className="mo-la__sub">Mulai dari materi, lanjutkan dengan latihan, lalu ukur kesiapan lewat tryout dan pembahasan.</p>
-          <a className="link" href="#fitur">Lihat alur belajar <Arrow /></a>
+          <p className="mo-la__sub">Pilih satu bab. Pelajari konsepnya, kerjakan soalnya, dan tinjau jawabanmu secara bertahap.</p>
+          <a className="link" href="/materi">Buka ruang materi <Arrow /></a>
         </div>
       </div>
     </section>
-  )
-}
-
-const features = [
-  { id: "01", title: "Materi belajar", text: "Ringkasan topik yang membantu kamu mulai dari konsep dasarnya.", target: "materi", tag: "Pahami konsep" },
-  { id: "02", title: "Bank soal", text: "Latihan soal berdasarkan topik dan tingkat kesulitan.", target: "latihan", tag: "Asah kemampuan" },
-  { id: "03", title: "Tryout UTBK", text: "Simulasi per bab dengan timer dan pembahasan setelah selesai.", target: "tryout", tag: "Ukur kesiapan" },
-  { id: "04", title: "Pembahasan", text: "Ikuti langkah penyelesaian agar kamu tahu cara mendapatkan jawaban.", target: "pembahasan", tag: "Tinjau jawaban" },
-  { id: "05", title: "Diktat ringkas", text: "Catatan konsep dan video pencarian untuk setiap bab.", target: "materi", tag: "Ulangi materi" },
-  { id: "06", title: "Peringkat", text: "Lihat hasil tryout yang tersimpan bersama peserta lain.", target: "fitur", tag: "Lihat progres" },
-]
-
-function Features() {
-  return (
-    <section className="section g2 g2m features-section" id="fitur" aria-labelledby="features-title">
-      <div className="wrap">
-        <div className="section-head section-head--split">
-          <div><h2 id="features-title">Belajar, berlatih, dan ukur progres</h2><p className="section-index">02 / Isi platform</p></div>
-          <p>Belajar tidak berhenti setelah membaca materi. Lanjutkan ke soal, simulasi, lalu lihat pembahasan untuk setiap langkah.</p>
-        </div>
-        <div className="features-layout">
-          <div className="feature-list">
-            {features.map((feature) => (
-              <a className="feature-row" href={`#${feature.target}`} key={feature.id}>
-                <span className="feature-num">{feature.id}</span>
-                <span className="feature-copy"><strong>{feature.title}</strong><span>{feature.text}</span></span>
-                <span className="feature-tag">{feature.tag}</span>
-                <Arrow />
-              </a>
-            ))}
-          </div>
-          <div className="explanation-window" id="pembahasan" role="group" aria-label="Tampilan pembahasan soal">
-            <div className="explanation-top"><span className="exercise-label">Pembahasan · Matematika</span><span className="solved-state"><i /> Selesai</span></div>
-            <h3><MathInline math="3x + 5 = 20" /></h3>
-            <div className="solution-step"><span>01</span><p>Kurangi 5 dari kedua sisi.</p><b><MathInline math="3x = 15" /></b></div>
-            <div className="solution-step"><span>02</span><p>Bagi kedua sisi dengan 3.</p><b><MathInline math="x = 5" /></b></div>
-            <div className="solution-result"><span>Jawaban</span><strong><MathInline math="x = 5" /></strong></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Closing() {
-  return (
-    <footer className="footer closing footer--dark g2m" id="close" aria-labelledby="close-title">
-      <div className="wrap">
-        <div className="closing__cta close--type">
-          <div><h2 id="close-title">Siapkan ujian berikutnya dengan Triks.</h2><p className="section-index">Mulai dari satu soal</p></div>
-          <a className="btn btn--primary btn--xl" href="#latihan">Mulai Belajar <Arrow /></a>
-        </div>
-        <div className="closing__links">
-          <div className="footer-brand-block">
-            <a className="nav__logo" href="#top"><span className="mark" data-mark="stack" aria-hidden="true" />Triks</a>
-            <p>Platform persiapan ujian untuk pelajar.</p>
-          </div>
-          <nav className="footer-nav" aria-label="Navigasi footer">
-            <a href="/materi">Materi</a><a href="/diktat">Diktat</a><a href="/bank-soal">Bank soal</a><a href="/tryout">Tryout UTBK</a><a href="/ranking">Peringkat</a>
-          </nav>
-          <div className="footer-legal"><span>© 2026 Triks</span><span>Platform belajar untuk persiapan ujian</span></div>
-        </div>
-      </div>
-    </footer>
   )
 }
 
@@ -248,14 +181,16 @@ export default function HomePage() {
   const [mode, setMode] = useState<StudyMode>("latihan")
 
   return (
-    <>
+    <div className="home-page">
       <Navbar onModeChange={setMode} />
       <main id="top">
         <Hero mode={mode} onModeChange={setMode} />
         <LearningMoment />
-        <Features />
+        <section className="section features-unified-section" id="fitur" aria-labelledby="features-title">
+          <FeaturesWithPanel />
+        </section>
       </main>
-      <Closing />
-    </>
+      <MotionFooter />
+    </div>
   )
 }

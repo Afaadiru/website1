@@ -1,0 +1,60 @@
+{
+ "start": "2026-11-14T14:01:51.217Z",
+ "round": 0,
+ "idle": 0,
+ "errors": 2,
+ "status": "error",
+ "history": [
+  {
+   "at": "2026-11-14T14:19:28.540Z",
+   "mode": "manual",
+   "status": "error",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-19T01:01:05.317Z",
+   "mode": "manual",
+   "status": "error",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "url": "http://localhost:3000/",
+  "root": null,
+  "kind": "software",
+  "category": "exam preparation platform",
+  "primary": "Mulai Belajar",
+  "rounds": 3,
+  "start": "2026-11-14T14:01:51.217Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "fp": "f8fe6bc4f9ff9f23",
+ "page": "http://localhost:3000/",
+ "found": {
+  "fails": [],
+  "warns": [],
+  "crashed": [
+   "the copy (the page showed no <main>, <section> or <h1> to lint)",
+   "consistency.mjs gave no report (exit 2)",
+   "check.mjs could not run (exit 2)"
+  ],
+  "seconds": {
+   "consistency": 0,
+   "layout": 0
+  }
+ },
+ "open": [],
+ "waived": [],
+ "warnCount": 0,
+ "note": "the copy (the page showed no <main>, <section> or <h1> to lint); consistency.mjs gave no report (exit 2); check.mjs could not run (exit 2)",
+ "at": "2026-11-19T01:01:05.317Z"
+}

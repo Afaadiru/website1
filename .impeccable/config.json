@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "helvetica",
+        "createdAt": "2026-11-18T15:50:00.673Z",
+        "reason": "Codex selected Helvetica for the intentionally Swiss homepage typography; retained for visual consistency with the chosen design direction."
+      }
+    ]
+  }
+}

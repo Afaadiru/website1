@@ -1,2 +1,49 @@
+"use client"
+
 import Link from "next/link"
-export default function Page() { return <main className="auth-page"><Link href="/" className="hub-brand"><span className="hub-mark">t</span>triks</Link><section><span className="hub-eyebrow">AKUN TRIKS</span><h1>Buat akun belajar</h1><p>Pendaftaran akun tersedia setelah basis data diatur untuk deployment.</p><form action="/api/auth/register" method="post"><label>Nama pengguna<input name="username" autoComplete="username" required minLength={3}/></label><label>Kata sandi<input name="password" type="password" autoComplete="new-password" required minLength={8}/></label><button className="hub-button">Buat akun</button></form><p>Sudah punya akun? <Link href="/masuk">Masuk</Link></p></section></main> }
+import { useNetworkStatus } from "@/hooks/useNetworkStatus"
+
+export default function Page() {
+  const { isOnline } = useNetworkStatus()
+
+  return (
+    <main className="auth-page">
+      <Link href="/" className="hub-brand">
+        <span className="hub-mark">t</span>triks
+      </Link>
+      <section>
+        <span className="hub-eyebrow">AKUN TRIKS</span>
+        <h1>Buat akun belajar</h1>
+        <p>
+          {isOnline
+            ? "Pendaftaran akun tersedia setelah basis data diatur untuk deployment."
+            : "Registrasi akun baru membutuhkan koneksi internet. Kamu tetap bisa belajar materi dan kuis secara offline."}
+        </p>
+        <form action="/api/auth/register" method="post">
+          <label>
+            Nama pengguna
+            <input name="username" autoComplete="username" required minLength={3} disabled={!isOnline} />
+          </label>
+          <label>
+            Kata sandi
+            <input name="password" type="password" autoComplete="new-password" required minLength={8} disabled={!isOnline} />
+          </label>
+          <button
+            className="hub-button"
+            disabled={!isOnline}
+            title={!isOnline ? "Butuh internet untuk fitur ini" : undefined}
+          >
+            Buat akun
+          </button>
+        </form>
+        <p>
+          Sudah punya akun?{" "}
+          <Link href="/masuk" title={!isOnline ? "Butuh internet untuk fitur ini" : undefined}>
+            Masuk
+          </Link>{" "}
+          · <Link href="/materi">Lanjut belajar offline</Link>
+        </p>
+      </section>
+    </main>
+  )
+}

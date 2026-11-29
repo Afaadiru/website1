@@ -1,0 +1,11 @@
+{
+ "page": null,
+ "url": "http://localhost:3000/",
+ "root": null,
+ "kind": "software",
+ "category": "exam preparation platform",
+ "primary": "Mulai Belajar",
+ "rounds": 3,
+ "start": "2026-11-14T14:01:51.217Z",
+ "by": "gate.mjs --start"
+}
