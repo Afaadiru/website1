@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { signIn } from "next-auth/react"
 import { useNetworkStatus } from "@/hooks/useNetworkStatus"
 
 function GoogleIcon() {
@@ -52,6 +51,7 @@ export default function Page() {
     setErrorMsg(null)
     setGoogleLoading(true)
     try {
+      const { signIn } = await import("next-auth/react")
       const res = await signIn("google", { callbackUrl: "/materi", redirect: true })
       if (res?.error) {
         setErrorMsg("Gagal login, periksa koneksi internet Anda.")
