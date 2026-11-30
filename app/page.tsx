@@ -310,7 +310,7 @@ function HowItWorks({ reduceMotion }: { reduceMotion: boolean }) {
 
         <Reveal className="study-step-note" distance={20} threshold={0.1} reduceMotion={reduceMotion}>
           <span className="study-step-note__dot" aria-hidden="true" />
-          Semua progres tersimpan lokal lebih dulu — belajar tetap jalan saat sinyal putus, lalu tersinkron otomatis.
+          Semua progres tersimpan lokal lebih dulu: belajar tetap jalan saat sinyal putus, lalu tersinkron otomatis.
         </Reveal>
       </div>
     </section>

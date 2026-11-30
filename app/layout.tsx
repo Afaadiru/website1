@@ -5,7 +5,7 @@ import { PwaProvider } from "@/components/PwaProvider"
 import { ThemeProvider } from "@/components/ThemeProvider"
 
 export const metadata: Metadata = {
-  title: "Triks — Aplikasi persiapan ujian untuk pelajar",
+  title: "Triks: Aplikasi persiapan ujian untuk pelajar",
   description:
     "Pelajari materi, kerjakan bank soal, ikuti tryout TKA, dan tinjau pembahasan dalam satu alur belajar.",
   manifest: "/manifest.json",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: "Triks",
   },
   openGraph: {
-    title: "Triks — Aplikasi persiapan ujian untuk pelajar",
+    title: "Triks: Aplikasi persiapan ujian untuk pelajar",
     description:
       "Materi, latihan, tryout TKA, dan pembahasan untuk persiapan ujian.",
     type: "website",

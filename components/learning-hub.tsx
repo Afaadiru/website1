@@ -391,7 +391,7 @@ export default function LearningHub({ section }: { section: Section }) {
 
       <main className="hub-main">
         <div className="hub-eyebrow">
-          RUANG BELAJAR <span>·</span> {isUtbk ? "PERSIAPAN UTBK-SNBT" : `KELAS ${level}`}
+          RUANG BELAJAR <span>·</span> {isUtbk ? "PERSIAPAN UTBK–SNBT" : `KELAS ${level}`}
         </div>
         <h1>{title}</h1>
         <p className="hub-lead">
@@ -471,7 +471,7 @@ export default function LearningHub({ section }: { section: Section }) {
               })}
               <p className="curriculum-note">
                 {isUtbk
-                  ? "Topik persiapan mengikuti subtes UTBK-SNBT; lihat kerangka resmi untuk cakupan terbaru."
+                  ? "Topik persiapan mengikuti subtes UTBK–SNBT; lihat kerangka resmi untuk cakupan terbaru."
                   : "Capaian Kurikulum Merdeka ditetapkan per fase. Urutan dan kedalaman topik dapat berbeda mengikuti ATP sekolah."}
               </p>
             </aside>
@@ -484,7 +484,7 @@ export default function LearningHub({ section }: { section: Section }) {
             {section === "materi" && (
               <>
                 <div className="content-meta">
-                  {curriculum} <i>·</i> {isUtbk ? "UTBK-SNBT" : `Kelas ${level}`} <i>·</i> {course.name}
+                  {curriculum} <i>·</i> {isUtbk ? "UTBK–SNBT" : `Kelas ${level}`} <i>·</i> {course.name}
                 </div>
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <h2 className="m-0">{chapter}</h2>
@@ -623,7 +623,7 @@ export default function LearningHub({ section }: { section: Section }) {
                       <b>Video penjelasan di YouTube (Butuh internet)</b>
                       <small>
                         {!isOnline
-                          ? "Butuh internet untuk fitur ini — gunakan materi & diktat offline."
+                          ? "Butuh internet untuk fitur ini; gunakan materi & diktat offline."
                           : "Mode Hemat Kuota aktif. Matikan Hemat Kuota di banner atas untuk membuka video."}
                       </small>
                     </span>
@@ -643,7 +643,7 @@ export default function LearningHub({ section }: { section: Section }) {
                     <span>
                       <b>Video penjelasan di YouTube</b>
                       <small>
-                        Kata kunci pencarian: {chapter} · {course.name} · {isUtbk ? "UTBK-SNBT" : `kelas ${level}`}
+                        Kata kunci pencarian: {chapter} · {course.name} · {isUtbk ? "UTBK–SNBT" : `kelas ${level}`}
                       </small>
                     </span>
                     <ArrowRight size={17} />

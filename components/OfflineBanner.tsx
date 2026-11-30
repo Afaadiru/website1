@@ -62,16 +62,16 @@ export function OfflineBanner({
     : "belum tercatat"
 
   const message = !isOnline
-    ? `Mode Offline — progres disimpan lokal & otomatis tersinkron saat online (online terakhir: ${lastTimeText})`
+    ? `Mode Offline: progres disimpan lokal & otomatis tersinkron saat online (online terakhir: ${lastTimeText})`
     : state === "error"
-      ? `Gagal menyinkronkan ${pendingCount} data — akan dicoba lagi otomatis`
+      ? `Gagal menyinkronkan ${pendingCount} data; akan dicoba lagi otomatis`
       : isSyncingSlow
-        ? "Koneksi lambat — sedang menyinkronkan data…"
+        ? "Koneksi lambat, sedang menyinkronkan data…"
         : reconnectedToast && pendingCount > 0
           ? "Koneksi kembali! Menyinkronkan data…"
           : isSlow
-            ? `Koneksi lambat (${effectiveType !== "unknown" ? effectiveType.toUpperCase() : "2G/3G"}) — prioritas cache lokal aktif`
-            : "Mode Hemat Kuota aktif — gambar/video besar tidak dimuat otomatis"
+            ? `Koneksi lambat (${effectiveType !== "unknown" ? effectiveType.toUpperCase() : "2G/3G"}): prioritas cache lokal aktif`
+            : "Mode Hemat Kuota aktif: gambar/video besar tidak dimuat otomatis"
 
   return (
     <div

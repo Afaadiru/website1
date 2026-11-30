@@ -9,14 +9,14 @@ export type LearningLesson = {
 
 const curriculumSources = {
   Merdeka: {
-    mtk: { label: "Buku teks dan panduan kurikulum — SIBI Kemendikdasmen", href: "https://buku.kemendikdasmen.go.id/katalog" },
-    bindo: { label: "CP Bahasa Indonesia SMA/MA — BSKAP", href: "https://kurikulum.kemdikbud.go.id/file/cp/dasmen/8.%20CP%20Bahasa%20Indonesia.pdf" },
-    bing: { label: "Katalog buku Bahasa Inggris — SIBI", href: "https://buku.kemendikdasmen.go.id/katalog" },
-    utbk: { label: "Kerangka UTBK-SNBT 2026 — SNPMB", href: "https://snpmb.id/fr/" },
+    mtk: { label: "Buku teks dan panduan kurikulum, SIBI Kemendikdasmen", href: "https://buku.kemendikdasmen.go.id/katalog" },
+    bindo: { label: "CP Bahasa Indonesia SMA/MA, BSKAP", href: "https://kurikulum.kemdikbud.go.id/file/cp/dasmen/8.%20CP%20Bahasa%20Indonesia.pdf" },
+    bing: { label: "Katalog buku Bahasa Inggris, SIBI", href: "https://buku.kemendikdasmen.go.id/katalog" },
+    utbk: { label: "Kerangka UTBK–SNBT 2026, SNPMB", href: "https://snpmb.id/fr/" },
   },
   K13: {
-    default: { label: "Katalog buku K-13 dan Kurikulum Merdeka — SIBI", href: "https://buku.kemendikdasmen.go.id/katalog" },
-    utbk: { label: "Kerangka UTBK-SNBT 2026 — SNPMB", href: "https://snpmb.id/fr/" },
+    default: { label: "Katalog buku K-13 dan Kurikulum Merdeka, SIBI", href: "https://buku.kemendikdasmen.go.id/katalog" },
+    utbk: { label: "Kerangka UTBK–SNBT 2026, SNPMB", href: "https://snpmb.id/fr/" },
   },
 }
 
@@ -89,6 +89,6 @@ function utbkLesson(courseId: string, chapter: string): Omit<LearningLesson, "so
     pm: { objective: "Menerjemahkan situasi nyata ke model matematika, menyelesaikan model, lalu menafsirkan hasilnya.", explanation: "Penalaran Matematika menguji pemilihan model dan interpretasi, bukan sekadar hitung cepat. Definisikan variabel, nyatakan asumsi, selesaikan model, dan cek satuan serta batas konteks.", points: ["Pilih informasi yang relevan dan abaikan rincian yang tidak diperlukan.", "Representasikan hubungan dengan tabel, diagram, persamaan, atau peluang.", "Tafsirkan kembali hasil ke situasi awal dan periksa kewajarannya."], example: "Jika biaya sewa sepeda Rp10.000 ditambah Rp5.000 per jam, biaya untuk h jam ialah 10.000+5.000h rupiah.", formula: "B(h)=10.000+5.000h" },
   }
   const lesson = lessons[courseId]
-  return lesson ? { ...lesson, explanation: `${lesson.explanation} Fokus bab: ${chapter.toLowerCase()}.` } : { objective: `Menganalisis ${chapter.toLowerCase()} sesuai kerangka UTBK-SNBT.`, explanation: "Gunakan informasi pada soal sebagai bukti dan nyatakan batas simpulan secara tepat.", points: ["Tandai informasi yang relevan.", "Pilih aturan atau bukti yang tepat.", "Periksa kembali apakah simpulan mengikuti informasi."], example: "Tuliskan langkah penalaran agar asumsi yang dipakai mudah diperiksa." }
+  return lesson ? { ...lesson, explanation: `${lesson.explanation} Fokus bab: ${chapter.toLowerCase()}.` } : { objective: `Menganalisis ${chapter.toLowerCase()} sesuai kerangka UTBK–SNBT.`, explanation: "Gunakan informasi pada soal sebagai bukti dan nyatakan batas simpulan secara tepat.", points: ["Tandai informasi yang relevan.", "Pilih aturan atau bukti yang tepat.", "Periksa kembali apakah simpulan mengikuti informasi."], example: "Tuliskan langkah penalaran agar asumsi yang dipakai mudah diperiksa." }
 }
 

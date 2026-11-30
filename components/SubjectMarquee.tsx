@@ -4,7 +4,7 @@ const subjects = [
   "Bahasa Inggris",
   "Penalaran Umum",
   "Literasi",
-  "UTBK-SNBT",
+  "UTBK–SNBT",
 ]
 
 /**
@@ -30,7 +30,7 @@ export default function SubjectMarquee() {
               {subjects.map((subject) => (
                 <li className="subject-marquee__item" key={subject}>
                   <span className="subject-marquee__name">{subject}</span>
-                  <span className="subject-marquee__dot" aria-hidden="true" />
+                  <span className="subject-marquee__sep" aria-hidden="true" />
                 </li>
               ))}
             </ul>
