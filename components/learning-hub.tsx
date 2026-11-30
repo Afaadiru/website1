@@ -351,27 +351,31 @@ export default function LearningHub({ section }: { section: Section }) {
 
   return (
     <div className="hub-shell">
-      <header className="hub-nav">
-        <Link href="/" className="hub-brand" aria-label="Triks, beranda">
-          <span className="mark" data-mark="triks" aria-hidden="true" />
-          Triks
-        </Link>
-        <nav aria-label="Navigasi utama">
-          {links.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              className={href === `/${section}` ? "active" : ""}
-              aria-current={href === `/${section}` ? "page" : undefined}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-        <div className="hub-nav-actions">
-          <ThemeToggle />
-          <SyncStatus />
-          <UserMenu />
+      <aside className="hub-sidebar" aria-label="Ruang belajar">
+        <div className="hub-sidebar__head">
+          <Link href="/" className="hub-brand" aria-label="Triks, beranda">
+            <span className="mark" data-mark="triks" aria-hidden="true" />
+            Triks
+          </Link>
+        </div>
+
+        <div className="hub-sidebar__menu">
+          <span className="hub-sidebar__label">Ruang belajar</span>
+          <nav className="hub-sidebar__nav" aria-label="Navigasi utama">
+            {links.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className={href === `/${section}` ? "active" : ""}
+                aria-current={href === `/${section}` ? "page" : undefined}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+
+        <div className="hub-sidebar__foot">
           {isHomePage && (
             <Link
               href="/materi"
@@ -386,9 +390,15 @@ export default function LearningHub({ section }: { section: Section }) {
               Mulai belajar <ArrowRight size={16} />
             </Link>
           )}
+          <div className="hub-sidebar__actions">
+            <ThemeToggle />
+            <SyncStatus />
+            <UserMenu />
+          </div>
         </div>
-      </header>
+      </aside>
 
+      <div className="hub-frame">
       <main className="hub-main">
         <div className="hub-eyebrow">
           Ruang belajar <span>·</span> {isUtbk ? "Persiapan UTBK–SNBT" : `Kelas ${level}`}
@@ -1010,6 +1020,7 @@ export default function LearningHub({ section }: { section: Section }) {
           </div>
         </div>
       </footer>
+      </div>
     </div>
   )
 }

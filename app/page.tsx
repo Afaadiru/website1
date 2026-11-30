@@ -4,7 +4,6 @@ import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
 import { Menu, X, BookOpen, ListChecks, Timer } from "lucide-react"
 import katex from "katex";
-import FeaturesWithPanel from "@/components/ui/features-with-panel";
 import MotionFooter from "@/components/ui/motion-footer";
 import { UserMenu } from "@/components/UserMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -219,7 +218,6 @@ function Hero({ mode, onModeChange, reduceMotion }: { mode: StudyMode; onModeCha
 
             <div className="study-cta">
               <a className="btn btn--primary study-btn" href="/materi">Jelajahi materi <Arrow /></a>
-              <a className="btn btn--secondary study-btn study-btn--ghost" href="#fitur">Lihat fitur <Arrow /></a>
             </div>
 
             <div className="study-stats" aria-label="Ringkasan cakupan belajar">
@@ -329,9 +327,6 @@ export default function HomePage() {
         <Hero mode={mode} onModeChange={setMode} reduceMotion={reduceMotion} />
         <SubjectMarquee />
         <HowItWorks reduceMotion={reduceMotion} />
-        <section className="section features-unified-section" id="fitur" aria-labelledby="features-title">
-          <FeaturesWithPanel />
-        </section>
       </main>
       <MotionFooter />
     </div>

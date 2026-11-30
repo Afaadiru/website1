@@ -2419,3 +2419,148 @@ html.dark { color-scheme: dark; }
 .dark .hub-summary, .dark .ranking-badge--points { border-color: #166534; background: #052e16; color: #bbf7d0; }
 .dark .ranking-badge--local, .dark .ranking-error { border-color: #92400e; background: #2a1f08; color: #fcd34d; }
 .dark .ranking-select { background: #0b1120; border-color: #334155; color: #e2e8f0; }
+
+/* =========================================================================
+   KOMPONEN 21ST.DEV — token sign-in dipetakan ke tema Triks
+   ========================================================================= */
+:root { --skeleton: #ececee; }
+.dark { --skeleton: #1e293b; }
+.auth-page {
+  --auth-ink: #0b1220;
+  --auth-muted: #5b6068;
+  --auth-field: #f7f7f8;
+  --auth-line: rgba(15, 23, 42, 0.1);
+  --auth-glow: #002fa7;
+  --auth-glow-hover: #001f75;
+  --skeleton: #ececee;
+}
+.dark .auth-page {
+  --auth-ink: #e2e8f0;
+  --auth-muted: #94a3b8;
+  --auth-field: #111c2e;
+  --auth-line: #263244;
+  --auth-glow: #93b4ff;
+  --auth-glow-hover: #bfdbfe;
+  --skeleton: #1e293b;
+}
+.g-button { border: 1px solid var(--auth-line); background: transparent; }
+
+/* =========================================================================
+   DASHBOARD — sidebar kiri untuk halaman belajar
+   ========================================================================= */
+.hub-shell {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  align-items: start;
+  min-height: 100svh;
+}
+.hub-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 24px 20px;
+  border-right: 1px solid var(--hub-line);
+  background: #fbfaf7;
+}
+.hub-sidebar__head { display: flex; align-items: center; }
+.hub-sidebar__menu { display: flex; flex-direction: column; gap: 10px; }
+.hub-sidebar__label { color: var(--hub-muted); font-size: 11px; font-weight: 500; }
+.hub-sidebar__nav { display: flex; flex-direction: column; gap: 2px; }
+.hub-sidebar__nav a {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--hub-muted);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.hub-sidebar__nav a:hover { background: #f1f2ee; color: var(--hub-ink); }
+.hub-sidebar__nav a.active {
+  background: #f1f2ee;
+  color: var(--hub-ink);
+  box-shadow: inset 2px 0 0 var(--hub-accent);
+}
+.hub-sidebar__foot { margin-top: auto; display: flex; flex-direction: column; gap: 16px; }
+.hub-sidebar__foot .hub-start { width: 100%; justify-content: center; }
+.hub-sidebar__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hub-frame { min-width: 0; display: flex; flex-direction: column; min-height: 100svh; }
+.hub-frame .hub-footer { margin-top: auto; }
+.dark .hub-sidebar { background: #0b1120; border-color: #263244; }
+.dark .hub-sidebar__nav a:hover,
+.dark .hub-sidebar__nav a.active { background: #111c2e; color: #f1f5f9; }
+
+@media (max-width: 1100px) {
+  .hub-shell { grid-template-columns: 232px minmax(0, 1fr); }
+  .hub-sidebar { padding: 20px 16px; }
+}
+@media (max-width: 900px) {
+  .hub-shell { display: block; }
+  .hub-sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 12px;
+    padding: 12px 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--hub-line);
+    background: rgba(251, 250, 247, 0.92);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    backdrop-filter: blur(14px) saturate(1.1);
+  }
+  .hub-sidebar__head { grid-column: 1; grid-row: 1; }
+  .hub-sidebar__menu { grid-column: 1 / -1; grid-row: 2; gap: 0; }
+  .hub-sidebar__label { display: none; }
+  .hub-sidebar__nav {
+    flex-direction: row;
+    gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-top: 8px;
+  }
+  .hub-sidebar__nav a {
+    height: 34px;
+    padding: 0 0 8px;
+    border-radius: 0;
+    font-size: 14px;
+    white-space: nowrap;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  .hub-sidebar__nav a.active {
+    color: var(--hub-accent);
+    box-shadow: inset 0 -2px 0 var(--hub-accent) !important;
+  }
+  .hub-sidebar__foot {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  .hub-sidebar__foot .hub-start { display: none; }
+  .hub-sidebar__actions { gap: 8px; }
+  .hub-frame { min-height: 0; }
+  .dark .hub-sidebar { background: rgba(11, 17, 32, 0.92); }
+}
+
+/* Field komponen sign-in tidak memakai gaya input form auth biasa */
+.auth-page .auth-field {
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--auth-field);
+  color: var(--auth-ink);
+  font-size: 14px;
+}
+.dark .auth-page .auth-field { background: var(--auth-field); color: var(--auth-ink); }
