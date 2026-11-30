@@ -164,13 +164,35 @@ export default function LearningHub({ section }: { section: Section }) {
       setRankingReady(false)
       return
     }
-    fetch("/api/leaderboard", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((data: { configured?: boolean; entries?: { id: string; name: string; points: number; isCurrentUser: boolean }[] }) => {
-        setRanking(data.entries ?? [])
-        setRankingReady(Boolean(data.configured))
-      })
-      .catch(() => setRankingReady(false))
+
+    // Polling real-time: perbarui peringkat setiap 15 detik selama halaman terbuka.
+    let active = true
+    const loadRanking = () => {
+      if (typeof document !== "undefined" && document.visibilityState === "hidden") return
+      fetch("/api/leaderboard", { cache: "no-store" })
+        .then((r) => r.json())
+        .then((data: { configured?: boolean; entries?: { id: string; name: string; points: number; isCurrentUser: boolean }[] }) => {
+          if (!active) return
+          setRanking(data.entries ?? [])
+          setRankingReady(Boolean(data.configured))
+        })
+        .catch(() => {
+          if (active) setRankingReady(false)
+        })
+    }
+
+    loadRanking()
+    const timer = window.setInterval(loadRanking, 15000)
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") loadRanking()
+    }
+    document.addEventListener("visibilitychange", onVisibility)
+
+    return () => {
+      active = false
+      window.clearInterval(timer)
+      document.removeEventListener("visibilitychange", onVisibility)
+    }
   }, [section, isOnline, points])
 
   const finishTryout = async () => {
