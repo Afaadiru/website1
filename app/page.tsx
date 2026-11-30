@@ -2,19 +2,12 @@
 
 import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
-import { Menu, X, BookOpen, ListChecks, Timer } from "lucide-react"
-import katex from "katex";
-import MotionFooter from "@/components/ui/motion-footer";
-import { UserMenu } from "@/components/UserMenu";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { useUserPoints } from "@/hooks/useUserPoints";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { isHomePath } from "@/lib/nav";
-import { SmoothScroll } from "@/components/SmoothScroll";
-import SplitText from "@/components/react-bits/SplitText/SplitText";
-import CountUp from "@/components/react-bits/CountUp/CountUp";
-import SubjectMarquee from "@/components/SubjectMarquee";
-import AnimatedContent from "@/components/react-bits/AnimatedContent/AnimatedContent";
+import { Menu, X } from "lucide-react"
+import katex from "katex"
+import { UserMenu } from "@/components/UserMenu"
+import { ThemeToggle } from "@/components/ThemeToggle"
+import { useUserPoints } from "@/hooks/useUserPoints"
+import { isHomePath } from "@/lib/nav"
 
 type StudyMode = "materi" | "latihan" | "tryout"
 
@@ -31,26 +24,16 @@ const answerOptions = [
   { id: "d", value: "15" },
 ]
 
-const heroStats = [
-  { value: 10, suffix: "", label: "Mata pelajaran" },
-  { value: 20, suffix: "", label: "Soal per tryout" },
-  { value: 30, suffix: " mnt", label: "Simulasi" },
-  { value: "Offline", suffix: "", label: "Belajar tanpa sinyal" },
-]
-
 const learningSteps = [
   {
-    icon: <BookOpen size={20} aria-hidden="true" />,
     title: "Baca & pahami",
     body: "Materi ringkas per bab, lengkap dengan rangkuman dan rumus kunci yang mudah diulang.",
   },
   {
-    icon: <ListChecks size={20} aria-hidden="true" />,
     title: "Latih per bab",
     body: "Kerjakan bank soal dengan umpan balik instan, lalu baca pembahasan langkah demi langkah.",
   },
   {
-    icon: <Timer size={20} aria-hidden="true" />,
     title: "Ukur kesiapan",
     body: "Simulasi tryout bertimer 30 menit. Hasil tersimpan otomatis dan ikut papan peringkat.",
   },
@@ -66,7 +49,12 @@ function Arrow() {
 }
 
 function MathInline({ math }: { math: string }) {
-  return <span className="home-math" dangerouslySetInnerHTML={{ __html: katex.renderToString(math, { throwOnError: false }) }} />
+  return (
+    <span
+      className="home-math"
+      dangerouslySetInnerHTML={{ __html: katex.renderToString(math, { throwOnError: false }) }}
+    />
+  )
 }
 
 function Navbar({ onModeChange }: { onModeChange: (mode: StudyMode) => void }) {
@@ -189,146 +177,144 @@ function PracticePreview({ mode, onModeChange }: { mode: StudyMode; onModeChange
   )
 }
 
-function Hero({ mode, onModeChange, reduceMotion }: { mode: StudyMode; onModeChange: (mode: StudyMode) => void; reduceMotion: boolean }) {
+function ExamSheet() {
   return (
-    <section className="hero hero--split study-hero">
-      <div className="wrap">
-        <div className="study-hero__grid">
-          <div className="study-hero__copy">
-            <p className="study-kicker">Persiapan ujian SMA, kelas X–XII</p>
-
-            {reduceMotion ? (
-              <h1 className="study-title">Belajar satu bab. Pahami sampai tuntas.</h1>
-            ) : (
-              <SplitText
-                text="Belajar satu bab. Pahami sampai tuntas."
-                tag="h1"
-                className="study-title"
-                splitType="words"
-                effect="rise"
-                trigger="load"
-                delay={55}
-                duration={0.9}
-                mask
-                textAlign="left"
-              />
-            )}
-
-            <p className="study-lead">Baca materi, kerjakan soal per bab, lalu ukur kesiapan lewat tryout bertimer.</p>
-
-            <div className="study-cta">
-              <a className="btn btn--primary study-btn" href="/materi">Jelajahi materi <Arrow /></a>
-            </div>
-
-            <div className="study-stats" aria-label="Ringkasan cakupan belajar">
-              {heroStats.map((stat) => (
-                <div className="study-stat" key={stat.label}>
-                  <span className="study-stat__num">
-                    {typeof stat.value === "number" ? (
-                      <CountUp to={stat.value} suffix={stat.suffix} duration={reduceMotion ? 0 : 1.2} />
-                    ) : (
-                      stat.value
-                    )}
-                  </span>
-                  <span className="study-stat__label">{stat.label}</span>
-                </div>
-              ))}
-            </div>
+    <figure className="lp-exam" aria-label="Contoh soal latihan matematika">
+      <div className="lp-exam__top">
+        <span>Latihan, Matematika</span>
+        <span>Soal 01 / 20</span>
+      </div>
+      <p className="lp-exam__prompt">
+        Jika <MathInline math="3x + 5 = 20" />, berapa nilai <MathInline math="x" />?
+      </p>
+      <div className="lp-exam__options">
+        {answerOptions.map((option) => (
+          <div key={option.id} className={`lp-exam__option${option.id === "b" ? " is-correct" : ""}`}>
+            <span>{option.id.toUpperCase()}</span>
+            {option.value}
           </div>
+        ))}
+      </div>
+      <div className="lp-exam__foot">
+        <span>Persamaan linear</span>
+        <span>Jawaban: B</span>
+      </div>
+    </figure>
+  )
+}
 
-          <div className="study-hero__media">
-            <div className="study-preview-card !p-2 sm:!p-3">
-              <PracticePreview mode={mode} onModeChange={onModeChange} />
-            </div>
+function Hero() {
+  return (
+    <section className="lp-hero" aria-labelledby="lp-title">
+      <div className="lp-wrap">
+        <div className="lp-hero__copy">
+          <p className="lp-kicker">Persiapan ujian SMA, kelas X–XII</p>
+          <h1 id="lp-title">
+            <span>Belajar satu bab.</span>
+            <span>Pahami sampai tuntas.</span>
+          </h1>
+          <p className="lp-hero__lead">
+            Materi ringkas, bank soal, dan tryout bertimer untuk persiapan ujian.
+            Progres tersimpan di perangkat, jadi belajar tetap berjalan saat sinyal putus.
+          </p>
+          <div className="lp-actions">
+            <a className="btn btn--primary lp-btn" href="/materi">Mulai belajar <Arrow /></a>
+            <a className="lp-link" href="#cara-belajar">Lihat cara belajar</a>
           </div>
+          <p className="lp-fact">Untuk kelas X–XII, Kurikulum Merdeka dan UTBK–SNBT.</p>
+        </div>
+        <ExamSheet />
+      </div>
+    </section>
+  )
+}
+
+function AppSection({ mode, onModeChange }: { mode: StudyMode; onModeChange: (mode: StudyMode) => void }) {
+  return (
+    <section className="lp-section lp-app" id="produk" aria-labelledby="lp-app-title">
+      <div className="lp-wrap">
+        <header className="lp-head">
+          <p className="lp-kicker">Ruang belajar</p>
+          <h2 id="lp-app-title">Materi, latihan, dan tryout dalam satu jendela.</h2>
+          <p>Pilih bab, kerjakan soal, lalu tinjau jawabanmu tanpa berpindah aplikasi.</p>
+        </header>
+        <div className="lp-app__frame">
+          <PracticePreview mode={mode} onModeChange={onModeChange} />
         </div>
       </div>
     </section>
   )
 }
 
-function Reveal({
-  children,
-  className,
-  delay = 0,
-  distance = 26,
-  duration = 0.6,
-  threshold = 0.15,
-  reduceMotion,
-}: {
-  children: React.ReactNode
-  className?: string
-  delay?: number
-  distance?: number
-  duration?: number
-  threshold?: number
-  reduceMotion: boolean
-}) {
-  if (reduceMotion) return <div className={className}>{children}</div>
+function Steps() {
   return (
-    <AnimatedContent
-      className={className}
-      distance={distance}
-      duration={duration}
-      delay={delay}
-      threshold={threshold}
-    >
-      {children}
-    </AnimatedContent>
-  )
-}
-
-function HowItWorks({ reduceMotion }: { reduceMotion: boolean }) {
-  return (
-    <section className="study-steps-section" id="alur-belajar" aria-labelledby="moment-title">
-      <div className="wrap">
-        <Reveal className="study-section-head" distance={28} duration={0.7} threshold={0.2} reduceMotion={reduceMotion}>
-          <p className="section-index">01 / Cara belajar</p>
-          <h2 id="moment-title" className="study-section-title">Dari konsep ke latihan, lalu ke simulasi.</h2>
-          <p className="study-section-sub">Pilih satu bab. Pelajari konsepnya, kerjakan soalnya, dan tinjau jawabanmu secara bertahap.</p>
-        </Reveal>
-
-        <div className="study-steps">
+    <section className="lp-section lp-steps" id="cara-belajar" aria-labelledby="lp-steps-title">
+      <div className="lp-wrap">
+        <header className="lp-head">
+          <p className="lp-kicker">Cara belajar</p>
+          <h2 id="lp-steps-title">Satu alur, tiga langkah.</h2>
+        </header>
+        <div className="lp-steps__grid">
           {learningSteps.map((step, index) => (
-            <Reveal
-              key={step.title}
-              className="study-step-wrap"
-              delay={index * 0.08}
-              reduceMotion={reduceMotion}
-            >
-              <article className="study-step">
-                <span className="study-step__icon">{step.icon}</span>
-                <span className="study-step__num">{String(index + 1).padStart(2, "0")}</span>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </article>
-            </Reveal>
+            <article className="lp-step" key={step.title}>
+              <span className="lp-step__num">{String(index + 1).padStart(2, "0")}</span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </article>
           ))}
         </div>
-
-        <Reveal className="study-step-note" distance={20} threshold={0.1} reduceMotion={reduceMotion}>
-          <span className="study-step-note__dot" aria-hidden="true" />
-          Semua progres tersimpan lokal lebih dulu: belajar tetap jalan saat sinyal putus, lalu tersinkron otomatis.
-        </Reveal>
       </div>
     </section>
+  )
+}
+
+function Closing() {
+  return (
+    <footer className="lp-close" id="mulai">
+      <div className="lp-wrap lp-close__inner">
+        <div className="lp-close__main">
+          <h2>Siapkan ujian berikutnya, satu bab setiap hari.</h2>
+          <p>Mulai dari materi, latih per bab, lalu ukur kesiapan dengan tryout bertimer.</p>
+          <a className="btn btn--primary lp-btn" href="/materi">Mulai belajar <Arrow /></a>
+        </div>
+        <div className="lp-close__foot">
+          <div className="lp-close__brand">
+            <a href="/" className="lp-close__logo">
+              <span className="mark" data-mark="triks" aria-hidden="true" />
+              Triks
+            </a>
+            <p>Belajar satu bab. Pahami sampai tuntas.</p>
+          </div>
+          <nav aria-label="Navigasi footer">
+            <a href="/materi">Materi</a>
+            <a href="/diktat">Diktat</a>
+            <a href="/bank-soal">Bank soal</a>
+            <a href="/tryout">Tryout</a>
+            <a href="/ranking">Peringkat</a>
+            <a href="/masuk">Masuk</a>
+          </nav>
+          <div className="lp-close__legal">
+            <span>© 2026 Triks</span>
+            <span>Platform persiapan ujian SMA</span>
+          </div>
+        </div>
+      </div>
+    </footer>
   )
 }
 
 export default function HomePage() {
   const [mode, setMode] = useState<StudyMode>("latihan")
-  const reduceMotion = usePrefersReducedMotion()
 
   return (
-    <div className="home-page">
-      <SmoothScroll />
+    <div className="landing">
       <Navbar onModeChange={setMode} />
       <main id="top">
-        <Hero mode={mode} onModeChange={setMode} reduceMotion={reduceMotion} />
-        <SubjectMarquee />
-        <HowItWorks reduceMotion={reduceMotion} />
+        <Hero />
+        <AppSection mode={mode} onModeChange={setMode} />
+        <Steps />
       </main>
-      <MotionFooter />
+      <Closing />
     </div>
   )
 }
