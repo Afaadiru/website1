@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
-import { Menu, X, BookOpen, ListChecks, Timer, WifiOff } from "lucide-react"
-import { useTheme } from "next-themes"
+import { Menu, X, BookOpen, ListChecks, Timer } from "lucide-react"
 import katex from "katex";
 import FeaturesWithPanel from "@/components/ui/features-with-panel";
 import MotionFooter from "@/components/ui/motion-footer";
@@ -15,9 +14,6 @@ import { isHomePath } from "@/lib/nav";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import SplitText from "@/components/react-bits/SplitText/SplitText";
 import CountUp from "@/components/react-bits/CountUp/CountUp";
-import ShinyText from "@/components/react-bits/ShinyText/ShinyText";
-import Magnet from "@/components/react-bits/Magnet/Magnet";
-import SpotlightCard from "@/components/react-bits/SpotlightCard/SpotlightCard";
 import SubjectMarquee from "@/components/SubjectMarquee";
 import AnimatedContent from "@/components/react-bits/AnimatedContent/AnimatedContent";
 
@@ -37,10 +33,10 @@ const answerOptions = [
 ]
 
 const heroStats = [
-  { value: 5, suffix: "", label: "Mata pelajaran" },
+  { value: 10, suffix: "", label: "Mata pelajaran" },
   { value: 20, suffix: "", label: "Soal per tryout" },
   { value: 30, suffix: " mnt", label: "Simulasi" },
-  { value: 100, suffix: "%", label: "Bisa offline" },
+  { value: "Offline", suffix: "", label: "Belajar tanpa sinyal" },
 ]
 
 const learningSteps = [
@@ -124,7 +120,6 @@ function PracticePreview({ mode, onModeChange }: { mode: StudyMode; onModeChange
   return (
     <div className="ui app-frame study-window" role="group" aria-label="Pratinjau aplikasi belajar Triks">
       <div className="window-bar">
-        <div className="window-dots" aria-hidden="true"><i /><i /><i /></div>
         <span>triks / ruang-belajar</span>
         <span className="window-account">Contoh</span>
       </div>
@@ -196,25 +191,12 @@ function PracticePreview({ mode, onModeChange }: { mode: StudyMode; onModeChange
 }
 
 function Hero({ mode, onModeChange, reduceMotion }: { mode: StudyMode; onModeChange: (mode: StudyMode) => void; reduceMotion: boolean }) {
-  const { resolvedTheme } = useTheme()
-  const isDark = resolvedTheme === "dark"
-
   return (
     <section className="hero hero--split study-hero">
-      <div className="study-hero__aura" aria-hidden="true" />
       <div className="wrap">
         <div className="study-hero__grid">
           <div className="study-hero__copy">
-            <span className="study-kicker-pill">
-              <ShinyText
-                text="Persiapan ujian SMA · Kelas X–XII"
-                className="study-kicker"
-                speed={5}
-                trigger="loop"
-                color={isDark ? "#93b4ff" : "#002fa7"}
-                shineColor={isDark ? "#dbe7ff" : "#7aa2ff"}
-              />
-            </span>
+            <p className="study-kicker">Persiapan ujian SMA, kelas X–XII</p>
 
             {reduceMotion ? (
               <h1 className="study-title">Belajar satu bab. Pahami sampai tuntas.</h1>
@@ -236,9 +218,7 @@ function Hero({ mode, onModeChange, reduceMotion }: { mode: StudyMode; onModeCha
             <p className="study-lead">Baca materi, kerjakan soal per bab, lalu ukur kesiapan lewat tryout bertimer.</p>
 
             <div className="study-cta">
-              <Magnet padding={38} magnetStrength={26} disabled={reduceMotion}>
-                <a className="btn btn--primary study-btn" href="/materi">Jelajahi materi <Arrow /></a>
-              </Magnet>
+              <a className="btn btn--primary study-btn" href="/materi">Jelajahi materi <Arrow /></a>
               <a className="btn btn--secondary study-btn study-btn--ghost" href="#fitur">Lihat fitur <Arrow /></a>
             </div>
 
@@ -246,7 +226,11 @@ function Hero({ mode, onModeChange, reduceMotion }: { mode: StudyMode; onModeCha
               {heroStats.map((stat) => (
                 <div className="study-stat" key={stat.label}>
                   <span className="study-stat__num">
-                    <CountUp to={stat.value} suffix={stat.suffix} duration={reduceMotion ? 0 : 1.2} />
+                    {typeof stat.value === "number" ? (
+                      <CountUp to={stat.value} suffix={stat.suffix} duration={reduceMotion ? 0 : 1.2} />
+                    ) : (
+                      stat.value
+                    )}
                   </span>
                   <span className="study-stat__label">{stat.label}</span>
                 </div>
@@ -255,17 +239,9 @@ function Hero({ mode, onModeChange, reduceMotion }: { mode: StudyMode; onModeCha
           </div>
 
           <div className="study-hero__media">
-            <SpotlightCard
-              className="study-preview-card !p-2 sm:!p-3"
-              theme={isDark ? "dark" : "light"}
-              spotlightColor={isDark ? "rgba(147,180,255,0.3)" : "rgba(0,47,167,0.28)"}
-              spotlightSize={300}
-              intensity={0.22}
-            >
+            <div className="study-preview-card !p-2 sm:!p-3">
               <PracticePreview mode={mode} onModeChange={onModeChange} />
-            </SpotlightCard>
-            <span className="study-float study-float--points">+10 poin belajar</span>
-            <span className="study-float study-float--offline"><WifiOff size={12} aria-hidden="true" /> Bisa offline</span>
+            </div>
           </div>
         </div>
       </div>
