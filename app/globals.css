@@ -2564,3 +2564,34 @@ html.dark { color-scheme: dark; }
   font-size: 14px;
 }
 .dark .auth-page .auth-field { background: var(--auth-field); color: var(--auth-ink); }
+
+/* Perbaikan halaman auth: hindari kartu bertumpuk pada <section> internal,
+   pusatkan kartu, dan pastikan form selalu terlihat tanpa menunggu JS. */
+.auth-page {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.auth-page section {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.auth-page .auth-card {
+  width: min(430px, 100%);
+  margin: 0;
+  padding: 38px;
+  border: 1px solid var(--auth-line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 24px 48px -36px rgba(15, 23, 42, 0.35);
+}
+.dark .auth-page .auth-card { background: #0f172a; border-color: #263244; box-shadow: none; }
+.auth-page .auth-form-body { display: block; margin: 0; }

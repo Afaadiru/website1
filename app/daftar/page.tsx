@@ -16,7 +16,7 @@ export default function Page() {
         <span className="mark" data-mark="triks" aria-hidden="true" />
         Triks
       </Link>
-      <section>
+      <section className="auth-card">
         <span className="hub-eyebrow">Akun Triks</span>
         <h1>Buat akun belajar</h1>
         <p>

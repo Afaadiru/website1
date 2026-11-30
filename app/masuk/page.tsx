@@ -100,7 +100,7 @@ export default function Page() {
         <ThemeToggle />
       </div>
 
-      <section>
+      <section className="auth-card">
         <Link href="/" className="hub-brand" aria-label="Triks, beranda">
           <span className="mark" data-mark="triks" aria-hidden="true" />
           Triks

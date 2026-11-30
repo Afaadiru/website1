@@ -415,155 +415,124 @@ const AnimatedForm = memo(function AnimatedForm({
   };
 
   return (
-    <section className="mx-auto flex w-full max-w-sm flex-col gap-4">
-      <BoxReveal boxColor="var(--skeleton)" duration={0.3}>
-        <h2 className="text-[30px] font-medium leading-[1.05] tracking-[-0.04em] text-[color:var(--auth-ink)]">
-          {header}
-        </h2>
-      </BoxReveal>
+    <div className="auth-form mx-auto flex w-full max-w-sm flex-col gap-4">
+      <h2 className="text-[30px] font-medium leading-[1.05] tracking-[-0.04em] text-[color:var(--auth-ink)]">
+        {header}
+      </h2>
 
       {subHeader && (
-        <BoxReveal boxColor="var(--skeleton)" duration={0.3} className="pb-2">
-          <p className="max-w-sm text-sm leading-relaxed text-[color:var(--auth-muted)]">
-            {subHeader}
-          </p>
-        </BoxReveal>
+        <p className="max-w-sm text-sm leading-relaxed text-[color:var(--auth-muted)]">
+          {subHeader}
+        </p>
       )}
 
       {googleLogin && (
         <>
-          <BoxReveal
-            boxColor="var(--skeleton)"
-            duration={0.3}
-            overflow="visible"
-            width="100%"
+          <button
+            className="g-button group/btn relative w-full rounded-[12px] text-[color:var(--auth-ink)] outline-none transition-colors hover:bg-[color:var(--auth-field)] disabled:opacity-50"
+            type="button"
+            onClick={onGoogleLogin}
+            disabled={disabled || googleLoading}
           >
-            <button
-              className="g-button group/btn relative w-full rounded-[12px] text-[color:var(--auth-ink)] outline-none transition-colors hover:bg-[color:var(--auth-field)] disabled:opacity-50"
-              type="button"
-              onClick={onGoogleLogin}
-              disabled={disabled || googleLoading}
-            >
-              <span className="flex h-11 w-full items-center justify-center gap-3 text-sm font-medium">
-                <GoogleMark />
-                {googleLoading ? 'Menghubungkan ke Google…' : googleLogin}
-              </span>
-              <BottomGradient />
-            </button>
-          </BoxReveal>
+            <span className="flex h-11 w-full items-center justify-center gap-3 text-sm font-medium">
+              <GoogleMark />
+              {googleLoading ? 'Menghubungkan ke Google…' : googleLogin}
+            </span>
+            <BottomGradient />
+          </button>
 
-          <BoxReveal boxColor="var(--skeleton)" duration={0.3} width="100%">
-            <section className="flex items-center gap-4">
-              <hr className="flex-1 border-t border-[color:var(--auth-line)]" />
-              <p className="text-sm text-[color:var(--auth-muted)]">atau</p>
-              <hr className="flex-1 border-t border-[color:var(--auth-line)]" />
-            </section>
-          </BoxReveal>
+          <div className="flex items-center gap-4">
+            <hr className="flex-1 border-t border-[color:var(--auth-line)]" />
+            <span className="text-sm text-[color:var(--auth-muted)]">atau</span>
+            <hr className="flex-1 border-t border-[color:var(--auth-line)]" />
+          </div>
         </>
       )}
 
-      <form onSubmit={handleSubmit}>
-        <section
+      <form onSubmit={handleSubmit} className="auth-form-body">
+        <div
           className={cn(
             'mb-2 grid grid-cols-1 gap-2',
             fieldPerRow === 2 && 'md:grid-cols-2'
           )}
         >
           {fields.map((field) => (
-            <section key={field.name} className="flex flex-col gap-2">
-              <BoxReveal boxColor="var(--skeleton)" duration={0.3}>
-                <Label htmlFor={field.name}>
-                  {field.label}{' '}
-                  {field.required && <span className="text-[#a64935]">*</span>}
-                </Label>
-              </BoxReveal>
+            <div key={field.name} className="flex flex-col gap-2">
+              <Label htmlFor={field.name}>
+                {field.label}{' '}
+                {field.required && <span className="text-[#a64935]">*</span>}
+              </Label>
 
-              <BoxReveal
-                width="100%"
-                boxColor="var(--skeleton)"
-                duration={0.3}
-                className="flex w-full flex-col space-y-2"
-              >
-                <section className="relative">
-                  <Input
-                    type={
-                      field.type === 'password'
-                        ? visible
-                          ? 'text'
-                          : 'password'
-                        : field.type
-                    }
-                    id={field.name}
-                    name={field.name}
-                    autoComplete={field.autoComplete}
-                    minLength={field.minLength}
-                    placeholder={field.placeholder}
-                    onChange={field.onChange}
-                    disabled={disabled}
-                  />
+              <div className="relative">
+                <Input
+                  type={
+                    field.type === 'password'
+                      ? visible
+                        ? 'text'
+                        : 'password'
+                      : field.type
+                  }
+                  id={field.name}
+                  name={field.name}
+                  autoComplete={field.autoComplete}
+                  minLength={field.minLength}
+                  placeholder={field.placeholder}
+                  onChange={field.onChange}
+                  disabled={disabled}
+                />
 
-                  {field.type === 'password' && (
-                    <button
-                      type="button"
-                      onClick={toggleVisibility}
-                      aria-label={visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
-                      className="absolute inset-y-0 right-0 flex items-center pr-3 text-[color:var(--auth-muted)]"
-                    >
-                      {visible ? (
-                        <Eye className="h-4 w-4" />
-                      ) : (
-                        <EyeOff className="h-4 w-4" />
-                      )}
-                    </button>
-                  )}
-                </section>
+                {field.type === 'password' && (
+                  <button
+                    type="button"
+                    onClick={toggleVisibility}
+                    aria-label={visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                    className="absolute inset-y-0 right-0 flex items-center pr-3 text-[color:var(--auth-muted)]"
+                  >
+                    {visible ? (
+                      <Eye className="h-4 w-4" />
+                    ) : (
+                      <EyeOff className="h-4 w-4" />
+                    )}
+                  </button>
+                )}
+              </div>
 
-                <section className="h-4">
-                  {errors[field.name] && (
-                    <p className="text-xs text-[#a64935]">{errors[field.name]}</p>
-                  )}
-                </section>
-              </BoxReveal>
-            </section>
+              <div className="min-h-[18px]">
+                {errors[field.name] && (
+                  <p className="text-xs text-[#a64935]">{errors[field.name]}</p>
+                )}
+              </div>
+            </div>
           ))}
-        </section>
+        </div>
 
-        <BoxReveal width="100%" boxColor="var(--skeleton)" duration={0.3}>
-          {errorField && (
-            <p className="mb-4 text-sm text-[#a64935]">{errorField}</p>
-          )}
-        </BoxReveal>
+        {errorField && (
+          <p className="mb-4 text-sm text-[#a64935]" role="alert">
+            {errorField}
+          </p>
+        )}
 
-        <BoxReveal
-          width="100%"
-          boxColor="var(--skeleton)"
-          duration={0.3}
-          overflow="visible"
+        <button
+          className="group/btn relative block h-11 w-full rounded-[12px] bg-[color:var(--hub-accent)] text-sm font-medium text-white transition-colors hover:bg-[color:var(--auth-glow-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+          type="submit"
+          disabled={disabled}
         >
-          <button
-            className="group/btn relative block h-11 w-full rounded-[12px] bg-[color:var(--hub-accent)] text-sm font-medium text-white transition-colors hover:bg-[color:var(--auth-glow-hover)] disabled:cursor-not-allowed disabled:opacity-50"
-            type="submit"
-            disabled={disabled}
-          >
-            {submitButton} &rarr;
-            <BottomGradient />
-          </button>
-        </BoxReveal>
+          {submitButton} &rarr;
+          <BottomGradient />
+        </button>
 
         {textVariantButton && goTo && (
-          <BoxReveal boxColor="var(--skeleton)" duration={0.3}>
-            <section className="mt-4 text-center">
-              <button
-                className="text-sm text-[color:var(--hub-accent)] outline-none hover:underline"
-                onClick={goTo}
-              >
-                {textVariantButton}
-              </button>
-            </section>
-          </BoxReveal>
+          <div className="mt-4 text-center">
+            <button
+              className="text-sm text-[color:var(--hub-accent)] outline-none hover:underline"
+              onClick={goTo}
+            >
+              {textVariantButton}
+            </button>
+          </div>
         )}
       </form>
-    </section>
+    </div>
   );
 });
 
