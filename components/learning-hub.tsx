@@ -4,7 +4,6 @@ import { useMemo, useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { isHomePath } from "@/lib/nav"
-import { useSession } from "next-auth/react"
 import { BookOpen, FileText, GraduationCap, Trophy, Clock3, ArrowLeft, ArrowRight, Play, CheckCircle2, Award } from "lucide-react"
 import { chaptersFor, courses, curricula, levels, makeQuestions } from "@/lib/catalog"
 import { getLesson } from "@/lib/learning-content"
@@ -57,8 +56,7 @@ export default function LearningHub({ section }: { section: Section }) {
   const isHomePage = isHomePath(usePathname())
   const { isOnline } = useNetworkStatus()
   const { dataSaver } = usePwaSettings()
-  const { data: session, status: sessionStatus } = useSession()
-  const { points, pendingPoints, isStoredLocallyOnly, awardedKeys, addPoints } = useUserPoints()
+  const { points, pendingPoints, isStoredLocallyOnly, awardedKeys, addPoints, isAuthenticated, currentName } = useUserPoints()
   const [pointNotice, setPointNotice] = useState<string | null>(null)
   const [quizSummary, setQuizSummary] = useState<{ correct: number; wrong: number; earned: number } | null>(null)
 
@@ -77,7 +75,7 @@ export default function LearningHub({ section }: { section: Section }) {
   const [started, setStarted] = useState(section !== "tryout")
   const [answers, setAnswers] = useState<Record<number, number>>({})
   const [attemptStatus, setAttemptStatus] = useState("")
-  const [ranking, setRanking] = useState<{ username: string; score: number; total: number }[]>([])
+  const [ranking, setRanking] = useState<{ id: string; name: string; points: number; isCurrentUser: boolean }[]>([])
   const [rankingReady, setRankingReady] = useState(false)
   const [localAttempts, setLocalAttempts] = useState<LocalAttemptRecord[]>([])
   const [noteText, setNoteText] = useState("")
@@ -166,14 +164,14 @@ export default function LearningHub({ section }: { section: Section }) {
       setRankingReady(false)
       return
     }
-    fetch("/api/attempts")
+    fetch("/api/leaderboard", { cache: "no-store" })
       .then((r) => r.json())
-      .then((data) => {
+      .then((data: { configured?: boolean; entries?: { id: string; name: string; points: number; isCurrentUser: boolean }[] }) => {
         setRanking(data.entries ?? [])
         setRankingReady(Boolean(data.configured))
       })
       .catch(() => setRankingReady(false))
-  }, [section, isOnline])
+  }, [section, isOnline, points])
 
   const finishTryout = async () => {
     const score = questions.reduce((sum, item, i) => sum + (answers[i] === item.answer ? 1 : 0), 0)
@@ -282,8 +280,7 @@ export default function LearningHub({ section }: { section: Section }) {
   }
 
   const leaderboardEntries = useMemo(() => {
-    if (sessionStatus !== "authenticated" || !session?.user) return []
-    const currentName = session.user.name || session.user.email || "Kamu"
+    if (!isAuthenticated) return []
     const entries: { id: string; name: string; points: number; isCurrentUser: boolean }[] = [
       {
         id: "current-user",
@@ -293,25 +290,21 @@ export default function LearningHub({ section }: { section: Section }) {
       },
     ]
 
-    if (rankingReady && ranking.length > 0) {
-      const serverTotals = new Map<string, number>()
+    if (rankingReady) {
       for (const item of ranking) {
-        if (!item.username || item.username === currentName) continue
-        const pts = 10 + item.score * 3
-        serverTotals.set(item.username, (serverTotals.get(item.username) ?? 0) + pts)
-      }
-      serverTotals.forEach((pts, username) => {
+        // Baris user sendiri diganti versi lokal agar poin terbaru langsung terlihat.
+        if (item.isCurrentUser || item.name === currentName) continue
         entries.push({
-          id: `server-${username}`,
-          name: username,
-          points: pts,
+          id: item.id,
+          name: item.name,
+          points: item.points,
           isCurrentUser: false,
         })
-      })
+      }
     }
 
     return entries.sort((a, b) => b.points - a.points)
-  }, [points, ranking, rankingReady, session?.user, sessionStatus])
+  }, [points, ranking, rankingReady, isAuthenticated, currentName])
 
   const timer = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`
   const title = {
@@ -815,7 +808,7 @@ export default function LearningHub({ section }: { section: Section }) {
                 </div>
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <h2 className="m-0">Belajar konsisten, maju bersama.</h2>
-                  {sessionStatus === "authenticated" && (
+                  {isAuthenticated && (
                     <div className="inline-flex items-center gap-2">
                       <span className="inline-flex items-center gap-1 rounded-md border border-emerald-700/60 bg-emerald-950/60 px-2.5 py-1 text-xs font-semibold text-emerald-300">
                         <Award size={14} aria-hidden="true" />
@@ -854,7 +847,7 @@ export default function LearningHub({ section }: { section: Section }) {
                   </button>
                 </div>
 
-                {sessionStatus !== "authenticated" ? (
+                {!isAuthenticated ? (
                   <div className="empty-ranking">
                     <Trophy size={24} />
                     <b>Silakan masuk untuk melihat peringkat</b>

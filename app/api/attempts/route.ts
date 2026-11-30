@@ -1,19 +1,16 @@
 import { NextResponse } from "next/server"
-import { cookies } from "next/headers"
-import { jwtVerify } from "jose"
 import { prisma } from "@/lib/prisma"
+import { getSessionUser } from "@/lib/session"
 
 export async function POST(request: Request) {
-  const secret = process.env.AUTH_SECRET
-  if (!secret || !process.env.DATABASE_URL) return NextResponse.json({ error: "Database belum dikonfigurasi." }, { status: 503 })
-  const token = cookies().get("triks_session")?.value
-  if (!token) return NextResponse.json({ error: "Masuk untuk menyimpan hasil." }, { status: 401 })
+  if (!process.env.DATABASE_URL) return NextResponse.json({ error: "Database belum dikonfigurasi." }, { status: 503 })
+  const user = await getSessionUser()
+  if (!user) return NextResponse.json({ error: "Masuk untuk menyimpan hasil." }, { status: 401 })
   try {
-    const { payload } = await jwtVerify(token, new TextEncoder().encode(secret))
     const data = await request.json()
     const score = Math.max(0, Math.min(20, Number(data.score)))
     const durationSec = Math.max(0, Math.min(1800, Number(data.durationSec)))
-    const attempt = await prisma.attempt.create({ data: { userId: String(payload.sub), section: String(data.section ?? "Tryout per bab").slice(0, 100), score, total: 20, durationSec } })
+    const attempt = await prisma.attempt.create({ data: { userId: user.id, section: String(data.section ?? "Tryout per bab").slice(0, 100), score, total: 20, durationSec } })
     return NextResponse.json({ id: attempt.id, score })
   } catch { return NextResponse.json({ error: "Sesi tidak valid atau hasil gagal disimpan." }, { status: 401 }) }
 }

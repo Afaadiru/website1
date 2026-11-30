@@ -51,11 +51,28 @@ function writePoints(userId: string, next: PointsStoreState) {
   }
 }
 
+async function pushPoints(total: number): Promise<boolean> {
+  try {
+    const res = await fetch("/api/points", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ points: total }),
+    })
+    return res.ok
+  } catch {
+    return false
+  }
+}
+
 export function useUserPoints() {
   const { data: session, status } = useSession()
   const { isOnline } = useNetworkStatus()
 
-  const userId = session?.user?.email || session?.user?.name || "guest"
+  const sessionName = session?.user?.email || session?.user?.name || null
+  // Identitas server (nama pengguna yang tersimpan di database) diutamakan.
+  const [serverUser, setServerUser] = useState<{ username: string; points: number } | null>(null)
+  const userId = serverUser?.username || sessionName || "guest"
+
   const [state, setState] = useState<PointsStoreState>(DEFAULT_STATE)
 
   useEffect(() => {
@@ -75,11 +92,61 @@ export function useUserPoints() {
     }
   }, [userId])
 
-  // Saat kembali online, sinkronkan antrean poin lokal
+  // Ambil identitas dari server, lalu gabungkan poin lokal dengan poin tersimpan.
   useEffect(() => {
-    if (!isOnline || state.pendingPoints <= 0) return
+    if (!isOnline) return
+    let active = true
+    fetch("/api/points", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data: { authenticated?: boolean; username?: string; points?: number }) => {
+        if (!active || !data?.authenticated || !data.username) return
+        const username = String(data.username)
+        const serverPoints = Number(data.points) || 0
+        setServerUser({ username, points: serverPoints })
+
+        const local = readPoints(username)
+        const guest = readPoints("guest")
+        // Pindahkan poin yang sempat tercatat sebagai tamu (mis. sebelum sesi terbaca).
+        const localTotal = Math.max(local.points, guest.points)
+        const awardedKeys = Array.from(new Set([...local.awardedKeys, ...guest.awardedKeys]))
+
+        if (localTotal > serverPoints) {
+          const merged: PointsStoreState = {
+            points: localTotal,
+            pendingPoints: 0,
+            awardedKeys,
+            updatedAt: Date.now(),
+          }
+          writePoints(username, merged)
+          setState(merged)
+          void pushPoints(localTotal)
+        } else if (serverPoints > local.points) {
+          const merged: PointsStoreState = {
+            ...local,
+            points: serverPoints,
+            pendingPoints: 0,
+            awardedKeys,
+            updatedAt: Date.now(),
+          }
+          writePoints(username, merged)
+          setState(merged)
+        }
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [isOnline, status])
+
+  // Saat kembali online, sinkronkan antrean poin lokal ke server.
+  useEffect(() => {
+    if (!isOnline || !serverUser) return
+    if (state.pendingPoints <= 0) return
     const current = readPoints(userId)
-    if (current.pendingPoints > 0) {
+    if (current.pendingPoints <= 0) return
+    let active = true
+    void pushPoints(current.points).then((ok) => {
+      if (!active || !ok) return
       const synced: PointsStoreState = {
         ...current,
         pendingPoints: 0,
@@ -87,8 +154,11 @@ export function useUserPoints() {
       }
       writePoints(userId, synced)
       setState(synced)
+    })
+    return () => {
+      active = false
     }
-  }, [isOnline, state.pendingPoints, userId])
+  }, [isOnline, serverUser, state.pendingPoints, userId])
 
   /**
    * Tambah poin belajar (default +10).
@@ -110,14 +180,18 @@ export function useUserPoints() {
       }
       writePoints(userId, next)
       setState(next)
+      if (!offline && serverUser) {
+        void pushPoints(next.points)
+      }
       return { added: true, total: next.points }
     },
-    [isOnline, userId]
+    [isOnline, userId, serverUser]
   )
 
   return {
     userId,
-    isAuthenticated: status === "authenticated",
+    isAuthenticated: Boolean(serverUser) || status === "authenticated",
+    currentName: serverUser?.username || sessionName || "Kamu",
     points: state.points,
     pendingPoints: state.pendingPoints,
     awardedKeys: state.awardedKeys,
