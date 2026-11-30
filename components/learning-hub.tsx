@@ -422,7 +422,7 @@ export default function LearningHub({ section }: { section: Section }) {
           </div>
         )}
 
-        <div className="hub-layout">
+        <div className={section === "ranking" ? "hub-layout ranking-layout" : "hub-layout"}>
           {/* Sidebar disembunyikan jika di halaman ranking agar tabel lebih luas */}
           {section !== "ranking" && (
             <aside className="hub-outline">
@@ -449,7 +449,10 @@ export default function LearningHub({ section }: { section: Section }) {
             </aside>
           )}
 
-          <section className={`hub-content ${section === "ranking" ? "w-full" : ""}`}>
+          <section
+            className="hub-content"
+            style={section === "ranking" ? { gridColumn: "1 / -1" } : undefined}
+          >
             {section === "materi" && (
               <>
                 <div className="content-meta">

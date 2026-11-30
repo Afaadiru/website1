@@ -365,6 +365,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-text); 
 .hub-filters select { height: 46px; border: 1px solid var(--hub-line); border-radius: 0; color: var(--hub-ink); font-family: inherit; font-size: 14px; }
 .hub-filters select:focus-visible,.hub-outline button:focus-visible,.hub-button:focus-visible,.choices button:focus-visible { outline: 2px solid var(--hub-accent); outline-offset: 2px; }
 .hub-layout { align-items: start; grid-template-columns: minmax(220px, 270px) minmax(0, 1fr); gap: 20px; }
+.hub-layout.ranking-layout { grid-template-columns: minmax(0, 1fr); }
 .hub-outline,.hub-content { min-width: 0; border: 1px solid var(--hub-line); border-radius: 0; background: #fff; }
 .hub-outline { max-height: none; overflow: visible; padding: 18px 13px; }
 .outline-label { padding: 4px 9px 14px; }
