@@ -18,7 +18,7 @@ import CountUp from "@/components/react-bits/CountUp/CountUp";
 import ShinyText from "@/components/react-bits/ShinyText/ShinyText";
 import Magnet from "@/components/react-bits/Magnet/Magnet";
 import SpotlightCard from "@/components/react-bits/SpotlightCard/SpotlightCard";
-import ScrollVelocity from "@/components/react-bits/ScrollVelocity/ScrollVelocity";
+import SubjectMarquee from "@/components/SubjectMarquee";
 import AnimatedContent from "@/components/react-bits/AnimatedContent/AnimatedContent";
 
 type StudyMode = "materi" | "latihan" | "tryout"
@@ -59,15 +59,6 @@ const learningSteps = [
     title: "Ukur kesiapan",
     body: "Simulasi tryout bertimer 30 menit. Hasil tersimpan otomatis dan ikut papan peringkat.",
   },
-]
-
-const subjects = [
-  "Matematika",
-  "Bahasa Indonesia",
-  "Bahasa Inggris",
-  "Penalaran Umum",
-  "Literasi",
-  "UTBK-SNBT",
 ]
 
 function Arrow() {
@@ -279,22 +270,6 @@ function Hero({ mode, onModeChange, reduceMotion }: { mode: StudyMode; onModeCha
         </div>
       </div>
     </section>
-  )
-}
-
-function SubjectMarquee() {
-  return (
-    <div className="study-marquee" aria-label="Mata pelajaran yang tersedia">
-      <ScrollVelocity
-        texts={subjects}
-        velocity={38}
-        numCopies={4}
-        className="study-marquee__item"
-        separator={<span className="study-marquee__dot" aria-hidden="true">✦</span>}
-        gap={18}
-        fadeEdges
-      />
-    </div>
   )
 }
 

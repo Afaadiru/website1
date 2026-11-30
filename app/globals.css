@@ -1847,23 +1847,66 @@ html.dark { color-scheme: dark; }
   50% { transform: translateY(-8px); }
 }
 
-/* Marquee mata pelajaran */
-.home-page main > .study-marquee {
-  height: auto !important;
-  min-height: auto !important;
-  padding: 0 !important;
-  border-block: 1px solid rgba(15, 23, 42, 0.08);
-  background: #fff;
+/* Mata pelajaran — satu baris, pita tinta dengan titik lime dari logo "T." */
+.subject-marquee {
+  position: relative;
+  background: #0b1220;
+  color: #f5f7fb;
+  border-block: 1px solid rgba(255, 255, 255, 0.12);
 }
-.study-marquee { padding: 18px 0; }
-.study-marquee__item {
-  color: #0b1220;
-  font-family: var(--font-display, inherit);
-  font-size: clamp(20px, 2.4vw, 30px) !important;
-  font-weight: 500;
-  letter-spacing: -0.03em;
+.subject-marquee__viewport {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
 }
-.study-marquee__dot { color: #002fa7; font-size: 0.62em; vertical-align: middle; }
+.subject-marquee__track {
+  width: max-content;
+  animation: subject-marquee-scroll 42s linear infinite;
+  will-change: transform;
+}
+.subject-marquee__group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.subject-marquee__item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding-block: clamp(20px, 2.6vw, 30px);
+}
+.subject-marquee__name {
+  color: inherit;
+  font-family: "Onest", var(--font-display, sans-serif);
+  font-size: clamp(28px, 4.2vw, 52px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  transition: color 160ms ease;
+}
+.subject-marquee__dot {
+  width: 12px;
+  height: 12px;
+  margin-inline: clamp(24px, 3.2vw, 44px);
+  border-radius: 50%;
+  background: #dafa9c;
+  flex: none;
+}
+.subject-marquee__item:hover .subject-marquee__name { color: #dafa9c; }
+@media (hover: hover) and (pointer: fine) {
+  .subject-marquee__viewport:hover .subject-marquee__track { animation-play-state: paused; }
+}
+@keyframes subject-marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-33.3333%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .subject-marquee__viewport { overflow-x: auto; }
+  .subject-marquee__track { animation: none; }
+  .subject-marquee__group[aria-hidden="true"] { display: none; }
+}
 
 /* Langkah belajar */
 .home-page main > .study-steps-section {
@@ -1983,7 +2026,8 @@ html.dark { color-scheme: dark; }
   .home-page .study-btn { width: 100%; justify-content: center; }
   .study-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; margin-top: 30px; }
   .study-float { display: none; }
-  .study-marquee { padding: 13px 0; }
+  .subject-marquee__item { padding-block: 16px; }
+  .subject-marquee__dot { width: 8px; height: 8px; margin-inline: 20px; }
   .home-page .study-section-title { font-size: clamp(30px, 9vw, 40px); }
   .study-step { border-radius: 16px; }
   .study-step-note { align-items: flex-start; }
@@ -2019,9 +2063,7 @@ html.dark { color-scheme: dark; }
 .dark .home-page .study-preview-card { --spotlight-card-surface: rgba(15, 23, 42, 0.9); }
 .dark .study-preview-card .study-window { background: #0f172a !important; }
 .dark .study-float { border-color: #334155; background: rgba(15, 23, 42, 0.92); color: #e2e8f0; }
-.dark .home-page main > .study-marquee { border-color: #263244; background: #0f172a; }
-.dark .study-marquee__item { color: #e2e8f0; }
-.dark .study-marquee__dot { color: #93b4ff; }
+.dark .subject-marquee { background: #0f172a; border-color: #263244; color: #e8edf5; }
 .dark .home-page main > .study-steps-section { background: #0b1120; }
 .dark .study-step { border-color: #263244; background: linear-gradient(180deg, #0f172a, #0b1120); }
 .dark .study-step:hover { border-color: rgba(147, 180, 255, 0.32); }
