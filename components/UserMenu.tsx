@@ -1,11 +1,13 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { signOut, useSession } from "next-auth/react"
 import { ChevronDown, LogOut, Award, Settings } from "lucide-react"
 import { useNetworkStatus } from "@/hooks/useNetworkStatus"
 import { useUserPoints } from "@/hooks/useUserPoints"
+
+const MENU_ID = "user-menu-panel"
 
 export function UserMenu({ className = "hub-account" }: { className?: string }) {
   const { data: session, status } = useSession()
@@ -13,24 +15,52 @@ export function UserMenu({ className = "hub-account" }: { className?: string }) 
   const { points, pendingPoints } = useUserPoints()
   const [open, setOpen] = useState(false)
   const [imgFailed, setImgFailed] = useState(false)
-  const menuRef = useRef<HTMLDivElement>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  const close = useCallback((restoreFocus = false) => {
+    setOpen(false)
+    if (restoreFocus) buttonRef.current?.focus()
+  }, [])
 
   useEffect(() => {
-    const onDocClick = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-        setOpen(false)
-      }
+    if (!open) return
+
+    const onDocPointerDown = (e: MouseEvent | TouchEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) close()
     }
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false)
+      if (e.key === "Escape") {
+        e.preventDefault()
+        close(true)
+      }
     }
-    document.addEventListener("mousedown", onDocClick)
+
+    document.addEventListener("mousedown", onDocPointerDown)
+    document.addEventListener("touchstart", onDocPointerDown)
     document.addEventListener("keydown", onKeyDown)
     return () => {
-      document.removeEventListener("mousedown", onDocClick)
+      document.removeEventListener("mousedown", onDocPointerDown)
+      document.removeEventListener("touchstart", onDocPointerDown)
       document.removeEventListener("keydown", onKeyDown)
     }
-  }, [])
+  }, [open, close])
+
+  // Navigasi keyboard di dalam dropdown (ArrowDown/ArrowUp/Home/End)
+  const onPanelKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return
+    const items = Array.from(panelRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])
+    if (items.length === 0) return
+    e.preventDefault()
+    const active = document.activeElement as HTMLElement | null
+    const index = active ? items.indexOf(active) : -1
+    let next = 0
+    if (e.key === "ArrowDown") next = index < 0 ? 0 : (index + 1) % items.length
+    if (e.key === "ArrowUp") next = index < 0 ? items.length - 1 : (index - 1 + items.length) % items.length
+    if (e.key === "End") next = items.length - 1
+    items[next]?.focus()
+  }
 
   if (status !== "authenticated" || !session?.user) {
     return (
@@ -45,85 +75,108 @@ export function UserMenu({ className = "hub-account" }: { className?: string }) 
   }
 
   const name = session.user.name || session.user.email || "Pelajar"
-  const initials = name
-    .split(" ")
-    .map((p) => p[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase()
+  const initials =
+    name
+      .split(" ")
+      .map((part) => part[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase() || "P"
 
   return (
-    <div className="relative inline-block" ref={menuRef}>
+    <div className="relative inline-block" ref={rootRef}>
       <button
+        ref={buttonRef}
+        id="user-menu-trigger"
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => (open ? close() : setOpen(true))}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowDown" && !open) {
+            e.preventDefault()
+            setOpen(true)
+          }
+        }}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="inline-flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 shadow-sm transition hover:border-slate-300 hover:bg-slate-50"
+        aria-controls={open ? MENU_ID : undefined}
+        title={name}
+        className="flex max-w-full items-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700/30 focus-visible:ring-offset-1"
       >
         {session.user.image && !imgFailed ? (
+          // eslint-disable-next-line @next/next/no-img-element
           <img
             src={session.user.image}
-            alt={name}
+            alt=""
             width={32}
             height={32}
+            referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
             className="h-8 w-8 shrink-0 rounded-full object-cover"
           />
         ) : (
-          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-700 text-xs font-semibold text-white">
+          <span
+            aria-hidden="true"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-700 text-xs font-semibold leading-none text-white"
+          >
             {initials}
           </span>
         )}
-        <span className="max-w-[120px] truncate text-left md:max-w-[150px]">{name}</span>
+        <span className="max-w-[150px] truncate text-left">{name}</span>
         <ChevronDown
           size={15}
           aria-hidden="true"
-          className={`shrink-0 text-slate-500 transition-transform ${open ? "rotate-180" : ""}`}
+          className={`shrink-0 text-slate-500 transition-transform duration-150 ${open ? "rotate-180" : ""}`}
         />
       </button>
 
       {open && (
         <div
+          id={MENU_ID}
+          ref={panelRef}
           role="menu"
-          className="absolute right-0 z-50 mt-2 w-64 rounded-lg border border-slate-200 bg-white p-1.5 text-sm text-slate-700 shadow-lg"
+          aria-labelledby="user-menu-trigger"
+          onKeyDown={onPanelKeyDown}
+          className="absolute right-0 z-50 mt-2 w-64 max-w-[calc(100vw-3rem)] rounded-md border border-slate-200 bg-white p-1.5 text-sm text-slate-700 shadow-lg ring-1 ring-black/5"
         >
-          {/* Header dropdown: Nama Lengkap, Email, dan Poin */}
-          <div className="px-3 py-2.5">
-            <div className="truncate font-semibold text-slate-900">{name}</div>
+          {/* Header: nama lengkap + email */}
+          <div className="px-3 py-2.5" role="none">
+            <p className="truncate font-semibold text-slate-900">{name}</p>
             {session.user.email && (
-              <div className="mt-0.5 truncate text-xs text-slate-500">{session.user.email}</div>
+              <p className="mt-0.5 truncate text-xs font-normal text-slate-500">{session.user.email}</p>
             )}
-            <div className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700">
+            <span className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700">
               <Award size={13} aria-hidden="true" />
               <span>{points} Poin Belajar</span>
-              {pendingPoints > 0 && <span className="text-amber-700">(tersimpan lokal)</span>}
-            </div>
+              {pendingPoints > 0 && <span className="text-amber-700">(lokal)</span>}
+            </span>
           </div>
 
-          <hr className="my-1 border-slate-200" />
+          {/* Garis pemisah */}
+          <div className="my-1 h-px bg-slate-200" role="none" />
 
-          {/* Body dropdown */}
+          {/* Body: pengaturan/peringkat, lalu keluar */}
           <Link
             href="/ranking"
             role="menuitem"
-            onClick={() => setOpen(false)}
-            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-slate-700 transition hover:bg-slate-100"
+            tabIndex={-1}
+            onClick={() => close()}
+            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-slate-700 outline-none transition-colors hover:bg-slate-100 focus-visible:bg-slate-100"
           >
-            <Settings size={15} aria-hidden="true" className="text-slate-500" />
+            <Settings size={15} aria-hidden="true" className="shrink-0 text-slate-500" />
             <span>Peringkat &amp; Poin Saya</span>
           </Link>
 
           <button
             type="button"
             role="menuitem"
+            tabIndex={-1}
             onClick={() => {
-              setOpen(false)
+              close()
               void signOut({ callbackUrl: "/masuk" })
             }}
-            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium text-red-600 transition hover:bg-red-50"
+            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium text-red-600 outline-none transition-colors hover:bg-red-50 focus-visible:bg-red-50"
           >
-            <LogOut size={15} aria-hidden="true" />
+            <LogOut size={15} aria-hidden="true" className="shrink-0" />
             <span>Keluar</span>
           </button>
         </div>

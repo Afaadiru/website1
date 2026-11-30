@@ -3,6 +3,7 @@
 import { useMemo, useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { isHomePath } from "@/lib/nav"
 import { useSession } from "next-auth/react"
 import { BookOpen, FileText, GraduationCap, Trophy, Clock3, ArrowLeft, ArrowRight, Play, CheckCircle2, Award } from "lucide-react"
 import { chaptersFor, courses, curricula, levels, makeQuestions } from "@/lib/catalog"
@@ -48,20 +49,22 @@ function Latex({ children }: { children: string }) {
 
 function calculateAccuracyPoints(correct: number, total: number, mode: "bank-soal" | "tryout") {
   const wrong = Math.max(0, total - correct)
-  // Semakin sedikit salahnya, semakin besar poin yang diperoleh
   const earned = mode === "tryout" ? 10 + correct * 3 : 5 + correct * 2
   return { correct, wrong, earned }
 }
 
 export default function LearningHub({ section }: { section: Section }) {
-  const pathname = usePathname()
-  const isHomePage = pathname === "/" || pathname === "/home"
+  const isHomePage = isHomePath(usePathname())
   const { isOnline } = useNetworkStatus()
   const { dataSaver } = usePwaSettings()
   const { data: session, status: sessionStatus } = useSession()
   const { points, pendingPoints, isStoredLocallyOnly, awardedKeys, addPoints } = useUserPoints()
   const [pointNotice, setPointNotice] = useState<string | null>(null)
   const [quizSummary, setQuizSummary] = useState<{ correct: number; wrong: number; earned: number } | null>(null)
+
+  // State untuk Tab Peringkat
+  const [rankingTab, setRankingTab] = useState<"keseluruhan" | "tryout">("keseluruhan")
+  const [selectedTryout, setSelectedTryout] = useState("utbk-1")
 
   const [curriculum, setCurriculum] = useState<string>(curricula[0])
   const [level, setLevel] = useState<string>("X")
@@ -91,7 +94,6 @@ export default function LearningHub({ section }: { section: Section }) {
   const question = questions[questionIndex]
   const chapterKey = `${courseId}::${chapter}`
 
-  // Muat progres, catatan pribadi, & riwayat lokal dari IndexedDB
   useEffect(() => {
     let active = true
     void dbGet<NoteRecord>("notes", chapterKey).then((rec) => {
@@ -120,7 +122,6 @@ export default function LearningHub({ section }: { section: Section }) {
     })
   }, [])
 
-  // Tambah +5 poin setiap mempelajari bab baru di Materi atau Diktat (unik per bab)
   useEffect(() => {
     if (section !== "materi" && section !== "diktat") return
     const res = addPoints(5, `belajar:${courseId}:${chapter}`)
@@ -133,7 +134,6 @@ export default function LearningHub({ section }: { section: Section }) {
     }
   }, [section, courseId, chapter, addPoints, isOnline])
 
-  // Simpan progres belajar otomatis ke IndexedDB (offline-first)
   useEffect(() => {
     if (section !== "materi" && section !== "bank-soal") return
     const timer = window.setTimeout(() => {
@@ -175,7 +175,6 @@ export default function LearningHub({ section }: { section: Section }) {
       .catch(() => setRankingReady(false))
   }, [section, isOnline])
 
-  // Offline-first: simpan ke IndexedDB & outbox dulu, baru sync ke server
   const finishTryout = async () => {
     const score = questions.reduce((sum, item, i) => sum + (answers[i] === item.answer ? 1 : 0), 0)
     const durationSec = 1800 - seconds
@@ -185,7 +184,6 @@ export default function LearningHub({ section }: { section: Section }) {
     setChecked(true)
     setStarted(false)
 
-    // 1. Simpan lokal terlebih dahulu (client-wins, tidak akan pernah hilang)
     const localRecord: LocalAttemptRecord = {
       id: attemptId,
       section: sectionLabel,
@@ -211,7 +209,6 @@ export default function LearningHub({ section }: { section: Section }) {
     })
     setCompletedChapters((prev) => ({ ...prev, [chapterKey]: true }))
 
-    // 2. Tambah poin tryout: semakin sedikit salahnya semakin besar poinnya
     const { wrong, earned } = calculateAccuracyPoints(score, questions.length, "tryout")
     const ptsResult = addPoints(earned, `tryout:${courseId}:${chapter}:${attemptId}`)
     if (ptsResult.added) {
@@ -222,7 +219,6 @@ export default function LearningHub({ section }: { section: Section }) {
       )
     }
 
-    // 3. Masukkan ke Outbox queue untuk dikirim ke server
     const payload = JSON.stringify({ score, durationSec, section: sectionLabel })
     await enqueueOutbox({
       url: "/api/attempts",
@@ -297,7 +293,6 @@ export default function LearningHub({ section }: { section: Section }) {
       },
     ]
 
-    // Gabungkan data peserta asli dari server (tanpa nama template/dummy)
     if (rankingReady && ranking.length > 0) {
       const serverTotals = new Map<string, number>()
       for (const item of ranking) {
@@ -371,80 +366,90 @@ export default function LearningHub({ section }: { section: Section }) {
           RUANG BELAJAR <span>·</span> {isUtbk ? "PERSIAPAN UTBK-SNBT" : `KELAS ${level}`}
         </div>
         <h1>{title}</h1>
-        <p className="hub-lead">Pilih kurikulum, kelas, pelajaran, dan bab untuk mulai belajar.</p>
+        <p className="hub-lead">
+          {section === "ranking" 
+            ? "Poin dikumpulkan dari materi tamat, latihan, dan tryout. Peringkat diperbarui otomatis."
+            : "Pilih kurikulum, kelas, pelajaran, dan bab untuk mulai belajar."}
+        </p>
 
-        <div className={`hub-filters ${isUtbk ? "utbk-filters" : ""}`}>
-          <label>
-            Kurikulum
-            <select value={curriculum} onChange={(e) => setCurriculum(e.target.value)}>
-              {curricula.map((v) => (
-                <option key={v}>{v}</option>
-              ))}
-            </select>
-          </label>
-          {!isUtbk && (
+        {/* Filter disembunyikan jika di halaman ranking */}
+        {section !== "ranking" && (
+          <div className={`hub-filters ${isUtbk ? "utbk-filters" : ""}`}>
             <label>
-              Kelas
-              <select
-                value={level}
-                onChange={(e) => {
-                  setLevel(e.target.value)
-                  changeChapter(0)
-                }}
-              >
-                {levels.map((v) => (
+              Kurikulum
+              <select value={curriculum} onChange={(e) => setCurriculum(e.target.value)}>
+                {curricula.map((v) => (
                   <option key={v}>{v}</option>
                 ))}
               </select>
             </label>
-          )}
-          <label>
-            Pelajaran
-            <select value={courseId} onChange={(e) => changeCourse(e.target.value)}>
-              {courses.map((v) => (
-                <option key={v.id} value={v.id}>
-                  {v.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Bab
-            <select value={chapterIndex} onChange={(e) => changeChapter(Number(e.target.value))}>
-              {chapterList.map((v, i) => (
-                <option key={v} value={i}>
-                  Bab {i + 1} · {v}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
+            {!isUtbk && (
+              <label>
+                Kelas
+                <select
+                  value={level}
+                  onChange={(e) => {
+                    setLevel(e.target.value)
+                    changeChapter(0)
+                  }}
+                >
+                  {levels.map((v) => (
+                    <option key={v}>{v}</option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <label>
+              Pelajaran
+              <select value={courseId} onChange={(e) => changeCourse(e.target.value)}>
+                {courses.map((v) => (
+                  <option key={v.id} value={v.id}>
+                    {v.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Bab
+              <select value={chapterIndex} onChange={(e) => changeChapter(Number(e.target.value))}>
+                {chapterList.map((v, i) => (
+                  <option key={v} value={i}>
+                    Bab {i + 1} · {v}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        )}
 
         <div className="hub-layout">
-          <aside className="hub-outline">
-            <span className="outline-label">DAFTAR BAB</span>
-            {chapterList.map((item, i) => {
-              const done = completedChapters[`${courseId}::${item}`]
-              return (
-                <button
-                  key={item}
-                  onClick={() => changeChapter(i)}
-                  className={chapterIndex === i ? "selected" : ""}
-                >
-                  <span>{String(i + 1).padStart(2, "0")}</span>
-                  {item}
-                  {done && <CheckCircle2 size={14} className="ml-auto shrink-0 text-emerald-400" aria-label="Sudah dipelajari" />}
-                </button>
-              )
-            })}
-            <p className="curriculum-note">
-              {isUtbk
-                ? "Topik persiapan mengikuti subtes UTBK-SNBT; lihat kerangka resmi untuk cakupan terbaru."
-                : "Capaian Kurikulum Merdeka ditetapkan per fase. Urutan dan kedalaman topik dapat berbeda mengikuti ATP sekolah."}
-            </p>
-          </aside>
+          {/* Sidebar disembunyikan jika di halaman ranking agar tabel lebih luas */}
+          {section !== "ranking" && (
+            <aside className="hub-outline">
+              <span className="outline-label">DAFTAR BAB</span>
+              {chapterList.map((item, i) => {
+                const done = completedChapters[`${courseId}::${item}`]
+                return (
+                  <button
+                    key={item}
+                    onClick={() => changeChapter(i)}
+                    className={chapterIndex === i ? "selected" : ""}
+                  >
+                    <span>{String(i + 1).padStart(2, "0")}</span>
+                    {item}
+                    {done && <CheckCircle2 size={14} className="ml-auto shrink-0 text-emerald-400" aria-label="Sudah dipelajari" />}
+                  </button>
+                )
+              })}
+              <p className="curriculum-note">
+                {isUtbk
+                  ? "Topik persiapan mengikuti subtes UTBK-SNBT; lihat kerangka resmi untuk cakupan terbaru."
+                  : "Capaian Kurikulum Merdeka ditetapkan per fase. Urutan dan kedalaman topik dapat berbeda mengikuti ATP sekolah."}
+              </p>
+            </aside>
+          )}
 
-          <section className="hub-content">
+          <section className={`hub-content ${section === "ranking" ? "w-full" : ""}`}>
             {section === "materi" && (
               <>
                 <div className="content-meta">
@@ -481,7 +486,6 @@ export default function LearningHub({ section }: { section: Section }) {
                   )}
                 </div>
 
-                {/* Catatan pribadi lokal (IndexedDB) */}
                 <div className="mt-4 rounded-xl border border-slate-700/70 bg-slate-900/50 p-3">
                   <div className="mb-1.5 flex items-center justify-between text-xs text-slate-300">
                     <span className="font-semibold">Catatan Pribadi (Tersimpan Lokal)</span>
@@ -823,6 +827,30 @@ export default function LearningHub({ section }: { section: Section }) {
                   )}
                 </div>
 
+                {/* TABS NAVIGATION */}
+                <div className="mb-6 flex gap-4 border-b border-slate-700/70">
+                  <button
+                    onClick={() => setRankingTab("keseluruhan")}
+                    className={`pb-2 text-sm font-semibold transition-colors ${
+                      rankingTab === "keseluruhan"
+                        ? "border-b-2 border-emerald-500 text-emerald-400"
+                        : "text-slate-400 hover:text-slate-200"
+                    }`}
+                  >
+                    Peringkat Keseluruhan
+                  </button>
+                  <button
+                    onClick={() => setRankingTab("tryout")}
+                    className={`pb-2 text-sm font-semibold transition-colors ${
+                      rankingTab === "tryout"
+                        ? "border-b-2 border-emerald-500 text-emerald-400"
+                        : "text-slate-400 hover:text-slate-200"
+                    }`}
+                  >
+                    Peringkat Tryout
+                  </button>
+                </div>
+
                 {sessionStatus !== "authenticated" ? (
                   <div className="empty-ranking">
                     <Trophy size={24} />
@@ -838,37 +866,62 @@ export default function LearningHub({ section }: { section: Section }) {
                   </div>
                 ) : (
                   <>
-                    <div className="ranking-table mb-6">
-                      <div className="ranking-head">
-                        <span>POSISI</span>
-                        <span>NAMA PELAJAR</span>
-                        <span>POIN</span>
-                      </div>
-                      {leaderboardEntries.map((entry, i) => (
-                        <div
-                          className={`ranking-row ${
-                            entry.isCurrentUser
-                              ? "!border-emerald-500/70 !bg-emerald-950/60 text-emerald-100"
-                              : ""
-                          }`}
-                          key={entry.id}
-                        >
-                          <span>{String(i + 1).padStart(2, "0")}</span>
-                          <b className="flex items-center gap-2">
-                            <span>{entry.name}</span>
-                            {entry.isCurrentUser && (
-                              <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold uppercase text-emerald-300">
-                                Kamu
-                              </span>
-                            )}
-                          </b>
-                          <strong>{entry.points} pts</strong>
+                    {/* KONTEN TAB 1: KESELURUHAN */}
+                    {rankingTab === "keseluruhan" && (
+                      <div className="ranking-table mb-6">
+                        <div className="ranking-head">
+                          <span>POSISI</span>
+                          <span>NAMA PELAJAR</span>
+                          <span>POIN</span>
                         </div>
-                      ))}
-                    </div>
+                        {leaderboardEntries.map((entry, i) => (
+                          <div
+                            className={`ranking-row ${
+                              entry.isCurrentUser
+                                ? "!border-emerald-500/70 !bg-emerald-950/60 text-emerald-100"
+                                : ""
+                            }`}
+                            key={entry.id}
+                          >
+                            <span>{String(i + 1).padStart(2, "0")}</span>
+                            <b className="flex items-center gap-2">
+                              <span>{entry.name}</span>
+                              {entry.isCurrentUser && (
+                                <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold uppercase text-emerald-300">
+                                  Kamu
+                                </span>
+                              )}
+                            </b>
+                            <strong>{entry.points} pts</strong>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* KONTEN TAB 2: TRYOUT */}
+                    {rankingTab === "tryout" && (
+                      <div className="mb-6">
+                        <div className="mb-4">
+                          <label className="mb-2 block text-sm font-medium text-slate-300">Pilih Tryout</label>
+                          <select
+                            value={selectedTryout}
+                            onChange={(e) => setSelectedTryout(e.target.value)}
+                            className="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 md:w-1/2"
+                          >
+                            <option value="utbk-1">Tryout UTBK 1</option>
+                            <option value="uts-1">Tryout Tengah Semester</option>
+                          </select>
+                        </div>
+                        <div className="empty-ranking border border-dashed border-slate-700 bg-transparent p-8">
+                          <Trophy size={24} className="text-slate-500" />
+                          <b>Belum ada data peserta</b>
+                          <span>Belum ada siswa yang menyelesaikan tryout ini. Jadilah yang pertama!</span>
+                        </div>
+                      </div>
+                    )}
 
                     {localAttempts.length > 0 && (
-                      <div className="mb-6">
+                      <div className="mt-8 mb-6">
                         <h3 className="mb-2 text-sm font-semibold text-slate-200">Riwayat Tryout Lokal (Tersedia Offline)</h3>
                         <div className="ranking-table">
                           <div className="ranking-head">

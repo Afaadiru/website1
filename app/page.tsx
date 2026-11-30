@@ -8,6 +8,7 @@ import FeaturesWithPanel from "@/components/ui/features-with-panel";
 import MotionFooter from "@/components/ui/motion-footer";
 import { UserMenu } from "@/components/UserMenu";
 import { useUserPoints } from "@/hooks/useUserPoints";
+import { isHomePath } from "@/lib/nav";
 
 type StudyMode = "materi" | "latihan" | "tryout"
 
@@ -39,8 +40,7 @@ function MathInline({ math }: { math: string }) {
 
 function Navbar({ onModeChange }: { onModeChange: (mode: StudyMode) => void }) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const pathname = usePathname()
-  const isHomePage = pathname === "/" || pathname === "/home"
+  const isHomePage = isHomePath(usePathname())
   const { addPoints } = useUserPoints()
   return (
     <header className={`nav nav--centre${menuOpen ? " is-open" : ""}`}>
