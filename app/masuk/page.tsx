@@ -28,9 +28,6 @@ function GoogleIcon() {
   )
 }
 
-const inputClass =
-  "mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/25 disabled:cursor-not-allowed disabled:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/25 dark:disabled:bg-slate-800"
-
 export default function Page() {
   const { isOnline } = useNetworkStatus()
   const [googleLoading, setGoogleLoading] = useState(false)
@@ -96,43 +93,33 @@ export default function Page() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center bg-slate-100 px-4 py-12 sm:px-6 dark:bg-slate-950">
-      <div className="absolute right-4 top-4 z-10">
+    <main className="auth-page">
+      <div className="auth-theme">
         <ThemeToggle />
       </div>
 
-      <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-900/5 sm:p-10 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/40">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100"
-        >
-          <span className="mark h-5 w-5 bg-blue-700 dark:bg-blue-500" data-mark="triks" aria-hidden="true" />
+      <section>
+        <Link href="/" className="hub-brand" aria-label="Triks, beranda">
+          <span className="mark" data-mark="triks" aria-hidden="true" />
           Triks
         </Link>
 
-        <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-700 dark:text-blue-400">
-          Akun Triks
-        </p>
-        <h1 className="mt-2 text-3xl font-medium tracking-tight text-slate-900 dark:text-slate-50">
-          Masuk ke ruang belajar
-        </h1>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+        <span className="hub-eyebrow">Akun Triks</span>
+        <h1>Masuk ke ruang belajar</h1>
+        <p>
           {!isOffline
             ? "Gunakan nama pengguna dan kata sandi yang sudah terdaftar."
             : "Kamu sedang offline. Login baru membutuhkan internet, namun sesi lama dan belajar offline tetap berjalan."}
         </p>
 
         {errorMsg && (
-          <div
-            role="alert"
-            className="mt-5 rounded-lg border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300"
-          >
+          <div role="alert" className="auth-error">
             {errorMsg}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-6 grid gap-4">
-          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
+        <form onSubmit={handleSubmit}>
+          <label>
             Nama pengguna
             <input
               name="username"
@@ -140,11 +127,10 @@ export default function Page() {
               required
               minLength={3}
               disabled={isOffline || loading}
-              className={inputClass}
             />
           </label>
 
-          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
+          <label>
             Kata sandi
             <input
               name="password"
@@ -152,24 +138,23 @@ export default function Page() {
               autoComplete="current-password"
               required
               disabled={isOffline || loading}
-              className={inputClass}
             />
           </label>
 
           <button
             type="submit"
+            className="hub-button"
             disabled={isOffline || loading}
             title={isOffline ? "Butuh internet untuk fitur ini" : undefined}
-            className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-blue-600 dark:hover:bg-blue-500 dark:focus-visible:ring-offset-slate-900"
           >
             {loading ? "Memeriksa akun…" : "Masuk"}
           </button>
         </form>
 
-        <div className="my-5 flex items-center gap-3 text-xs text-slate-400 dark:text-slate-500">
-          <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
+        <div className="auth-divider">
+          <span />
           <span>atau</span>
-          <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
+          <span />
         </div>
 
         <button
@@ -177,31 +162,23 @@ export default function Page() {
           onClick={() => void handleGoogleLogin()}
           disabled={isOffline || googleLoading}
           title={isOffline ? "Login Google membutuhkan koneksi internet" : "Masuk dengan akun Google"}
-          className="inline-flex w-full items-center justify-center gap-2.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-slate-800"
+          className="auth-google"
         >
           <GoogleIcon />
           <span>{googleLoading ? "Menghubungkan ke Google..." : "Login dengan Google"}</span>
         </button>
 
         {isOffline && (
-          <p className="mt-2 text-center text-xs text-amber-600 dark:text-amber-400">
-            Login Google membutuhkan koneksi internet
-          </p>
+          <p className="auth-note">Login Google membutuhkan koneksi internet</p>
         )}
 
-        <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
+        <p className="auth-alt">
           Belum punya akun?{" "}
-          <Link
-            href="/daftar"
-            title={isOffline ? "Butuh internet untuk fitur ini" : undefined}
-            className="font-medium text-blue-700 hover:underline dark:text-blue-400"
-          >
+          <Link href="/daftar" title={isOffline ? "Butuh internet untuk fitur ini" : undefined}>
             Daftar
           </Link>
-          <span className="mx-1.5 text-slate-400 dark:text-slate-600">·</span>
-          <Link href="/materi" className="text-slate-600 hover:underline dark:text-slate-400">
-            Lanjut belajar offline
-          </Link>
+          <span>·</span>
+          <Link href="/materi">Lanjut belajar offline</Link>
         </p>
       </section>
     </main>

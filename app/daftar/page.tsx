@@ -2,18 +2,22 @@
 
 import Link from "next/link"
 import { useNetworkStatus } from "@/hooks/useNetworkStatus"
+import { ThemeToggle } from "@/components/ThemeToggle"
 
 export default function Page() {
   const { isOnline } = useNetworkStatus()
 
   return (
     <main className="auth-page">
+      <div className="auth-theme">
+        <ThemeToggle />
+      </div>
       <Link href="/" className="hub-brand">
         <span className="mark" data-mark="triks" aria-hidden="true" />
         Triks
       </Link>
       <section>
-        <span className="hub-eyebrow">AKUN TRIKS</span>
+        <span className="hub-eyebrow">Akun Triks</span>
         <h1>Buat akun belajar</h1>
         <p>
           {isOnline
@@ -37,7 +41,7 @@ export default function Page() {
             Buat akun
           </button>
         </form>
-        <p>
+        <p className="auth-alt">
           Sudah punya akun?{" "}
           <Link href="/masuk" title={!isOnline ? "Butuh internet untuk fitur ini" : undefined}>
             Masuk

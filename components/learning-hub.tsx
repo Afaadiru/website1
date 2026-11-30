@@ -391,7 +391,7 @@ export default function LearningHub({ section }: { section: Section }) {
 
       <main className="hub-main">
         <div className="hub-eyebrow">
-          RUANG BELAJAR <span>·</span> {isUtbk ? "PERSIAPAN UTBK–SNBT" : `KELAS ${level}`}
+          Ruang belajar <span>·</span> {isUtbk ? "Persiapan UTBK–SNBT" : `Kelas ${level}`}
         </div>
         <h1>{title}</h1>
         <p className="hub-lead">
@@ -454,7 +454,7 @@ export default function LearningHub({ section }: { section: Section }) {
           {/* Sidebar disembunyikan jika di halaman ranking agar tabel lebih luas */}
           {section !== "ranking" && (
             <aside className="hub-outline">
-              <span className="outline-label">DAFTAR BAB</span>
+              <span className="outline-label">Daftar bab</span>
               {chapterList.map((item, i) => {
                 const done = completedChapters[`${courseId}::${item}`]
                 return (
@@ -465,7 +465,7 @@ export default function LearningHub({ section }: { section: Section }) {
                   >
                     <span>{String(i + 1).padStart(2, "0")}</span>
                     {item}
-                    {done && <CheckCircle2 size={14} className="ml-auto shrink-0 text-emerald-400" aria-label="Sudah dipelajari" />}
+                    {done && <CheckCircle2 size={14} className="hub-done ml-auto shrink-0" aria-label="Sudah dipelajari" />}
                   </button>
                 )
               })}
@@ -498,7 +498,7 @@ export default function LearningHub({ section }: { section: Section }) {
                 </div>
                 <p className="lesson-paragraph">{lesson.objective}</p>
                 <div className="concept-card">
-                  <span className="card-label">INTI MATERI</span>
+                  <span className="card-label">Inti materi</span>
                   <p>{lesson.explanation}</p>
                   <ul className="lesson-points">
                     {lesson.points.map((point) => (
@@ -506,22 +506,22 @@ export default function LearningHub({ section }: { section: Section }) {
                     ))}
                   </ul>
                   <div className="formula-box">
-                    <span>CONTOH</span>
+                    <span>Contoh</span>
                     <span>{lesson.example}</span>
                   </div>
                   {renderedFormula && (
                     <div className="formula-box">
-                      <span>NOTASI</span>
+                      <span>Notasi</span>
                       <Latex>{renderedFormula}</Latex>
                     </div>
                   )}
                 </div>
 
-                <div className="mt-4 rounded-xl border border-slate-700/70 bg-slate-900/50 p-3">
-                  <div className="mb-1.5 flex items-center justify-between text-xs text-slate-300">
-                    <span className="font-semibold">Catatan Pribadi (Tersimpan Lokal)</span>
+                <div className="hub-note">
+                  <div className="hub-note__head">
+                    <span>Catatan pribadi (tersimpan lokal)</span>
                     {noteSavedAt && (
-                      <span className="text-slate-400">
+                      <span>
                         Disimpan {new Date(noteSavedAt).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}
                       </span>
                     )}
@@ -531,7 +531,7 @@ export default function LearningHub({ section }: { section: Section }) {
                     onChange={(e) => saveNote(e.target.value)}
                     rows={3}
                     placeholder="Tulis ringkasan atau rumus penting untuk bab ini (tersimpan otomatis tanpa internet)..."
-                    className="w-full rounded-lg border border-slate-700 bg-slate-950/70 p-2 text-sm text-slate-100 placeholder:text-slate-500"
+                    className="hub-note__input"
                   />
                 </div>
 
@@ -563,7 +563,7 @@ export default function LearningHub({ section }: { section: Section }) {
                   </Link>
                 </div>
                 {pointNotice && (
-                  <p className="mt-2 text-xs font-medium text-emerald-300" role="status">
+                  <p className="hub-notice" role="status">
                     {pointNotice}
                   </p>
                 )}
@@ -573,7 +573,7 @@ export default function LearningHub({ section }: { section: Section }) {
             {section === "diktat" && (
               <>
                 <div className="content-meta">
-                  CATATAN BELAJAR <i>·</i> {course.name}
+                  Catatan belajar <i>·</i> {course.name}
                 </div>
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <h2 className="m-0">{chapter}</h2>
@@ -606,7 +606,7 @@ export default function LearningHub({ section }: { section: Section }) {
                 </div>
                 {renderedFormula && (
                   <div className="formula-box">
-                    <span>RUMUS</span>
+                    <span>Rumus</span>
                     <Latex>{renderedFormula}</Latex>
                   </div>
                 )}
@@ -675,7 +675,7 @@ export default function LearningHub({ section }: { section: Section }) {
                   </Link>
                 </div>
                 {pointNotice && (
-                  <p className="mt-2 text-xs font-medium text-emerald-300" role="status">
+                  <p className="hub-notice" role="status">
                     {pointNotice}
                   </p>
                 )}
@@ -687,7 +687,7 @@ export default function LearningHub({ section }: { section: Section }) {
                 <div className="question-top">
                   <div>
                     <div className="content-meta">
-                      {section === "tryout" ? "SIMULASI · 20 SOAL" : "LATIHAN BAB · 20 SOAL"} <i>·</i> SOAL {questionIndex + 1} / 20
+                      {section === "tryout" ? "Simulasi · 20 soal" : "Latihan bab · 20 soal"} <i>·</i> Soal {questionIndex + 1} / 20
                     </div>
                     <h2>{chapter}</h2>
                   </div>
@@ -722,7 +722,7 @@ export default function LearningHub({ section }: { section: Section }) {
                 ) : (
                   <>
                     <div className="single-question">
-                      <div className="question-number">SOAL {String(questionIndex + 1).padStart(2, "0")}</div>
+                      <div className="question-number">Soal {String(questionIndex + 1).padStart(2, "0")}</div>
                       <p className="question-prompt">
                         <Latex>{question.prompt}</Latex>
                       </p>
@@ -806,7 +806,7 @@ export default function LearningHub({ section }: { section: Section }) {
                       )}
                     </div>
                     {section === "bank-soal" && quizSummary && (
-                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-700/60 bg-emerald-950/50 p-3 text-xs text-emerald-200">
+                      <div className="hub-summary">
                         <span>
                           Benar <b>{quizSummary.correct}/{questions.length}</b> · Salah <b>{quizSummary.wrong}</b> →{" "}
                           <b>+{quizSummary.earned} poin belajar</b> (semakin sedikit salahnya, semakin besar poinnya)
@@ -827,7 +827,7 @@ export default function LearningHub({ section }: { section: Section }) {
                       </div>
                     )}
                     {pointNotice && (
-                      <p className="mt-2 text-xs font-medium text-emerald-300" role="status">
+                      <p className="hub-notice" role="status">
                         {pointNotice}
                       </p>
                     )}
@@ -839,18 +839,18 @@ export default function LearningHub({ section }: { section: Section }) {
             {section === "ranking" && (
               <>
                 <div className="content-meta">
-                  PAPAN PERINGKAT <i>·</i> POIN BELAJAR
+                  Papan peringkat <i>·</i> Poin belajar
                 </div>
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <h2 className="m-0">Belajar konsisten, maju bersama.</h2>
                   {isAuthenticated && (
                     <div className="inline-flex items-center gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-md border border-emerald-700/60 bg-emerald-950/60 px-2.5 py-1 text-xs font-semibold text-emerald-300">
+                      <span className="ranking-badge ranking-badge--points">
                         <Award size={14} aria-hidden="true" />
                         Poin kamu: {points}
                       </span>
                       {isStoredLocallyOnly && (
-                        <span className="rounded-md border border-amber-600/60 bg-amber-950/60 px-2 py-1 text-xs font-medium text-amber-200">
+                        <span className="ranking-badge ranking-badge--local">
                           Poin tersimpan lokal{pendingPoints > 0 ? ` (+${pendingPoints})` : ""}
                         </span>
                       )}
@@ -859,26 +859,18 @@ export default function LearningHub({ section }: { section: Section }) {
                 </div>
 
                 {/* TABS NAVIGATION */}
-                <div className="mb-6 flex gap-4 border-b border-slate-700/70">
+                <div className="ranking-tabs">
                   <button
                     onClick={() => setRankingTab("keseluruhan")}
-                    className={`pb-2 text-sm font-semibold transition-colors ${
-                      rankingTab === "keseluruhan"
-                        ? "border-b-2 border-emerald-500 text-emerald-400"
-                        : "text-slate-400 hover:text-slate-200"
-                    }`}
+                    className={`ranking-tab${rankingTab === "keseluruhan" ? " is-active" : ""}`}
                   >
-                    Peringkat Keseluruhan
+                    Peringkat keseluruhan
                   </button>
                   <button
                     onClick={() => setRankingTab("tryout")}
-                    className={`pb-2 text-sm font-semibold transition-colors ${
-                      rankingTab === "tryout"
-                        ? "border-b-2 border-emerald-500 text-emerald-400"
-                        : "text-slate-400 hover:text-slate-200"
-                    }`}
+                    className={`ranking-tab${rankingTab === "tryout" ? " is-active" : ""}`}
                   >
-                    Peringkat Tryout
+                    Peringkat tryout
                   </button>
                 </div>
 
@@ -900,7 +892,7 @@ export default function LearningHub({ section }: { section: Section }) {
                     {rankingError && (
                       <div
                         role="status"
-                        className="mb-4 rounded-lg border border-amber-600/60 bg-amber-950/50 px-3 py-2 text-xs text-amber-200"
+                        className="ranking-error"
                       >
                         {rankingError} Nama peserta lain baru akan tampil setelah basis data tersambung.
                       </div>
@@ -910,9 +902,9 @@ export default function LearningHub({ section }: { section: Section }) {
                     {rankingTab === "keseluruhan" && (
                       <div className="ranking-table mb-6">
                         <div className="ranking-head">
-                          <span>POSISI</span>
-                          <span>NAMA PELAJAR</span>
-                          <span>POIN</span>
+                          <span>Posisi</span>
+                          <span>Nama pelajar</span>
+                          <span>Poin</span>
                         </div>
                         {leaderboardEntries.map((entry, i) => (
                           <div
@@ -938,18 +930,18 @@ export default function LearningHub({ section }: { section: Section }) {
                     {rankingTab === "tryout" && (
                       <div className="mb-6">
                         <div className="mb-4">
-                          <label className="mb-2 block text-sm font-medium text-slate-300">Pilih Tryout</label>
+                          <label className="ranking-select-label">Pilih tryout</label>
                           <select
                             value={selectedTryout}
                             onChange={(e) => setSelectedTryout(e.target.value)}
-                            className="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 md:w-1/2"
+                            className="ranking-select"
                           >
                             <option value="utbk-1">Tryout UTBK 1</option>
                             <option value="uts-1">Tryout Tengah Semester</option>
                           </select>
                         </div>
-                        <div className="empty-ranking border border-dashed border-slate-700 bg-transparent p-8">
-                          <Trophy size={24} className="text-slate-500" />
+                        <div className="empty-ranking hub-empty">
+                          <Trophy size={24} className="hub-empty__icon" />
                           <b>Belum ada data peserta untuk tryout ini.</b>
                         </div>
                       </div>
@@ -957,12 +949,12 @@ export default function LearningHub({ section }: { section: Section }) {
 
                     {localAttempts.length > 0 && (
                       <div className="mt-8 mb-6">
-                        <h3 className="mb-2 text-sm font-semibold text-slate-200">Riwayat Tryout Lokal (Tersedia Offline)</h3>
+                        <h3 className="hub-subhead">Riwayat tryout lokal (tersedia offline)</h3>
                         <div className="ranking-table">
                           <div className="ranking-head">
-                            <span>BAB</span>
-                            <span>STATUS SYNC</span>
-                            <span>NILAI</span>
+                            <span>Bab</span>
+                            <span>Status sync</span>
+                            <span>Nilai</span>
                           </div>
                           {localAttempts.map((att) => (
                             <div className="ranking-row" key={att.id}>
