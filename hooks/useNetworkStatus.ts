@@ -105,6 +105,8 @@ export function useNetworkStatus(): NetworkStatus {
 
     const handleOnline = () => {
       setIsOnline(true)
+      // Bersihkan status "lambat" dari masa offline; checkNow akan menilai ulang.
+      setIsSlow(false)
       void checkNow()
     }
     const handleOffline = () => {
