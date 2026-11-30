@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 256" width="540" height="256" role="img" aria-labelledby="title-cl">
+  <title id="title-cl">Triks lockup — Lipat</title>
+  <g transform="translate(32 64) scale(0.5)">
+    <path fill="#111111" fill-rule="evenodd" d="
+      M68 20 H156 L208 72 V216 A20 20 0 0 1 188 236 H68 A20 20 0 0 1 48 216 V40 A20 20 0 0 1 68 20 Z
+      M68 84 H188 V124 H148 V188 H108 V124 H68 Z"/>
+  </g>
+  <text x="184" y="164" font-family="Liberation Sans, Helvetica Neue, Arial, sans-serif" font-size="100" font-weight="700" letter-spacing="-3" fill="#111111">Triks</text>
+</svg>

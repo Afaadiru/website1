@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 256" width="540" height="256" role="img" aria-labelledby="title-al">
+  <title id="title-al">Triks lockup — Titik</title>
+  <g transform="translate(32 64) scale(0.5)">
+    <path fill="#111111" fill-rule="evenodd" d="
+      M72 24 H184 A48 48 0 0 1 232 72 V184 A48 48 0 0 1 184 232 H72 A48 48 0 0 1 24 184 V72 A48 48 0 0 1 72 24 Z
+      M64 68 H192 V108 H148 V188 H108 V108 H64 Z
+      M208 168 A20 20 0 1 0 168 168 A20 20 0 1 0 208 168 Z"/>
+  </g>
+  <text x="184" y="164" font-family="Liberation Sans, Helvetica Neue, Arial, sans-serif" font-size="100" font-weight="700" letter-spacing="-3" fill="#111111">Triks</text>
+</svg>

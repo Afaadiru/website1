@@ -76,7 +76,7 @@ export default function MotionFooter() {
         <div className="footer-bottom-grid">
           <div className="footer-brand-side">
             <a href="#top" className="footer-brand-link" aria-label="Triks Beranda">
-              <span className="mark" data-mark="stack" aria-hidden="true" />
+              <span className="mark" data-mark="triks" aria-hidden="true" />
               <span>Triks</span>
             </a>
             <p className="footer-tagline">

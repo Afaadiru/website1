@@ -16,7 +16,7 @@
  * - Eviction: LRU (Least Recently Used) berdasarkan waktu akses terakhir di IndexedDB
  */
 
-const CACHE_VERSION = "v2"
+const CACHE_VERSION = "v3"
 const SHELL_CACHE = `triks-shell-${CACHE_VERSION}`
 const STATIC_CACHE = `triks-static-${CACHE_VERSION}`
 const CONTENT_CACHE = `triks-content-${CACHE_VERSION}`
@@ -36,6 +36,8 @@ const PRECACHE_URLS = [
   "/ranking",
   "/offline.html",
   "/manifest.json",
+  "/brand/triks-mark.svg",
+  "/icons/icon.svg",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/icon-maskable-512.png",

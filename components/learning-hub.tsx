@@ -353,7 +353,7 @@ export default function LearningHub({ section }: { section: Section }) {
     <div className="hub-shell">
       <header className="hub-nav">
         <Link href="/" className="hub-brand" aria-label="Triks, beranda">
-          <span className="mark" data-mark="stack" aria-hidden="true" />
+          <span className="mark" data-mark="triks" aria-hidden="true" />
           Triks
         </Link>
         <nav aria-label="Navigasi utama">
@@ -1000,7 +1000,7 @@ export default function LearningHub({ section }: { section: Section }) {
         <div className="hub-footer-inner">
           <div>
             <Link href="/" className="hub-brand">
-              <span className="mark" data-mark="stack" aria-hidden="true" />
+              <span className="mark" data-mark="triks" aria-hidden="true" />
               Triks
             </Link>
             <p>Belajar satu bab. Pahami sampai tuntas.</p>

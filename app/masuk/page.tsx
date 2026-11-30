@@ -106,8 +106,8 @@ export default function Page() {
           href="/"
           className="inline-flex items-center gap-2 text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100"
         >
-          <span className="inline-block h-5 w-5 rounded-sm bg-blue-700 dark:bg-blue-500" aria-hidden="true" />
-          triks
+          <span className="mark h-5 w-5 bg-blue-700 dark:bg-blue-500" data-mark="triks" aria-hidden="true" />
+          Triks
         </Link>
 
         <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-700 dark:text-blue-400">

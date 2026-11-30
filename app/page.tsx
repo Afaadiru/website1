@@ -101,7 +101,7 @@ function Navbar({ onModeChange }: { onModeChange: (mode: StudyMode) => void }) {
       <div className="wrap nav__bar">
         <a className="skip-link" href="#top">Lompat ke konten</a>
         <a className="nav__logo" href="#top" aria-label="Triks, beranda">
-          <span className="mark" data-mark="stack" aria-hidden="true" />
+          <span className="mark" data-mark="triks" aria-hidden="true" />
           Triks
         </a>
         <nav className="nav__links" aria-label="Navigasi utama">
@@ -139,7 +139,7 @@ function PracticePreview({ mode, onModeChange }: { mode: StudyMode; onModeChange
       </div>
       <div className="study-layout">
         <aside className="study-sidebar" aria-label="Menu belajar">
-          <a className="side-brand" href="#top"><span className="mark" data-mark="stack" aria-hidden="true" />Triks</a>
+          <a className="side-brand" href="#top"><span className="mark" data-mark="triks" aria-hidden="true" />Triks</a>
           <span className="side-label">Ruang belajar</span>
           <a className="side-link side-link--active" href="/materi"><span className="side-symbol">01</span>Materi</a>
           <a className="side-link" href="/bank-soal"><span className="side-symbol">02</span>Latihan</a>

@@ -9,7 +9,8 @@ export default function Page() {
   return (
     <main className="auth-page">
       <Link href="/" className="hub-brand">
-        <span className="hub-mark">t</span>triks
+        <span className="mark" data-mark="triks" aria-hidden="true" />
+        Triks
       </Link>
       <section>
         <span className="hub-eyebrow">AKUN TRIKS</span>

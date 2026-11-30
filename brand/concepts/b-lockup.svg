@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 256" width="540" height="256" role="img" aria-labelledby="title-bl">
+  <title id="title-bl">Triks lockup — Pintas</title>
+  <g transform="translate(32 64) scale(0.5)">
+    <path fill="none" stroke="#111111" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" d="
+      M70 99 H186
+      M128 61 V195 H162"/>
+  </g>
+  <text x="184" y="164" font-family="Liberation Sans, Helvetica Neue, Arial, sans-serif" font-size="100" font-weight="700" letter-spacing="-3" fill="#111111">Triks</text>
+</svg>
