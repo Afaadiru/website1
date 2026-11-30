@@ -368,7 +368,7 @@ export default function LearningHub({ section }: { section: Section }) {
         <h1>{title}</h1>
         <p className="hub-lead">
           {section === "ranking" 
-            ? "Poin dikumpulkan dari materi tamat, latihan, dan tryout. Peringkat diperbarui otomatis."
+            ? "Poin dikumpulkan dari materi tamat, latihan, dan tryout."
             : "Pilih kurikulum, kelas, pelajaran, dan bab untuk mulai belajar."}
         </p>
 
@@ -914,8 +914,7 @@ export default function LearningHub({ section }: { section: Section }) {
                         </div>
                         <div className="empty-ranking border border-dashed border-slate-700 bg-transparent p-8">
                           <Trophy size={24} className="text-slate-500" />
-                          <b>Belum ada data peserta</b>
-                          <span>Belum ada siswa yang menyelesaikan tryout ini. Jadilah yang pertama!</span>
+                          <b>Belum ada data peserta untuk tryout ini.</b>
                         </div>
                       </div>
                     )}
