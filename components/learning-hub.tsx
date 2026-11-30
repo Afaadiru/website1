@@ -77,6 +77,7 @@ export default function LearningHub({ section }: { section: Section }) {
   const [attemptStatus, setAttemptStatus] = useState("")
   const [ranking, setRanking] = useState<{ id: string; name: string; points: number; isCurrentUser: boolean }[]>([])
   const [rankingReady, setRankingReady] = useState(false)
+  const [rankingError, setRankingError] = useState<string | null>(null)
   const [localAttempts, setLocalAttempts] = useState<LocalAttemptRecord[]>([])
   const [noteText, setNoteText] = useState("")
   const [noteSavedAt, setNoteSavedAt] = useState<number | null>(null)
@@ -162,6 +163,7 @@ export default function LearningHub({ section }: { section: Section }) {
     })
     if (!isOnline) {
       setRankingReady(false)
+      setRankingError(null)
       return
     }
 
@@ -170,14 +172,23 @@ export default function LearningHub({ section }: { section: Section }) {
     const loadRanking = () => {
       if (typeof document !== "undefined" && document.visibilityState === "hidden") return
       fetch("/api/leaderboard", { cache: "no-store" })
-        .then((r) => r.json())
-        .then((data: { configured?: boolean; entries?: { id: string; name: string; points: number; isCurrentUser: boolean }[] }) => {
+        .then(async (r) => {
+          const data = (await r.json().catch(() => ({}))) as {
+            configured?: boolean
+            ready?: boolean
+            error?: string
+            entries?: { id: string; name: string; points: number; isCurrentUser: boolean }[]
+          }
           if (!active) return
           setRanking(data.entries ?? [])
-          setRankingReady(Boolean(data.configured))
+          // `ready` membedakan "server tersambung tapi kosong" dari "server gagal".
+          setRankingReady(Boolean(data.ready ?? data.configured))
+          setRankingError(data.error ?? (r.ok ? null : `Peringkat belum tersedia (HTTP ${r.status}).`))
         })
         .catch(() => {
-          if (active) setRankingReady(false)
+          if (!active) return
+          setRankingReady(false)
+          setRankingError("Tidak dapat menghubungi server peringkat.")
         })
     }
 
@@ -884,6 +895,15 @@ export default function LearningHub({ section }: { section: Section }) {
                   </div>
                 ) : (
                   <>
+                    {rankingError && (
+                      <div
+                        role="status"
+                        className="mb-4 rounded-lg border border-amber-600/60 bg-amber-950/50 px-3 py-2 text-xs text-amber-200"
+                      >
+                        {rankingError} Nama peserta lain baru akan tampil setelah basis data tersambung.
+                      </div>
+                    )}
+
                     {/* KONTEN TAB 1: KESELURUHAN */}
                     {rankingTab === "keseluruhan" && (
                       <div className="ranking-table mb-6">

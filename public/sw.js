@@ -16,7 +16,7 @@
  * - Eviction: LRU (Least Recently Used) berdasarkan waktu akses terakhir di IndexedDB
  */
 
-const CACHE_VERSION = "v1"
+const CACHE_VERSION = "v2"
 const SHELL_CACHE = `triks-shell-${CACHE_VERSION}`
 const STATIC_CACHE = `triks-static-${CACHE_VERSION}`
 const CONTENT_CACHE = `triks-content-${CACHE_VERSION}`
@@ -202,18 +202,23 @@ self.addEventListener("fetch", (event) => {
   }
 
   // 2. API Data (/api/*): Network First dengan timeout 3 detik -> fallback Cache
+  //    Endpoint personal (peringkat & poin) TIDAK boleh di-cache: isinya bergantung
+  //    pada sesi user dan bisa basi (mis. peserta baru belum ikut tampil).
   if (url.pathname.startsWith("/api/")) {
+    const isPersonalized = url.pathname === "/api/leaderboard" || url.pathname === "/api/points"
     event.respondWith(
       fetchWithTimeout(request, NETWORK_TIMEOUT_MS)
         .then(async (res) => {
-          if (res.ok) await putInCache(API_CACHE, request, res)
+          if (res.ok && !isPersonalized) await putInCache(API_CACHE, request, res)
           return res
         })
         .catch(async () => {
-          const cached = await caches.match(request)
-          if (cached) {
-            touchLru(request.url, API_CACHE, 0).catch(() => {})
-            return cached
+          if (!isPersonalized) {
+            const cached = await caches.match(request)
+            if (cached) {
+              touchLru(request.url, API_CACHE, 0).catch(() => {})
+              return cached
+            }
           }
           return new Response(
             JSON.stringify({ error: "Offline", offline: true, entries: [] }),

@@ -16,9 +16,12 @@ export async function POST(request: Request) {
 }
 
 export async function GET() {
-  if (!process.env.DATABASE_URL) return NextResponse.json({ entries: [], configured: false })
+  if (!process.env.DATABASE_URL) return NextResponse.json({ entries: [], configured: false, error: "DATABASE_URL belum diatur." })
   try {
     const attempts = await prisma.attempt.findMany({ orderBy: [{ score: "desc" }, { createdAt: "asc" }], take: 50, include: { user: { select: { username: true } } } })
     return NextResponse.json({ configured: true, entries: attempts.map((a) => ({ username: a.user.username, score: a.score, total: a.total, createdAt: a.createdAt })) })
-  } catch { return NextResponse.json({ configured: false, entries: [] }) }
+  } catch (error) {
+    console.error("[attempts] gagal membaca hasil tryout:", error)
+    return NextResponse.json({ configured: true, entries: [], error: "Hasil tryout gagal dibaca dari database." })
+  }
 }
