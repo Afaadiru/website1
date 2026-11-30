@@ -7,6 +7,7 @@ import katex from "katex";
 import FeaturesWithPanel from "@/components/ui/features-with-panel";
 import MotionFooter from "@/components/ui/motion-footer";
 import { UserMenu } from "@/components/UserMenu";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useUserPoints } from "@/hooks/useUserPoints";
 import { isHomePath } from "@/lib/nav";
 
@@ -58,6 +59,7 @@ function Navbar({ onModeChange }: { onModeChange: (mode: StudyMode) => void }) {
           <div className="nav__item"><a className="nav__link" href="/ranking" onClick={() => setMenuOpen(false)}>Peringkat</a></div>
         </nav>
         <div className="nav__actions">
+          <ThemeToggle />
           <UserMenu className="nav__link" />
           {isHomePage && (
             <a className="btn btn--primary" href="/materi" onClick={() => addPoints(5, "start:home")}>

@@ -100,7 +100,7 @@ export function UserMenu({ className = "hub-account" }: { className?: string }) 
         aria-haspopup="menu"
         aria-controls={open ? MENU_ID : undefined}
         title={name}
-        className="flex max-w-full items-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700/30 focus-visible:ring-offset-1"
+        className="flex max-w-full items-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700/30 focus-visible:ring-offset-1 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-600 dark:hover:bg-slate-800"
       >
         {session.user.image && !imgFailed ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -125,7 +125,7 @@ export function UserMenu({ className = "hub-account" }: { className?: string }) 
         <ChevronDown
           size={15}
           aria-hidden="true"
-          className={`shrink-0 text-slate-500 transition-transform duration-150 ${open ? "rotate-180" : ""}`}
+          className={`shrink-0 text-slate-500 transition-transform duration-150 dark:text-slate-400 ${open ? "rotate-180" : ""}`}
         />
       </button>
 
@@ -136,23 +136,23 @@ export function UserMenu({ className = "hub-account" }: { className?: string }) 
           role="menu"
           aria-labelledby="user-menu-trigger"
           onKeyDown={onPanelKeyDown}
-          className="absolute right-0 z-50 mt-2 w-64 max-w-[calc(100vw-3rem)] rounded-md border border-slate-200 bg-white p-1.5 text-sm text-slate-700 shadow-lg ring-1 ring-black/5"
+          className="absolute right-0 z-50 mt-2 w-64 max-w-[calc(100vw-3rem)] rounded-md border border-slate-200 bg-white p-1.5 text-sm text-slate-700 shadow-lg ring-1 ring-black/5 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:ring-white/10"
         >
           {/* Header: nama lengkap + email */}
           <div className="px-3 py-2.5" role="none">
-            <p className="truncate font-semibold text-slate-900">{name}</p>
+            <p className="truncate font-semibold text-slate-900 dark:text-slate-50">{name}</p>
             {session.user.email && (
-              <p className="mt-0.5 truncate text-xs font-normal text-slate-500">{session.user.email}</p>
+              <p className="mt-0.5 truncate text-xs font-normal text-slate-500 dark:text-slate-400">{session.user.email}</p>
             )}
-            <span className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700">
+            <span className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
               <Award size={13} aria-hidden="true" />
               <span>{points} Poin Belajar</span>
-              {pendingPoints > 0 && <span className="text-amber-700">(lokal)</span>}
+              {pendingPoints > 0 && <span className="text-amber-700 dark:text-amber-400">(lokal)</span>}
             </span>
           </div>
 
           {/* Garis pemisah */}
-          <div className="my-1 h-px bg-slate-200" role="none" />
+          <div className="my-1 h-px bg-slate-200 dark:bg-slate-700" role="none" />
 
           {/* Body: pengaturan/peringkat, lalu keluar */}
           <Link
@@ -160,9 +160,9 @@ export function UserMenu({ className = "hub-account" }: { className?: string }) 
             role="menuitem"
             tabIndex={-1}
             onClick={() => close()}
-            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-slate-700 outline-none transition-colors hover:bg-slate-100 focus-visible:bg-slate-100"
+            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-slate-700 outline-none transition-colors hover:bg-slate-100 focus-visible:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:bg-slate-800"
           >
-            <Settings size={15} aria-hidden="true" className="shrink-0 text-slate-500" />
+            <Settings size={15} aria-hidden="true" className="shrink-0 text-slate-500 dark:text-slate-400" />
             <span>Peringkat &amp; Poin Saya</span>
           </Link>
 
@@ -174,7 +174,7 @@ export function UserMenu({ className = "hub-account" }: { className?: string }) 
               close()
               void signOut({ callbackUrl: "/masuk" })
             }}
-            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium text-red-600 outline-none transition-colors hover:bg-red-50 focus-visible:bg-red-50"
+            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium text-red-600 outline-none transition-colors hover:bg-red-50 focus-visible:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/50 dark:focus-visible:bg-red-950/50"
           >
             <LogOut size={15} aria-hidden="true" className="shrink-0" />
             <span>Keluar</span>

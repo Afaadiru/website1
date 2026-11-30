@@ -1468,3 +1468,199 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-text); 
     gap: 12px;
   }
 }
+
+/* =========================================================================
+   LEADERBOARD — baris user saat ini harus selalu kontras
+   ========================================================================= */
+.ranking-row.is-current {
+  border-color: #34d399;
+  background: #047857;
+  color: #ffffff;
+}
+.ranking-row.is-current > b,
+.ranking-row.is-current > strong {
+  color: #ffffff;
+}
+.dark .ranking-row.is-current {
+  border-color: #6ee7b7;
+  background: #065f46;
+}
+
+/* =========================================================================
+   DARK MODE
+   Aktif lewat class `dark` pada <html> (next-themes). Override di bawah
+   mengalahkan aturan terang karena selektor .dark lebih spesifik.
+   ========================================================================= */
+html.dark { color-scheme: dark; }
+.dark body { background: #0b1120; color: #e2e8f0; }
+
+/* --- Hub / halaman belajar (materi, tryout, peringkat) --- */
+.dark .hub-shell {
+  --accent: #93b4ff;
+  --hub-accent: #93b4ff;
+  --hub-ink: #e8edf5;
+  --hub-muted: #9aa7b8;
+  --hub-line: #263244;
+  background: #0b1120;
+  color: var(--hub-ink);
+}
+.dark .hub-nav { background: #0f172a; border-color: #263244; }
+.dark .hub-brand { color: #f1f5f9; }
+.dark .hub-nav nav a { color: #cbd5e1; }
+.dark .hub-nav nav a:hover,
+.dark .hub-nav nav a.active { background: transparent; color: #93b4ff; }
+.dark .hub-account { color: #cbd5e1; }
+.dark .hub-account:hover { color: #93b4ff; }
+.dark .hub-start { background: #2563eb; border-color: #2563eb; color: #fff; }
+.dark .hub-start:hover { background: #1d4ed8; border-color: #1d4ed8; }
+.dark .hub-main > h1 { color: #f1f5f9; }
+.dark .hub-lead { color: #94a3b8; }
+.dark .hub-eyebrow, .dark .outline-label, .dark .card-label { color: #93b4ff; }
+.dark .hub-filters label { color: #94a3b8; }
+.dark .hub-filters select {
+  background: #0f172a;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+.dark .hub-outline, .dark .hub-content { background: #0f172a; border-color: #263244; }
+.dark .hub-outline > button { color: #cbd5e1; }
+.dark .hub-outline > button span { color: #93b4ff; }
+.dark .hub-outline > button.selected,
+.dark .hub-outline > button:hover { background: #1e293b; color: #93b4ff; }
+.dark .curriculum-note { color: #94a3b8; border-color: #263244; }
+.dark .content-meta, .dark .question-number { color: #94a3b8; }
+.dark .hub-content h2 { color: #f1f5f9; }
+.dark .lesson-paragraph, .dark .concept-card > p, .dark .lesson-points { color: #cbd5e1; }
+.dark .concept-card, .dark .single-question { background: #111c2e; border-color: #263244; }
+.dark .single-question { background: #0f172a; }
+.dark .formula-box, .dark .explanation { background: #111c2e; border-color: #263244; color: #e2e8f0; }
+.dark .hub-button { background: #2563eb; border-color: #2563eb; color: #fff; }
+.dark .hub-button:hover:not(:disabled) { background: #1d4ed8; border-color: #1d4ed8; }
+.dark .hub-button.subtle { background: #111c2e; border-color: #334155; color: #e2e8f0; }
+.dark .hub-button.subtle:hover:not(:disabled) { background: #1e293b; border-color: #93b4ff; color: #93b4ff; }
+.dark .diktat-list article { border-color: #263244; }
+.dark .diktat-list p { color: #94a3b8; }
+.dark .video-card { border-color: #263244; color: #e2e8f0; }
+.dark .video-card:hover { background: #111c2e; }
+.dark .video-card small { color: #94a3b8; }
+.dark .play-icon { background: #1e293b; color: #93b4ff; }
+.dark .timer-display { border-color: #334155; color: #e2e8f0; }
+.dark .question-prompt { color: #f1f5f9; }
+.dark .choices button { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+.dark .choices button > span:first-child { background: #1e293b; color: #cbd5e1; }
+.dark .choices button.picked, .dark .choices button.right { background: #172554; border-color: #3b82f6; }
+.dark .question-progress > i { background: #1e293b; }
+.dark .start-panel h3, .dark .empty-ranking > b { color: #f1f5f9; }
+.dark .start-panel p, .dark .empty-ranking > span { color: #94a3b8; }
+.dark .ranking-table { border-color: #263244; }
+.dark .ranking-head { background: #111c2e; color: #94a3b8; }
+.dark .ranking-row { border-color: #263244; color: #94a3b8; }
+.dark .ranking-row > b, .dark .ranking-row > strong { color: #e2e8f0; }
+.dark .ranking-row.is-current > b, .dark .ranking-row.is-current > strong { color: #fff; }
+.dark .source-note { border-color: #263244; color: #94a3b8; }
+.dark .hub-footer { background: #0f172a; border-color: #263244; }
+.dark .hub-footer p, .dark .hub-footer nav a, .dark .hub-footer-legal { color: #94a3b8; }
+
+/* --- Halaman auth (login/daftar) --- */
+.dark .auth-page { background: #0b1120; color: #e2e8f0; }
+.dark .auth-page section { background: #0f172a; border-color: #263244; }
+.dark .auth-page h1 { color: #f1f5f9; }
+.dark .auth-page p, .dark .auth-page form label { color: #94a3b8; }
+.dark .auth-page input { background: #0b1120; border-color: #334155; color: #e2e8f0; }
+.dark .auth-page a { color: #93b4ff; }
+
+/* --- Beranda --- */
+.dark .home-page { background: #0b1120; color: #e2e8f0; }
+.dark .home-page .nav { background: #0f172a; border-color: #263244; color: #e2e8f0; }
+.dark .home-page .nav__logo { color: #f1f5f9; }
+.dark .home-page .nav__link { color: #cbd5e1; }
+.dark .home-page main { background: #0b1120; }
+.dark .home-page .hero { background: #0b1120; color: #e2e8f0; }
+.dark .home-page .hero__text h1 { color: #f1f5f9; }
+.dark .home-page .hero__text .hero__lead { color: #cbd5e1; }
+.dark .home-page .hero__text .hero__kicker,
+.dark .home-page .hero-subjects { color: #94a3b8; }
+.dark .home-page .btn--secondary { background: transparent; border-color: #475569; color: #e2e8f0; }
+.dark .home-page .btn--secondary:hover { background: #111c2e; border-color: #93b4ff; color: #93b4ff; }
+.dark .home-page .hero__media.hero__media { border-color: #263244; background: #111c2e; }
+.dark .home-page .study-window { background: #0f172a; color: #e2e8f0; border-color: #263244; }
+.dark .home-page .window-bar { border-color: #263244; color: #94a3b8; }
+.dark .home-page .study-sidebar { background: #0b1120; border-color: #263244; }
+.dark .home-page .side-brand { color: #e2e8f0; }
+.dark .home-page .side-label,
+.dark .home-page .side-link,
+.dark .home-page .progress-copy { color: #94a3b8; }
+.dark .home-page .side-link--active { background: #1e293b; color: #93b4ff; }
+.dark .home-page .progress-copy b { color: #e2e8f0; }
+.dark .home-page .progress-track { background: #1e293b; }
+.dark .home-page .study-topline h2 { color: #f1f5f9; }
+.dark .home-page .crumb, .dark .home-page .study-date { color: #94a3b8; }
+.dark .home-page .study-welcome { background: #111c2e; border-color: #263244; }
+.dark .home-page .study-welcome h3 { color: #f1f5f9; }
+.dark .home-page .study-welcome p:last-child,
+.dark .home-page .study-kicker,
+.dark .home-page .exercise-label { color: #94a3b8; }
+.dark .home-page .study-tabs { border-color: #263244; }
+.dark .home-page .study-tab { color: #94a3b8; }
+.dark .home-page .lesson-line { color: #cbd5e1; }
+.dark .home-page .answer-option { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+.dark .home-page .answer-option > span { background: #1e293b; color: #cbd5e1; }
+.dark .home-page .answer-option.is-selected,
+.dark .home-page .answer-option.is-correct { background: #172554; border-color: #3b82f6; }
+.dark .home-page .math-example { background: #111c2e; border-color: #263244; color: #cbd5e1; }
+.dark .home-page .study-footnote { color: #94a3b8; }
+.dark .home-page .statement-section { background: #0b1120 !important; border-color: #263244; }
+.dark .home-page .statement-section .mo-la__type { color: #f1f5f9; }
+.dark .home-page .moment-bottom .mo-la__sub { color: #94a3b8; }
+.dark .home-page .section-index { color: #93b4ff; }
+.dark .home-page .features-unified-section { background: #0b1120 !important; border-color: #263244; }
+.dark .home-page .features-header-row { border-color: #263244; }
+.dark .home-page .features-main-title { color: #f1f5f9; }
+.dark .home-page .features-main-sub { color: #94a3b8; }
+.dark .home-page .features-header-row .section-index { color: #93b4ff; }
+.dark .home-page .feature-interactive-row { color: #e2e8f0; border-color: #263244; }
+.dark .home-page .feature-interactive-row:hover,
+.dark .home-page .feature-interactive-row.is-active { background: #111c2e; }
+.dark .home-page .feature-row-title { color: #f1f5f9; }
+.dark .home-page .feature-row-desc { color: #94a3b8; }
+.dark .home-page .feature-row-badge { background: #172554; color: #93b4ff; }
+.dark .home-page .feature-row-num { color: #94a3b8; }
+.dark .home-page .feature-interactive-row.is-active .feature-row-num,
+.dark .home-page .feature-interactive-row.is-active .feature-row-arrow { color: #93b4ff; }
+.dark .home-page .features-screen-panel { background: #0f172a; border-color: #334155; box-shadow: none; }
+.dark .home-page .screen-panel-topbar { background: #111c2e; border-color: #263244; }
+.dark .home-page .screen-title { color: #94a3b8; }
+.dark .home-page .screen-status { color: #93b4ff; }
+.dark .home-page .panel-title { color: #f1f5f9; }
+.dark .home-page .panel-desc,
+.dark .home-page .panel-question-text { color: #cbd5e1; }
+.dark .home-page .panel-chip { color: #93b4ff; }
+.dark .home-page .panel-time,
+.dark .home-page .panel-score-badge { color: #94a3b8; }
+.dark .home-page .panel-formula-box { background: #111c2e; border-color: #263244; }
+.dark .home-page .panel-formula-label { color: #94a3b8; }
+.dark .home-page .panel-step-item { color: #cbd5e1; }
+.dark .home-page .step-num { background: #172554; color: #93b4ff; }
+.dark .home-page .panel-quiz-btn { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+.dark .home-page .panel-quiz-btn.is-selected { background: #172554; border-color: #3b82f6; }
+.dark .home-page .panel-quiz-btn.is-correct { background: #052e16; border-color: #16a34a; }
+.dark .home-page .quiz-opt-letter { background: #1e293b; color: #cbd5e1; }
+.dark .home-page .panel-alert-box.is-success { background: #052e16; border-color: #166534; color: #86efac; }
+.dark .home-page .panel-progress-meta,
+.dark .home-page .stat-pill { color: #94a3b8; }
+.dark .home-page .panel-progress-track { background: #1e293b; }
+.dark .home-page .tryout-grid-dot { border-color: #334155; color: #cbd5e1; }
+.dark .home-page .tryout-grid-dot.is-pending { background: #111c2e; color: #94a3b8; }
+.dark .home-page .panel-stat-row { border-color: #263244; }
+.dark .home-page .stat-pill b,
+.dark .home-page .timeline-content b,
+.dark .home-page .panel-note-entry b { color: #f1f5f9; }
+.dark .home-page .solution-timeline-step { border-color: #263244; }
+.dark .home-page .solution-timeline-step.is-final { background: #172554; }
+.dark .home-page .timeline-content p,
+.dark .home-page .panel-note-entry span { color: #94a3b8; }
+.dark .home-page .panel-note-entry { background: #111c2e; }
+.dark .home-page .leaderboard-row { border-color: #263244; }
+.dark .home-page .leaderboard-row b { color: #f1f5f9; }
+.dark .home-page .leaderboard-row small { color: #94a3b8; }
+.dark .home-page .leaderboard-row.is-me { background: #172554; }

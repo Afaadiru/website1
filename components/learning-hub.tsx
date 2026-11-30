@@ -15,6 +15,7 @@ import { usePwaSettings } from "@/components/PwaProvider"
 import { DownloadButton } from "@/components/DownloadButton"
 import { SyncStatus } from "@/components/SyncStatus"
 import { UserMenu } from "@/components/UserMenu"
+import { ThemeToggle } from "@/components/ThemeToggle"
 import katex from "katex"
 
 type Section = "materi" | "diktat" | "bank-soal" | "tryout" | "ranking"
@@ -368,6 +369,7 @@ export default function LearningHub({ section }: { section: Section }) {
           ))}
         </nav>
         <div className="hub-nav-actions">
+          <ThemeToggle />
           <SyncStatus />
           <UserMenu />
           {isHomePage && (
@@ -914,18 +916,14 @@ export default function LearningHub({ section }: { section: Section }) {
                         </div>
                         {leaderboardEntries.map((entry, i) => (
                           <div
-                            className={`ranking-row ${
-                              entry.isCurrentUser
-                                ? "!border-emerald-500/70 !bg-emerald-950/60 text-emerald-100"
-                                : ""
-                            }`}
+                            className={`ranking-row${entry.isCurrentUser ? " is-current" : ""}`}
                             key={entry.id}
                           >
                             <span>{String(i + 1).padStart(2, "0")}</span>
                             <b className="flex items-center gap-2">
                               <span>{entry.name}</span>
                               {entry.isCurrentUser && (
-                                <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold uppercase text-emerald-300">
+                                <span className="rounded bg-white/20 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">
                                   Kamu
                                 </span>
                               )}

@@ -54,7 +54,7 @@ export function SyncStatus() {
         show ? "max-h-12 opacity-100" : "pointer-events-none max-h-0 max-w-0 opacity-0"
       }`}
     >
-      <div className="inline-flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-medium text-slate-700">
+      <div className="inline-flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
         {content}
 
         {hasPending && (
@@ -64,7 +64,7 @@ export function SyncStatus() {
             onClick={handleRetry}
             disabled={!isOnline || state === "syncing"}
             title={!isOnline ? "Butuh internet untuk fitur ini" : "Sinkronkan ulang sekarang"}
-            className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             <RefreshCw size={11} aria-hidden="true" />
             <span>{state === "syncing" ? "Proses" : "Sync"}</span>
