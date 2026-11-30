@@ -1664,3 +1664,402 @@ html.dark { color-scheme: dark; }
 .dark .home-page .leaderboard-row b { color: #f1f5f9; }
 .dark .home-page .leaderboard-row small { color: #94a3b8; }
 .dark .home-page .leaderboard-row.is-me { background: #172554; }
+
+/* =========================================================================
+   HOME 2026 — hero lembut, marquee mapel, langkah belajar
+   ========================================================================= */
+.home-page .nav {
+  transition: background-color 240ms ease, box-shadow 240ms ease,
+    border-color 240ms ease, backdrop-filter 240ms ease;
+}
+.home-page .nav.is-scrolled {
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 34px -28px rgba(15, 23, 42, 0.55);
+}
+.dark .home-page .nav.is-scrolled {
+  background: rgba(15, 23, 42, 0.8);
+  border-bottom-color: #263244;
+}
+
+.home-page main > .study-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  height: auto !important;
+  min-height: auto !important;
+  padding: calc(var(--nav, 72px) + 40px) 0 68px !important;
+  background:
+    radial-gradient(880px 520px at 84% 2%, rgba(122, 162, 255, 0.2), transparent 64%),
+    radial-gradient(680px 420px at 4% 22%, rgba(218, 250, 156, 0.24), transparent 60%),
+    #fbfaf7;
+  color: #0b1220;
+}
+.study-hero__aura {
+  position: absolute;
+  z-index: -1;
+  top: -30%;
+  right: -12%;
+  width: min(720px, 70vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, rgba(0, 47, 167, 0.14), transparent 62%);
+  filter: blur(30px);
+  pointer-events: none;
+  animation: studyAura 16s ease-in-out infinite alternate;
+}
+@keyframes studyAura {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-4%, 6%, 0) scale(1.08); }
+}
+.study-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 60px);
+}
+.study-hero__copy { min-width: 0; }
+.study-kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border: 1px solid rgba(0, 47, 167, 0.16);
+  border-radius: 999px;
+  background: rgba(0, 47, 167, 0.06);
+}
+.study-kicker {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.home-page .study-title {
+  display: block;
+  max-width: 13ch;
+  margin: 18px 0 0;
+  color: #0b1220;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(42px, 5.2vw, 74px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+.study-lead {
+  max-width: 47ch;
+  margin: 22px 0 0;
+  color: #5b6068;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.58;
+}
+.study-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+.home-page .study-btn {
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.home-page .study-btn.btn--primary {
+  border-color: #002fa7;
+  background: #002fa7;
+  color: #fff;
+  box-shadow: 0 18px 34px -22px rgba(0, 47, 167, 0.85);
+}
+.home-page .study-btn.btn--primary:hover {
+  border-color: #001f75;
+  background: #001f75;
+}
+.home-page .study-btn--ghost {
+  border: 1px solid #d9dbe0;
+  background: rgba(255, 255, 255, 0.7);
+  color: #14161a;
+  box-shadow: none;
+}
+.home-page .study-btn--ghost:hover {
+  border-color: #002fa7;
+  background: #fff;
+  color: #002fa7;
+}
+.study-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 38px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+}
+.study-stat { display: grid; gap: 3px; min-width: 0; }
+.study-stat__num {
+  color: #0b1220;
+  font-size: clamp(22px, 2.1vw, 30px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.study-stat__label { color: #6b7079; font-size: 11.5px; line-height: 1.35; }
+
+.study-hero__media { position: relative; min-width: 0; }
+.home-page .study-preview-card {
+  border-radius: 24px !important;
+  --spotlight-card-surface: rgba(255, 255, 255, 0.86);
+}
+.study-preview-card .study-window {
+  border: 0 !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  background: #fff !important;
+}
+.study-float {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 16px 34px -22px rgba(15, 23, 42, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: studyFloat 6s ease-in-out infinite;
+  pointer-events: none;
+}
+.study-float--points { top: -14px; left: -6px; color: #002fa7; }
+.study-float--offline { right: -4px; bottom: -12px; color: #166534; animation-delay: -3s; }
+@keyframes studyFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Marquee mata pelajaran */
+.home-page main > .study-marquee {
+  height: auto !important;
+  min-height: auto !important;
+  padding: 0 !important;
+  border-block: 1px solid rgba(15, 23, 42, 0.08);
+  background: #fff;
+}
+.study-marquee { padding: 18px 0; }
+.study-marquee__item {
+  color: #0b1220;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(20px, 2.4vw, 30px) !important;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.study-marquee__dot { color: #002fa7; font-size: 0.62em; vertical-align: middle; }
+
+/* Langkah belajar */
+.home-page main > .study-steps-section {
+  height: auto !important;
+  min-height: auto !important;
+  padding: clamp(56px, 7vw, 92px) 0 !important;
+  background: #fbfaf7;
+}
+.study-section-head { max-width: 760px; }
+.home-page .study-section-title {
+  max-width: 17ch;
+  margin: 10px 0 0;
+  color: #0b1220;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+.study-section-sub {
+  max-width: 54ch;
+  margin: 14px 0 0;
+  color: #5b6068;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.study-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 34px;
+}
+.study-step-wrap { min-width: 0; }
+.study-step {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: 26px 24px 24px;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #ffffff, #fbfaf7);
+  box-shadow: 0 26px 50px -44px rgba(15, 23, 42, 0.55);
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+.study-step:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 47, 167, 0.24);
+  box-shadow: 0 34px 64px -46px rgba(0, 47, 167, 0.5);
+}
+.study-step__icon {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: #eef2ff;
+  color: #002fa7;
+}
+.study-step__num {
+  position: absolute;
+  top: 26px;
+  right: 24px;
+  color: #a0a5ad;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.study-step h3 {
+  margin: 0;
+  color: #0b1220;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.study-step p {
+  margin: 8px 0 0;
+  color: #5b6068;
+  font-size: 14px;
+  line-height: 1.62;
+}
+.study-step-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 13px 16px;
+  border: 1px dashed rgba(15, 23, 42, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #5b6068;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.study-step-note__dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.14);
+}
+
+@media (max-width: 960px) {
+  .study-hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .study-hero__media { margin-top: 6px; }
+  .study-steps { grid-template-columns: minmax(0, 1fr); }
+  .study-step { padding: 24px 20px; }
+}
+@media (max-width: 639px) {
+  .home-page main > .study-hero { padding: calc(var(--nav, 72px) + 26px) 0 46px !important; }
+  .home-page .study-title { max-width: 12ch; font-size: clamp(38px, 11.5vw, 54px); }
+  .study-lead { font-size: 15px; }
+  .study-cta { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .home-page .study-btn { width: 100%; justify-content: center; }
+  .study-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; margin-top: 30px; }
+  .study-float { display: none; }
+  .study-marquee { padding: 13px 0; }
+  .home-page .study-section-title { font-size: clamp(30px, 9vw, 40px); }
+  .study-step { border-radius: 16px; }
+  .study-step-note { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .study-hero__aura,
+  .study-float { animation: none !important; }
+  .study-step { transition: none; }
+  .study-step:hover { transform: none; }
+}
+
+/* Dark mode untuk bagian baru */
+.dark .home-page main > .study-hero {
+  background:
+    radial-gradient(880px 520px at 84% 2%, rgba(59, 130, 246, 0.16), transparent 64%),
+    radial-gradient(680px 420px at 4% 22%, rgba(147, 180, 255, 0.08), transparent 60%),
+    #0b1120;
+  color: #e2e8f0;
+}
+.dark .study-kicker-pill { border-color: rgba(147, 180, 255, 0.24); background: rgba(147, 180, 255, 0.1); }
+.dark .home-page .study-title,
+.dark .home-page .study-section-title,
+.dark .study-stat__num,
+.dark .study-step h3 { color: #f1f5f9; }
+.dark .study-lead,
+.dark .study-section-sub,
+.dark .study-stat__label,
+.dark .study-step p,
+.dark .study-step-note { color: #94a3b8; }
+.dark .study-stats { border-color: #263244; }
+.dark .home-page .study-btn--ghost { border-color: #334155; background: #0f172a; color: #e2e8f0; }
+.dark .home-page .study-btn--ghost:hover { border-color: #93b4ff; background: #111c2e; color: #93b4ff; }
+.dark .home-page .study-preview-card { --spotlight-card-surface: rgba(15, 23, 42, 0.9); }
+.dark .study-preview-card .study-window { background: #0f172a !important; }
+.dark .study-float { border-color: #334155; background: rgba(15, 23, 42, 0.92); color: #e2e8f0; }
+.dark .home-page main > .study-marquee { border-color: #263244; background: #0f172a; }
+.dark .study-marquee__item { color: #e2e8f0; }
+.dark .study-marquee__dot { color: #93b4ff; }
+.dark .home-page main > .study-steps-section { background: #0b1120; }
+.dark .study-step { border-color: #263244; background: linear-gradient(180deg, #0f172a, #0b1120); }
+.dark .study-step:hover { border-color: rgba(147, 180, 255, 0.32); }
+.dark .study-step__icon { background: #172554; color: #93b4ff; }
+.dark .study-step-note { border-color: #334155; background: rgba(15, 23, 42, 0.66); }
+
+/* =========================================================================
+   Tema belajar disamakan dengan beranda: latar hangat, sudut lembut,
+   navbar tembus pandang. Berlaku untuk Materi/Tryout/Peringkat/Daftar.
+   ========================================================================= */
+.home-page { overflow-x: clip; }
+.hub-shell { background: #fbfaf7; }
+.hub-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(251, 250, 247, 0.86);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+}
+.dark .hub-nav { background: rgba(15, 23, 42, 0.86); }
+.hub-content,
+.hub-outline,
+.single-question,
+.concept-card,
+.formula-box,
+.explanation,
+.ranking-table,
+.video-card { border-radius: 16px; }
+.hub-content,
+.hub-outline { box-shadow: 0 26px 54px -50px rgba(15, 23, 42, 0.55); }
+.hub-button,
+.hub-filters select,
+.hub-start,
+.auth-page input { border-radius: 12px; }
+.hub-outline > button { border-radius: 10px; }
+.ranking-table { overflow: hidden; }
+.auth-page section { border-radius: 20px; }
+/* Di HP, header dua baris tidak perlu menetap dan memakan tinggi layar. */
+@media (max-width: 760px) {
+  .hub-nav { position: static; }
+}
