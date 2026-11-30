@@ -637,11 +637,6 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-text); 
   background: #f4f6fa;
 }
 
-.feature-interactive-row.is-active {
-  border-left: 3px solid #002fa7;
-  padding-left: 11px;
-}
-
 .feature-row-num {
   font-family: var(--font-mono, monospace);
   font-size: 13px;

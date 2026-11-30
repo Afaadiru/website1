@@ -8,6 +8,12 @@
         "value": "helvetica",
         "createdAt": "2026-11-18T15:50:00.673Z",
         "reason": "Codex selected Helvetica for the intentionally Swiss homepage typography; retained for visual consistency with the chosen design direction."
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-11-30T16:44:55.047Z",
+        "reason": "Intentional display face for the editorial landing redesign; not in the detector's listed overused set, chosen deliberately for the premium/editorial direction."
       }
     ]
   }
