@@ -2,12 +2,13 @@ import { NextResponse } from "next/server"
 import { compare } from "bcryptjs"
 import { SignJWT } from "jose"
 import { prisma } from "@/lib/prisma"
+import { getAuthSecret, isDatabaseConfigured } from "@/lib/auth-secret"
 export async function POST(request: Request) {
   const form = await request.formData()
   const username = String(form.get("username") ?? "").trim()
   const password = String(form.get("password") ?? "")
-  const secret = process.env.AUTH_SECRET
-  if (!process.env.DATABASE_URL || !secret) return NextResponse.json({ error: "Basis data belum dikonfigurasi di pengaturan deployment." }, { status: 503 })
+  const secret = getAuthSecret()
+  if (!isDatabaseConfigured() || !secret) return NextResponse.json({ error: "Server belum dikonfigurasi: isi DATABASE_URL dan AUTH_SECRET (atau NEXTAUTH_SECRET) di pengaturan deployment." }, { status: 503 })
   try {
     const user = await prisma.user.findUnique({ where: { username } })
     if (!user || !(await compare(password, user.passwordHash))) return NextResponse.json({ error: "Nama pengguna atau kata sandi salah." }, { status: 401 })

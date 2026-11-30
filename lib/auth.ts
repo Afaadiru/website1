@@ -1,5 +1,6 @@
 import type { NextAuthOptions } from "next-auth"
 import GoogleProvider from "next-auth/providers/google"
+import { getAuthSecret } from "@/lib/auth-secret"
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -8,7 +9,7 @@ export const authOptions: NextAuthOptions = {
       clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "",
     }),
   ],
-  secret: process.env.NEXTAUTH_SECRET || process.env.AUTH_SECRET,
+  secret: getAuthSecret(),
   pages: {
     signIn: "/masuk",
     error: "/masuk",

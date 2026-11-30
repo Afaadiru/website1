@@ -3,6 +3,7 @@ import { jwtVerify } from "jose"
 import { getServerSession } from "next-auth"
 import { authOptions } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
+import { getAuthSecret } from "@/lib/auth-secret"
 
 export type SessionUser = { id: string; username: string; points: number }
 
@@ -16,7 +17,7 @@ export type SessionUser = { id: string; username: string; points: number }
 export async function getSessionUser(): Promise<SessionUser | null> {
   if (!process.env.DATABASE_URL) return null
 
-  const secret = process.env.AUTH_SECRET
+  const secret = getAuthSecret()
   const token = cookies().get("triks_session")?.value
   if (token && secret) {
     try {
