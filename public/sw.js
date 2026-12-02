@@ -11,7 +11,7 @@
  * - Navigasi network-first dengan batas 12 detik; online lambat tidak disebut offline.
  */
 
-const VERSION = "CpFeMZpmn9Q-6XyGSjP9u"
+const VERSION = "1pJuiuxwJwMGXEStQBHcr"
 const SHELL_CACHE = `triks-shell-${VERSION}`
 const ASSET_CACHE = `triks-assets-${VERSION}`
 const CONTENT_CACHE = `triks-content-${VERSION}`
@@ -33,7 +33,13 @@ const STATIC_PRECACHE = [
  * wajib berhasil di-precache agar install dianggap siap.
  * Bentuk: { key, url, test(pathname) }
  */
-const SHELLS = []
+const SHELLS = [
+  {
+    key: "bank-soal",
+    url: "/bank-soal/mtk/eksponen-dan-logaritma",
+    test: (pathname) => /^\/bank-soal\/[^/]+\/[^/]+\/?$/.test(pathname),
+  },
+]
 
 const EXPLICIT_ASSETS = [
   "/assets/system.css",

@@ -13,7 +13,7 @@
 |---|---|---|---|
 | 0. Prototipe offline opsi E | Selesai (laporan di chat) | — | Teruji di salinan terpisah |
 | 1. Hidrasi, daftar bab bersama, fondasi shell/SW | Selesai | (commit berikut) | tsc OK, build OK, offline daftar OK |
-| 2. Bank Soal | Belum | — | — |
+| 2. Bank Soal | Selesai | (commit berikut) | tsc OK, build OK, online/offline OK |
 | 3. Diktat | Belum | — | — |
 | 4. Materi | Belum | — | — |
 | 5. Tryout, API idempoten, outbox | Belum | — | — |
@@ -36,6 +36,16 @@
 - Hydrasi: tidak ada #418/#423 (penyebab `useNetworkStatus` SSR diperbaiki).
 - SW install atomik berhasil; shell 14 entri + aset 58 entri (tahap 1, belum ada shell detail).
 - Belum diuji: detail (belum dibuat), mobile, lambat, update build, tryout.
+
+### Tahap 2 — Bank Soal
+- `npx tsc --noEmit` LOLOS; `npm run build` LOLOS di salinan uji.
+- Detail `/bank-soal/mtk/persamaan-dan-pertidaksamaan`: lebar 800px, satu penanda "Soal 1 dari 20", tanpa dropdown/daftar bab, tombol Sebelumnya/Berikutnya di bawah pilihan.
+- Link kembali mempertahankan filter: `/bank-soal?kurikulum=kurikulum-merdeka&kelas=X&pelajaran=mtk`.
+- Indeks soal terakhir dipulihkan setelah refresh; jawaban tidak dipersistensikan (sesuai aturan).
+- Selesai dengan 20 jawaban → `progress.completed=true` dan status daftar "Latihan selesai".
+- Selesai dengan jawaban belum lengkap → ringkasan tampil, tetapi tidak menandai selesai.
+- Offline (server dimatikan): akses langsung bab lain, pelajaran lain, level lain, dan UTBK memakai shell Bank Soal; klik, refresh, Back/Forward berhasil; rumus KaTeX tampil.
+- Tanpa error hidrasi #418/#423.
 
 ## Sisa pekerjaan
 - Semua tahap 1–6.

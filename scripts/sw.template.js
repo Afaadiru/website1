@@ -33,7 +33,13 @@ const STATIC_PRECACHE = [
  * wajib berhasil di-precache agar install dianggap siap.
  * Bentuk: { key, url, test(pathname) }
  */
-const SHELLS = []
+const SHELLS = [
+  {
+    key: "bank-soal",
+    url: "/bank-soal/mtk/eksponen-dan-logaritma",
+    test: (pathname) => /^\/bank-soal\/[^/]+\/[^/]+\/?$/.test(pathname),
+  },
+]
 
 const EXPLICIT_ASSETS = [
   "/assets/system.css",
