@@ -1,0 +1,290 @@
+{
+  "_catatan": "Sumber: ALIF_INGGRIS_KLS_11_-_INGGRIS_KLS_12.docx. Format mengikuti TkaMaterial { title; summary; points[] }. Rumus ditulis dalam LaTeX di points. Link YouTube tidak dimasukkan karena TkaMaterial belum punya field video. Mapping courseId diusulkan, perlu dicek ke lib/learning-routes.ts.",
+  "courses": {
+    "bing": {
+      "label": "Bahasa Inggris (Kelas XI dan XII)",
+      "topics": [
+        {
+          "title": "Analytical Exposition",
+          "summary": "Teks argumentatif untuk meyakinkan pembaca bahwa suatu isu penting (persuade) tanpa menyuruh melakukan tindakan tertentu.",
+          "points": [
+            "Struktur: Thesis (sudut pandang utama) > Arguments (alasan + bukti/fakta) > Reiteration (penegasan ulang posisi).",
+            "Ciri: Simple Present Tense, emotive/evaluative words (crucial, harmful, beneficial), causal conjunctions (because, consequently, furthermore).",
+            "Contoh soal: Apa argumen utama yang mendukung tesis penulis? Jawaban: nightime screen exposure interferes with sleep quality and daytime attention."
+          ]
+        },
+        {
+          "title": "Explanation Text",
+          "summary": "Menjelaskan mekanisme sebab-akibat terjadinya fenomena alam, sosial, atau teknologi (how dan why).",
+          "points": [
+            "Struktur: General Statement (pengenalan fenomena) > Sequenced Explanation (tahapan proses berurutan) > Closing (ringkasan dampak).",
+            "Ciri: Simple Present Tense, Passive Voice, action verbs, temporal/causal sequence (initially, subsequently, as a result).",
+            "Contoh soal: Urban heat island. Aspal dan beton menyerap radiasi matahari siang hari dan melepaskan panas perlahan setelah matahari terbenam. Jawaban: B."
+          ]
+        },
+        {
+          "title": "News Item and Report",
+          "summary": "News Item: laporan peristiwa aktual yang bernilai berita. Report: uraian faktual/ilmiah tentang kelas objek secara umum.",
+          "points": [
+            "News Item struktur: Newsworthy Event > Background Events > Sources.",
+            "Report struktur: General Classification > Description.",
+            "Contoh soal: Teks tentang hutan bakau yang mengklasifikasikan dan menjelaskan fungsi ekologisnya adalah information report."
+          ]
+        },
+        {
+          "title": "Personal and Formal Letter",
+          "summary": "Surat pribadi untuk teman/keluarga dengan bahasa akrab. Surat formal untuk institusi dengan bahasa baku.",
+          "points": [
+            "Personal letter: boleh memakai kontraksi (I'm, can't) dan ekspresi personal.",
+            "Formal letter: bahasa baku, tanpa kontraksi, struktur jelas (alamat penerima, salutation, isi, sign-off).",
+            "Contoh soal: Surat Dear Ms. Natalia yang meminta izin survei akademik adalah formal letter."
+          ]
+        },
+        {
+          "title": "Application Letter",
+          "summary": "Surat lamaran kerja resmi yang menyoroti posisi yang dilamar, relevansi keahlian/pengalaman, dan kesiapan mengikuti seleksi.",
+          "points": [
+            "Pembuka: sumber info lowongan dan posisi.",
+            "Isi: kualifikasi akademik, hard/soft skills, kontribusi yang ditawarkan.",
+            "Penutup: apresiasi dan kesediaan wawancara.",
+            "Contoh soal: detail yang paling mendukung kesesuaian pelamar adalah pengalaman yang relevan dengan posisi."
+          ]
+        },
+        {
+          "title": "Discussion Text",
+          "summary": "Teks yang mengulas pro dan kontra atas suatu isu sebelum merumuskan kesimpulan seimbang.",
+          "points": [
+            "Struktur: Issue > Supporting Arguments > Contrasting Arguments > Conclusion/Recommendation.",
+            "Penanda kontras: nevertheless, whereas, on the other hand.",
+            "Contoh soal: argumen kontra terhadap seragam sekolah adalah membatasi ekspresi diri dan menambah biaya keluarga."
+          ]
+        },
+        {
+          "title": "Caption and Review",
+          "summary": "Caption: teks ringkas pendamping visual. Review: evaluasi terstruktur atas suatu karya/produk.",
+          "points": [
+            "Struktur review: Orientation, Evaluation, Interpretation, Summary.",
+            "Contoh soal: penilaian keseluruhan ulasan adalah film cocok untuk penikmat drama tenang meski babak ketiga cepat."
+          ]
+        },
+        {
+          "title": "Reading Comprehension",
+          "summary": "Memahami gagasan utama, detail eksplisit, struktur paragraf, dan maksud penulis lewat skimming dan scanning.",
+          "points": [
+            "Pernyataan yang didukung teks harus eksplisit dalam bacaan; jangan menambah pengetahuan luar.",
+            "Contoh soal: rooftop garden mengurangi beban limpasan air, tetapi dibatasi biaya dan batas beban struktur."
+          ]
+        },
+        {
+          "title": "Grammar in Context",
+          "summary": "Ketepatan bentuk kata kerja (tenses, passive voice), conditional sentences, relative clauses, dan connectors.",
+          "points": [
+            "Third conditional dengan inversi: Had + subject + past participle, untuk pengandaian lampau yang tidak terjadi.",
+            "Contoh: Had the team checked the sensor calibration earlier, the test flight would not have been delayed. Jawaban: C (had checked)."
+          ]
+        },
+        {
+          "title": "Vocabulary and Inference",
+          "summary": "Menentukan makna kata berdasarkan contextual clues dan menarik kesimpulan logis yang berakar pada teks.",
+          "points": [
+            "Gunakan konteks kalimat untuk menebak makna kata yang tidak dikenal.",
+            "Contoh: discarded berarti threw away, karena sampel terkontaminasi tidak dipakai lagi."
+          ]
+        }
+      ]
+    },
+    "bindo": {
+      "label": "Bahasa Indonesia (Kelas X–XII)",
+      "topics": [
+        {
+          "title": "Teks laporan hasil observasi",
+          "summary": "Teks yang menyajikan informasi tentang objek atau fenomena berdasarkan pengamatan sistematis dan fakta, bukan pendapat pribadi.",
+          "points": [
+            "Struktur: pernyataan umum/klasifikasi, deskripsi bagian, lalu deskripsi manfaat atau simpulan.",
+            "Bersifat faktual, objektif, sistematis, dan informatif.",
+            "Gunakan nomina, istilah teknis, kalimat definisi/deskripsi, dan verba relasional (adalah, merupakan, memiliki).",
+            "Contoh: laporan tanaman mangga dari klasifikasi, ciri akar sampai buah, hingga manfaatnya."
+          ]
+        },
+        {
+          "title": "Teks eksposisi dan argumentasi",
+          "summary": "Teks yang memaparkan gagasan atau pendapat disertai alasan, fakta, data, dan contoh agar pembaca memahami atau meyakini suatu isu.",
+          "points": [
+            "Struktur: tesis/pernyataan pendapat, rangkaian argumentasi, penegasan ulang.",
+            "Bedakan klaim, alasan, dan bukti; bukti harus relevan dan akurat.",
+            "Ciri bahasa: konjungsi sebab-akibat dan pertentangan, kata pendapat seperti menurut penulis atau sebaiknya.",
+            "Contoh: tesis pengurangan plastik sekali pakai didukung dampak lingkungan dan contoh kebijakan."
+          ]
+        },
+        {
+          "title": "Anekdot dan kritik sosial",
+          "summary": "Cerita singkat berunsur humor, ironi, atau kejutan yang menyampaikan sindiran atau kritik terhadap keadaan sosial.",
+          "points": [
+            "Struktur: abstraksi (opsional), orientasi, krisis, reaksi, koda (opsional).",
+            "Humor dan kejutan menjadi alat kritik; pesan dapat tersirat.",
+            "Ciri bahasa: kalimat langsung, konjungsi waktu, kata kerja tindakan, dan pertanyaan retoris.",
+            "Contoh: warga yang dipindah antarloket tanpa penjelasan mengkritik pelayanan publik yang tidak efektif."
+          ]
+        },
+        {
+          "title": "Hikayat dan cerpen",
+          "summary": "Hikayat adalah prosa lama bernuansa kerajaan dan keajaiban; cerpen adalah prosa fiksi singkat yang berfokus pada satu konflik.",
+          "points": [
+            "Unsur intrinsik: tema, tokoh dan penokohan, alur, latar, sudut pandang, amanat, gaya bahasa.",
+            "Hikayat memakai bahasa Melayu klasik (hatta, syahdan) dan sering anonim.",
+            "Cerpen lebih dekat dengan kehidupan sehari-hari dan ruang ceritanya terbatas.",
+            "Bandingkan latar budaya, bahasa, konflik, dan nilai kedua bentuk."
+          ]
+        },
+        {
+          "title": "Teks negosiasi",
+          "summary": "Teks komunikasi antara dua pihak atau lebih dengan kepentingan berbeda untuk mencapai kesepakatan yang dapat diterima.",
+          "points": [
+            "Struktur: orientasi, pengajuan, penawaran, persetujuan, penutup.",
+            "Mengutamakan komunikasi dua arah dan solusi yang realistis.",
+            "Ciri bahasa: kalimat persuasif, interogatif, dan deklaratif; kata santun seperti bolehkah atau bagaimana jika.",
+            "Contoh: negosiasi jadwal piket dengan saling bertukar alasan hingga mencapai kesepakatan."
+          ]
+        },
+        {
+          "title": "Biografi dan keteladanan",
+          "summary": "Teks yang menceritakan riwayat hidup tokoh berdasarkan fakta dan menyoroti nilai atau sikap yang dapat diteladani.",
+          "points": [
+            "Struktur: orientasi, rangkaian peristiwa penting, reorientasi (opsional).",
+            "Berbeda dari autobiografi karena ditulis oleh orang lain.",
+            "Ciri bahasa: kata ganti orang ketiga, verba tindakan, konjungsi temporal, dan keterangan waktu/tempat.",
+            "Nilai keteladanan harus didukung peristiwa, bukan hanya disebutkan."
+          ]
+        },
+        {
+          "title": "Teks prosedur",
+          "summary": "Teks yang menjelaskan cara melakukan atau membuat sesuatu melalui tahapan yang tersusun dan dapat diikuti.",
+          "points": [
+            "Struktur: judul, tujuan, alat dan bahan, langkah-langkah, penutup.",
+            "Instruksi harus jelas, spesifik, dan tidak menimbulkan tafsir ganda.",
+            "Ciri bahasa: kalimat imperatif, verba material, konjungsi temporal, dan kata peringatan.",
+            "Contoh: prosedur membuat teh dari memanaskan air hingga menyajikan."
+          ]
+        },
+        {
+          "title": "Teks eksplanasi",
+          "summary": "Teks yang menjelaskan proses dan hubungan sebab-akibat terjadinya fenomena alam, sosial, atau ilmu pengetahuan.",
+          "points": [
+            "Struktur: pernyataan umum, deretan penjelas, interpretasi/penutup (opsional).",
+            "Fokus pada bagaimana dan mengapa suatu fenomena terjadi, bukan instruksi melakukan sesuatu.",
+            "Ciri bahasa: konjungsi kausalitas dan kronologis, istilah teknis, kata kerja material/relasional.",
+            "Contoh: proses hujan dari penguapan, kondensasi, hingga titik air jatuh."
+          ]
+        },
+        {
+          "title": "Ceramah dan editorial",
+          "summary": "Ceramah menyampaikan gagasan atau nasihat secara lisan; editorial menyatakan sikap resmi redaksi terhadap isu aktual.",
+          "points": [
+            "Ceramah: pembukaan, isi, penutup; dapat bersifat informatif, persuasif, atau rekreatif.",
+            "Editorial: pengenalan isu, argumentasi, penegasan atau rekomendasi.",
+            "Ciri bahasa: sapaan, kata ajakan, konjungsi argumentatif, dan bahasa formal untuk editorial.",
+            "Contoh: ceramah kedisiplinan mengajak mengatur waktu; editorial kemacetan menilai kebijakan transportasi."
+          ]
+        },
+        {
+          "title": "Proposal dan karya ilmiah",
+          "summary": "Proposal merencanakan kegiatan atau penelitian; karya ilmiah membahas masalah secara sistematis dengan metode, data, dan sumber.",
+          "points": [
+            "Proposal kegiatan: latar belakang, tujuan, bentuk kegiatan, sasaran, waktu/tempat, anggaran.",
+            "Proposal penelitian: rumusan masalah, tujuan, manfaat, teori, metode, dan jadwal.",
+            "Karya ilmiah: pendahuluan, tinjauan pustaka, metode, hasil dan pembahasan, simpulan, daftar pustaka.",
+            "Gunakan bahasa objektif dan sumber yang dapat dipertanggungjawabkan; hindari klaim tanpa bukti."
+          ]
+        },
+        {
+          "title": "Drama dan apresiasi sastra",
+          "summary": "Drama menggambarkan kehidupan melalui dialog dan tindakan untuk dipentaskan; apresiasi sastra menilai karya berdasarkan unsur dan alasan yang jelas.",
+          "points": [
+            "Unsur: prolog (opsional), dialog, petunjuk laku/kramagung, epilog (opsional), serta unsur intrinsik cerita.",
+            "Konflik dan dialog menjadi penggerak cerita, bukan narasi panjang.",
+            "Apresiasi menyebut alasan berbasis unsur karya, bukan sekadar suka atau tidak suka.",
+            "Contoh: drama persahabatan yang konfliknya terungkap melalui dialog dan perubahan sikap tokoh."
+          ]
+        },
+        {
+          "title": "Surat Lamaran Kerja",
+          "summary": "Teks surat resmi perorangan yang memuat permohonan pekerjaan secara sistematis, santun, dan sesuai kaidah bahasa baku.",
+          "points": [
+            "Perhatikan penulisan identitas pelamar: huruf kapital pada nama kota/provinsi/hari, dan gelar sesuai aturan.",
+            "Jangan memakai kata kepada sebelum alamat tujuan.",
+            "Setiap baris alamat tujuan surat resmi tidak diakhiri tanda titik.",
+            "Contoh soal: perbaikan alamat tujuan yang tepat adalah menghilangkan tanda titik di akhir baris alamat."
+          ]
+        },
+        {
+          "title": "Novel dan Kritik Sastra",
+          "summary": "Novel: karya fiksi naratif panjang dengan unsur intrinsik dan ekstrinsik. Kritik sastra: tanggapan analitis dan evaluatif terhadap karya sastra dengan argumen dan rujukan teori.",
+          "points": [
+            "Kritik sastra berisi penilaian objektif berbasis analisis struktur atau teori, bukan sekadar ringkasan isi (sinopsis).",
+            "Contoh soal: ulasan yang mengurai kelemahan alur dengan prinsip keterpaduan plot adalah kritik sastra."
+          ]
+        },
+        {
+          "title": "Artikel dan Tajuk Rencana",
+          "summary": "Artikel: opini nonfiksi penulis tentang isu aktual yang diperkuat data dan argumen logis. Tajuk rencana: sikap resmi redaksi media atas peristiwa atau kebijakan aktual.",
+          "points": [
+            "Kalimat rekomendasi biasanya memakai kata seperti perlu, agar, atau sebaiknya.",
+            "Contoh soal: kalimat yang menunjukkan opini rekomendasi adalah integrasi tarif antarmoda perlu dipercepat."
+          ]
+        },
+        {
+          "title": "Kebahasaan dan Penyuntingan",
+          "summary": "Penyuntingan teks mencakup ejaan (EYD V), diksi baku, imbuhan, dan keefektifan kalimat (kejelasan S-P, kehematan, keparalelan).",
+          "points": [
+            "Hindari kata depan yang merusak subjek, misalnya Bagi para siswa...",
+            "Hindari pleonasme, misalnya saling berbalas-balasan.",
+            "Kalimat efektif memiliki subjek jelas dan predikat aktif.",
+            "Contoh soal: Siswa mengumpulkan tugas tepat waktu sesuai jadwal yang ditentukan adalah kalimat efektif."
+          ]
+        }
+      ]
+    },
+    "mtk": {
+      "label": "Matematika (Kelas XII)",
+      "topics": [
+        {
+          "title": "Limit Fungsi",
+          "summary": "Nilai pendekatan fungsi f(x) saat x mendekati nilai tertentu (hingga atau tak hingga).",
+          "points": [
+            "Substitusi langsung lebih dulu. Jika 0/0 atau ∞/∞: faktorkan, kalikan sekawan, atau gunakan turunan (L'Hôpital).",
+            "Limit tak hingga selisih akar: $\\lim_{x \\to \\infty}\\left(\\sqrt{ax^2+bx+c}-\\sqrt{px^2+qx+r}\\right)=\\frac{b-q}{2\\sqrt{a}}$ jika $a=p$.",
+            "Contoh: $\\lim_{x \\to \\infty}\\left(\\sqrt{4x^2+12x-5}-\\sqrt{4x^2-4x+9}\\right)=4$."
+          ]
+        },
+        {
+          "title": "Turunan",
+          "summary": "Mengukur laju perubahan sesaat suatu fungsi terhadap variabelnya.",
+          "points": [
+            "$f'(x)=\\lim_{h \\to 0}\\frac{f(x+h)-f(x)}{h}$",
+            "$(x^n)'=nx^{n-1}$; aturan rantai $\\frac{d}{dx}f(g(x))=f'(g(x))\\cdot g'(x)$.",
+            "Fungsi naik jika $f'(x)>0$, turun jika $f'(x)<0$, titik stasioner saat $f'(x)=0$.",
+            "Contoh: $f(x)=x^3-6x^2+9x+2$ naik pada $x<1$ atau $x>3$."
+          ]
+        },
+        {
+          "title": "Integral",
+          "summary": "Operasi kebalikan dari diferensial (antiturunan), untuk menentukan fungsi asal, luas daerah, dan akumulasi perubahan.",
+          "points": [
+            "$\\int x^n\\,dx=\\frac{1}{n+1}x^{n+1}+C$ untuk $n\\neq -1$.",
+            "$\\int_a^b f(x)\\,dx=F(b)-F(a)$",
+            "Contoh: $\\int_1^3(6x^2-4x+1)\\,dx=38$."
+          ]
+        },
+        {
+          "title": "Vektor dan Geometri Ruang",
+          "summary": "Vektor memiliki besar dan arah (di R² atau R³); geometri ruang mengkaji kedudukan dan jarak titik, garis, serta bidang.",
+          "points": [
+            "Untuk $\\vec{u}=(u_1,u_2,u_3)$ dan $\\vec{v}=(v_1,v_2,v_3)$: $\\vec{u}\\cdot\\vec{v}=u_1v_1+u_2v_2+u_3v_3=|\\vec{u}||\\vec{v}|\\cos\\theta$, dan $|\\vec{u}|=\\sqrt{u_1^2+u_2^2+u_3^2}$.",
+            "Jarak titik ke garis atau bidang diselesaikan dengan proyeksi tegak lurus dan teorema Pythagoras.",
+            "Contoh: untuk $\\vec{a}=(2,-1,2)$ dan $\\vec{b}=(3,4,0)$, $\\cos\\theta=\\frac{2}{15}$."
+          ]
+        }
+      ]
+    }
+  }
+}

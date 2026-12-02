@@ -1,9 +1,38 @@
+import tkaContent from "@/lib/tka-content.json"
+
+export type TkaMaterial = {
+  title: string
+  summary: string
+  points: string[]
+}
+
+type TkaContentFile = { courses: Record<string, { topics: TkaMaterial[] }> }
+
+/** Materi TKA dari lib/tka-content.json, dikunci per courseId + judul bab. */
+const tkaByCourseChapter: Record<string, Record<string, TkaMaterial>> = (() => {
+  const map: Record<string, Record<string, TkaMaterial>> = {}
+  for (const [courseId, course] of Object.entries((tkaContent as TkaContentFile).courses)) {
+    const topics: Record<string, TkaMaterial> = {}
+    for (const topic of course.topics) {
+      topics[topic.title.trim().toLowerCase()] = {
+        title: topic.title,
+        summary: topic.summary,
+        points: topic.points,
+      }
+    }
+    map[courseId] = topics
+  }
+  return map
+})()
+
 export type LearningLesson = {
   objective: string
   explanation: string
   points: string[]
   example: string
   formula?: string
+  video?: { title: string; youtubeId: string }
+  tka?: TkaMaterial
   source: { label: string; href: string }
 }
 
@@ -68,6 +97,42 @@ function languageLesson(courseId: string, chapter: string): Omit<LearningLesson,
   return { objective: `Read ${chapter.toLowerCase()} for purpose, organization, and evidence.`, explanation: "Reading well means identifying what the text says, how its parts work together, and which details support an interpretation. Context helps resolve unfamiliar vocabulary, but a plausible guess still needs textual evidence.", points: ["Locate the main claim or purpose.", "Use nearby sentences to infer the meaning of a word.", "Support an answer with a detail from the passage."], example: "When a pronoun such as ‘they’ appears, trace it to the nearest noun phrase that agrees in number and meaning." }
 }
 
+const LIT_ID_TOPICS = new Set([
+  "teks laporan hasil observasi",
+  "teks eksposisi dan argumentasi",
+  "anekdot dan kritik sosial",
+  "teks prosedur",
+  "teks eksplanasi",
+  "ceramah dan editorial",
+])
+
+const litIdExamples: Record<string, string> = {
+  "teks laporan hasil observasi":
+    "Laporan tanaman mangga dimulai dari klasifikasi, lalu mendeskripsikan akar sampai buah, kemudian manfaatnya.",
+  "teks eksposisi dan argumentasi":
+    "Tesis pengurangan plastik sekali pakai didukung data dampak lingkungan dan contoh kebijakan, lalu ditegaskan ulang.",
+  "anekdot dan kritik sosial":
+    "Warga yang dipindah antarloket tanpa penjelasan menjadi sindiran terhadap pelayanan publik yang tidak efektif.",
+  "teks prosedur": "Prosedur membuat teh memuat tujuan, bahan, dan langkah berurutan hingga disajikan.",
+  "teks eksplanasi": "Proses hujan dijelaskan dari penguapan dan kondensasi hingga titik air jatuh.",
+  "ceramah dan editorial":
+    "Ceramah kedisiplinan mengajak mengatur waktu; editorial kemacetan menilai kebijakan transportasi.",
+}
+
+/** Materi UTBK lit-id untuk topik Bahasa Indonesia yang dipetakan dari konten SMA. */
+function litIdTopicLesson(chapter: string): Omit<LearningLesson, "source"> | null {
+  const key = chapter.trim().toLowerCase()
+  if (!LIT_ID_TOPICS.has(key)) return null
+  const topic = tkaContent.courses.bindo.topics.find((item) => item.title.trim().toLowerCase() === key)
+  if (!topic) return null
+  return {
+    objective: topic.summary,
+    explanation: topic.summary,
+    points: topic.points,
+    example: litIdExamples[key] ?? "Gunakan struktur dan ciri kebahasaan untuk menganalisis contoh teks.",
+  }
+}
+
 export function getLesson(curriculum: string, courseId: string, chapter: string): LearningLesson {
   const base = courseId === "mtk" ? mathLesson(chapter) : ["pu", "ppu", "pbm", "pk", "lit-id", "lit-en", "pm"].includes(courseId) ? utbkLesson(courseId, chapter) : languageLesson(courseId, chapter)
   const source = courseId.startsWith("lit-") || ["pu", "ppu", "pbm", "pk", "pm"].includes(courseId)
@@ -75,10 +140,39 @@ export function getLesson(curriculum: string, courseId: string, chapter: string)
     : curriculum === "Kurikulum 2013"
       ? curriculumSources.K13.default
       : curriculumSources.Merdeka[courseId as "mtk" | "bindo" | "bing"] ?? curriculumSources.K13.default
-  return { ...base, source }
+  const tka = tkaByCourseChapter[courseId]?.[chapter.trim().toLowerCase()]
+  return tka ? { ...base, source, tka } : { ...base, source }
 }
 
 function utbkLesson(courseId: string, chapter: string): Omit<LearningLesson, "source"> {
+  // Video per bab (kunci memakai nama bab huruf kecil agar cocok dengan katalog).
+  const videos: Record<string, Record<string, { title: string; youtubeId: string }>> = {
+    pu: {
+      "penalaran induktif": { title: "Penalaran Induktif", youtubeId: "kkhtKqc0Qao" },
+      "penalaran deduktif": { title: "Penalaran Deduktif", youtubeId: "sMYlvkg_Wl4" },
+      "penalaran kuantitatif": { title: "Penalaran Kuantitatif", youtubeId: "F8y8a6nRnO0" },
+    },
+    ppu: {
+      "makna kata dan relasi": { title: "Makna Kata dan Relasi", youtubeId: "wS1qdWb4lNc" },
+      "ide pokok dan simpulan": { title: "Ide Pokok dan Simpulan", youtubeId: "C1_29KxV7SI" },
+      "informasi tersurat dan tersirat": { title: "Informasi Tersurat dan Tersirat", youtubeId: "479J3b5-gTI" },
+      "kohesi dan koherensi": { title: "Kohesi dan Koherensi", youtubeId: "kReVh98_yLE" },
+    },
+    pbm: {
+      "kalimat efektif": { title: "Kalimat Efektif", youtubeId: "MSCNEGjb5zE" },
+      "ejaan dan tanda baca": { title: "Ejaan dan Tanda Baca", youtubeId: "mogAO0SVvNM" },
+      "kepaduan paragraf": { title: "Kepaduan Paragraf", youtubeId: "z9tnhPEDSNE" },
+      "perbaikan dan penyuntingan": { title: "Perbaikan dan Penyuntingan", youtubeId: "HCTjKx23r_E" },
+    },
+    pk: {
+      "bilangan dan operasi": { title: "Bilangan dan Operasi", youtubeId: "wqrsZIG_Rlo" },
+      aljabar: { title: "Aljabar", youtubeId: "kb-yp_JdfH4" },
+      "rasio dan proporsi": { title: "Rasio dan Proporsi", youtubeId: "bwPsvJeFPa0" },
+      geometri: { title: "Geometri", youtubeId: "elG-U__wG7g" },
+      "statistika dan peluang": { title: "Statistika dan Peluang", youtubeId: "MCvRs3eaobA" },
+    },
+  }
+
   const lessons: Record<string, Omit<LearningLesson, "source">> = {
     pu: { objective: "Menarik kesimpulan dan menguji pola atau hubungan berdasarkan informasi yang diberikan.", explanation: "Penalaran umum menilai bagaimana peserta mengolah aturan dan bukti. Untuk soal induktif, cari pola yang konsisten pada contoh; untuk deduktif, gunakan premis tanpa menambahkan asumsi di luar premis.", points: ["Pisahkan premis, aturan, dan simpulan.", "Uji apakah simpulan wajib benar atau hanya mungkin benar.", "Pada pola bilangan, bandingkan selisih atau rasio beberapa suku."], example: "Premis: semua anggota klub membaca. Rani anggota klub. Maka Rani membaca. Simpulan ini valid karena mengikuti premis." },
     ppu: { objective: "Memahami makna, hubungan gagasan, dan informasi tersirat dalam konteks bacaan.", explanation: "Pengetahuan dan Pemahaman Umum menguji pemahaman kata serta hubungan antaride. Makna kata ditentukan konteks; simpulan harus tetap dibatasi oleh informasi yang tersedia.", points: ["Periksa kata sebelum dan sesudah istilah yang ditanyakan.", "Kenali hubungan sebab, pertentangan, contoh, dan penegasan.", "Jangan menganggap pengetahuan luar sebagai bukti yang tertulis."], example: "Dalam ‘upaya itu belum membuahkan hasil’, kata ‘membuahkan’ berarti menghasilkan, bukan berkaitan dengan buah secara harfiah." },
@@ -88,7 +182,16 @@ function utbkLesson(courseId: string, chapter: string): Omit<LearningLesson, "so
     "lit-en": { objective: "Reading and evaluating English texts by tracing claims, evidence, purpose, and context.", explanation: "English literacy asks readers to understand and assess written information across contexts. A defensible answer follows the passage and distinguishes what it states from what it merely suggests.", points: ["Locate the claim and the evidence offered for it.", "Use context to infer vocabulary and pronoun reference.", "Limit conclusions to the population, time, and conditions described."], example: "A survey of one class can describe that class; it does not by itself establish what every student thinks." },
     pm: { objective: "Menerjemahkan situasi nyata ke model matematika, menyelesaikan model, lalu menafsirkan hasilnya.", explanation: "Penalaran Matematika menguji pemilihan model dan interpretasi, bukan sekadar hitung cepat. Definisikan variabel, nyatakan asumsi, selesaikan model, dan cek satuan serta batas konteks.", points: ["Pilih informasi yang relevan dan abaikan rincian yang tidak diperlukan.", "Representasikan hubungan dengan tabel, diagram, persamaan, atau peluang.", "Tafsirkan kembali hasil ke situasi awal dan periksa kewajarannya."], example: "Jika biaya sewa sepeda Rp10.000 ditambah Rp5.000 per jam, biaya untuk h jam ialah 10.000+5.000h rupiah.", formula: "B(h)=10.000+5.000h" },
   }
+  if (courseId === "lit-id") {
+    const topicLesson = litIdTopicLesson(chapter)
+    if (topicLesson) return topicLesson
+  }
+
   const lesson = lessons[courseId]
-  return lesson ? { ...lesson, explanation: `${lesson.explanation} Fokus bab: ${chapter.toLowerCase()}.` } : { objective: `Menganalisis ${chapter.toLowerCase()} sesuai kerangka UTBK–SNBT.`, explanation: "Gunakan informasi pada soal sebagai bukti dan nyatakan batas simpulan secara tepat.", points: ["Tandai informasi yang relevan.", "Pilih aturan atau bukti yang tepat.", "Periksa kembali apakah simpulan mengikuti informasi."], example: "Tuliskan langkah penalaran agar asumsi yang dipakai mudah diperiksa." }
+  const base = lesson
+    ? { ...lesson, explanation: `${lesson.explanation} Fokus bab: ${chapter.toLowerCase()}.` }
+    : { objective: `Menganalisis ${chapter.toLowerCase()} sesuai kerangka UTBK–SNBT.`, explanation: "Gunakan informasi pada soal sebagai bukti dan nyatakan batas simpulan secara tepat.", points: ["Tandai informasi yang relevan.", "Pilih aturan atau bukti yang tepat.", "Periksa kembali apakah simpulan mengikuti informasi."], example: "Tuliskan langkah penalaran agar asumsi yang dipakai mudah diperiksa." }
+  const video = videos[courseId]?.[chapter.trim().toLowerCase()]
+  return video ? { ...base, video } : base
 }
 

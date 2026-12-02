@@ -1,5 +1,7 @@
+import { getSnbtQuestions } from "@/lib/snbt-bank"
+
 export type Course = { id: string; name: string; chapters: string[] }
-type Question = { id: number; prompt: string; options: string[]; answer: number; explanation: string }
+type Question = { id: number; prompt: string; options: string[]; answer: number; explanation: string; source?: string; passage?: string }
 
 export const courses: Course[] = [
   { id: "mtk", name: "Matematika", chapters: ["Eksponen dan logaritma", "Persamaan dan pertidaksamaan", "Fungsi dan grafik", "Sistem persamaan", "Trigonometri", "Geometri dan pengukuran", "Statistika", "Peluang", "Barisan dan deret", "Matriks", "Komposisi dan invers fungsi", "Limit fungsi", "Turunan", "Integral", "Vektor dan geometri ruang"] },
@@ -9,7 +11,7 @@ export const courses: Course[] = [
   { id: "ppu", name: "Pengetahuan dan Pemahaman Umum (UTBK)", chapters: ["Makna kata dan relasi", "Ide pokok dan simpulan", "Informasi tersurat dan tersirat", "Kohesi dan koherensi"] },
   { id: "pbm", name: "Pemahaman Bacaan dan Menulis (UTBK)", chapters: ["Kalimat efektif", "Ejaan dan tanda baca", "Kepaduan paragraf", "Perbaikan dan penyuntingan"] },
   { id: "pk", name: "Pengetahuan Kuantitatif (UTBK)", chapters: ["Bilangan dan operasi", "Aljabar", "Rasio dan proporsi", "Geometri", "Statistika dan peluang"] },
-  { id: "lit-id", name: "Literasi Bahasa Indonesia (UTBK)", chapters: ["Memahami teks informatif", "Menganalisis argumen", "Mengevaluasi bukti", "Membandingkan dua teks"] },
+  { id: "lit-id", name: "Literasi Bahasa Indonesia (UTBK)", chapters: ["Memahami teks informatif", "Menganalisis argumen", "Mengevaluasi bukti", "Membandingkan dua teks", "Teks laporan hasil observasi", "Teks eksposisi dan argumentasi", "Anekdot dan kritik sosial", "Teks prosedur", "Teks eksplanasi", "Ceramah dan editorial"] },
   { id: "lit-en", name: "Literasi Bahasa Inggris (UTBK)", chapters: ["Gagasan utama dan detail", "Inference and reference", "Purpose, tone and structure", "Evidence and comparison"] },
   { id: "pm", name: "Penalaran Matematika (UTBK)", chapters: ["Pemodelan matematika", "Penalaran aljabar", "Geometri kontekstual", "Data dan ketidakpastian"] },
 ]
@@ -30,6 +32,10 @@ export function chapterFor(courseId: string, chapterIndex: number) {
 }
 
 export function makeQuestions(courseId: string, chapter: string) {
+  // Soal nyata dari bank SNBT 2026 menggantikan template untuk bab yang terpetakan.
+  const bank = getSnbtQuestions(courseId, chapter)
+  if (bank) return bank.map((question, index) => ({ id: index + 1, ...question }))
+
   const maths = courseId === "mtk"
   const readingSkills = [
     "menemukan gagasan utama", "menafsirkan makna kata dari konteks", "memeriksa informasi tersurat", "menarik simpulan yang didukung teks", "mengenali tujuan penulis", "menentukan rujukan kata ganti", "memilih parafrasa yang setara", "membaca hubungan sebab dan akibat", "menilai bukti pendukung klaim", "mengenali nada penulis", "memahami susunan paragraf", "membedakan fakta dan opini", "membandingkan dua sudut pandang", "meringkas tanpa mengubah makna", "menilai relevansi contoh", "mengenali fungsi sebuah kalimat", "memeriksa konsistensi argumen", "memilih judul yang paling mewakili", "mengenali informasi yang tersirat", "memeriksa simpulan terhadap isi bacaan",

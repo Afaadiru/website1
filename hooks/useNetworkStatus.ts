@@ -30,9 +30,10 @@ function getConnection(): NetworkInformationLike | undefined {
 }
 
 export function useNetworkStatus(): NetworkStatus {
-  const [isOnline, setIsOnline] = useState<boolean>(
-    typeof navigator !== "undefined" ? navigator.onLine : true
-  )
+  // Render awal harus sama di server dan klien. Node punya `navigator` tetapi
+  // `navigator.onLine` undefined, sehingga membaca nilainya saat SSR memicu
+  // hydration mismatch. Sinkronkan status sebenarnya setelah mount.
+  const [isOnline, setIsOnline] = useState<boolean>(true)
   const [isSlow, setIsSlow] = useState<boolean>(false)
   const [lastOnlineAt, setLastOnlineAt] = useState<number | null>(null)
   const [effectiveType, setEffectiveType] = useState<string>("unknown")

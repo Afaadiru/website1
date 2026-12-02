@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbfaf7" />
+  <title>Koneksi lambat — Triks</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; background: #fbfaf7; color: #0b1220; }
+    .card { width: 100%; max-width: 440px; background: #fff; border: 1px solid rgba(15,23,42,.12); padding: 24px; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; background: #eef2ff; color: #002fa7; margin-bottom: 12px; }
+    h1 { font-size: 20px; margin: 0 0 8px; line-height: 1.3; }
+    p { font-size: 14px; line-height: 1.55; color: #5b6068; margin: 0 0 18px; }
+    a, button { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 11px 14px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid rgba(15,23,42,.16); background: #fff; color: #0b1220; margin-top: 8px; }
+    .primary { background: #002fa7; border-color: #002fa7; color: #fff; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0b1120; color: #e2e8f0; }
+      .card { background: #0f172a; border-color: #263244; }
+      p { color: #94a3b8; }
+      a, button { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+      .primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+      .badge { background: #172554; color: #93b4ff; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">Koneksi lambat</span>
+    <h1>Halaman belum selesai dimuat</h1>
+    <p>
+      Perangkat masih online, tetapi server belum merespons dalam batas waktu.
+      Ini bukan mode offline; coba muat ulang atau buka halaman yang tersimpan.
+    </p>
+    <button type="button" class="primary" onclick="location.reload()">Coba muat ulang</button>
+    <a href="/materi">Buka Materi tersimpan</a>
+    <a href="/">Beranda</a>
+  </main>
+</body>
+</html>

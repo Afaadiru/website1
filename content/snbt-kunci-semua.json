@@ -1,0 +1,63 @@
+{
+  "_sumber": "Bank Soal UTBK SNBT 2026 (PDF), halaman 37-57. Kunci diambil dari baris 'Jawaban' di pembahasan. Nomor soal berulang antar mapel (misalnya PBM 51-70 dan PM 51-70), jadi kunci harus dicocokkan per mapel, bukan per nomor saja. Bernilai null = kunci tidak terbaca di PDF, cek manual.",
+  "mapel": {
+    "pu": {
+      "nama": "Penalaran Umum",
+      "halaman_pembahasan": "37-40",
+      "kunci": {
+        "1": "B", "2": "D", "3": "A", "4": "D", "5": "C", "6": "C", "7": "D", "8": "C", "9": "E", "10": "B",
+        "11": "B", "12": "B", "13": "B", "14": "D", "15": "E", "16": "E", "17": "E", "18": "A", "19": "D", "20": "B",
+        "21": "B", "22": "B", "23": "C", "24": "C", "25": "D", "26": "A", "27": "E", "28": "C", "29": "E", "30": "C"
+      }
+    },
+    "pk": {
+      "nama": "Pengetahuan Kuantitatif",
+      "halaman_pembahasan": "40-44",
+      "kunci": {
+        "31": "3", "32": "C", "33": "A", "34": "A", "35": "D", "36": "B", "37": "12", "38": "A", "39": "D", "40": "B",
+        "41": "B", "42": "A", "43": "D", "44": "B", "45": "A", "46": "B", "47": "A", "48": "B", "49": "A", "50": "E"
+      }
+    },
+    "pbm": {
+      "nama": "Pemahaman Bacaan dan Menulis",
+      "halaman_pembahasan": "45-47",
+      "kunci": {
+        "51": "B", "52": "6", "53": "C", "54": "D", "55": "A", "56": "C", "57": "B", "58": "4", "59": "A", "60": "C",
+        "61": "E", "62": "D", "63": "C", "64": "B", "65": "B", "66": "D", "67": "E", "68": "1", "69": "D", "70": "A"
+      }
+    },
+    "ppu": {
+      "nama": "Pengetahuan dan Pemahaman Umum",
+      "halaman_pembahasan": "46-48",
+      "kunci": {
+        "71": "B", "72": "A", "73": "D", "74": "B", "75": "E", "76": "B", "77": "D", "78": "B", "79": "C", "80": "D",
+        "81": "A", "82": "C", "83": "E", "84": "B", "85": "B", "86": "C", "87": "D", "88": "A", "89": "A", "90": "B"
+      }
+    },
+    "lit-id": {
+      "nama": "Literasi dalam Bahasa Indonesia",
+      "halaman_pembahasan": "49-51",
+      "kunci": {
+        "1": "D", "2": "B", "3": "A", "4": "B", "5": "B", "6": "D", "7": "C", "8": "C", "9": "C", "10": "E",
+        "11": "C", "12": "E", "13": "A", "14": "D", "15": "C", "16": "B", "17": "E", "18": "D", "19": "C", "20": "B",
+        "21": null, "22": "B", "23": "A", "24": "D", "25": "E", "26": "B", "27": null, "28": "B", "29": "D", "30": "D"
+      }
+    },
+    "lit-en": {
+      "nama": "Literasi dalam Bahasa Inggris",
+      "halaman_pembahasan": "52-54",
+      "kunci": {
+        "31": "A", "32": "E", "33": "D", "34": "B", "35": "D", "36": "D", "37": "B", "38": "A", "39": "C", "40": "D",
+        "41": "A", "42": "E", "43": "C", "44": "B", "45": "D", "46": "A", "47": "E", "48": "D", "49": "B", "50": "C"
+      }
+    },
+    "pm": {
+      "nama": "Penalaran Matematika",
+      "halaman_pembahasan": "54-57",
+      "kunci": {
+        "51": "B", "52": "A", "53": "A", "54": "A", "55": "4", "56": "4", "57": "A", "58": "B", "59": "5", "60": "B",
+        "61": "D", "62": "A", "63": "C", "64": "A", "65": "A", "66": "A", "67": "D", "68": "B", "69": "C", "70": "E"
+      }
+    }
+  }
+}
