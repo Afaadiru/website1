@@ -3,7 +3,7 @@
 - Branch: `rombak-layout`
 - Commit dasar: `b2c7e68`
 - Mulai: 2026-12-02
-- Database uji: **BELUM SIAP** — uji API idempoten dan akun A/B akan ditandai BELUM TERVERIFIKASI
+- Database uji: **SUDAH SIAP** — diuji 2026-12-02 dengan `.env.test`; akun/attempt audit sudah dibersihkan
 - Server milik pengguna di `:3100` tidak disentuh; build/uji dilakukan di salinan terpisah dan port lain
 - 42 perubahan file AI tool dibiarkan tidak di-stage/di-commit
 
@@ -119,8 +119,8 @@
 | Timer refresh, waktu habis, dua tab, jawaban berbeda tergabung, finalisasi bersamaan/terputus | LOLOS |
 | Layout 375/768/1366, mode terang/gelap, KaTeX, Peringkat, 404 | LOLOS |
 | Console bebas #418/#423 | LOLOS |
-| API idempoten (ID sama/akun lain/unique race) | BELUM TERVERIFIKASI |
-| Akun A/B, sesi kedaluwarsa, flush outbox terautentikasi | BELUM TERVERIFIKASI |
+| API idempoten (ID sama/akun lain/unique race) | LOLOS (DB uji) |
+| Akun A/B, sesi kedaluwarsa, flush outbox terautentikasi | LOLOS (DB uji) |
 | Stempel versi SW di Vercel | Simulasi `vercel-build` LOLOS; Vercel aktual BELUM TERVERIFIKASI |
 | iOS/Safari, perangkat nyata, 2G/3G nyata | BELUM TERVERIFIKASI |
 | Audit WCAG formal | BELUM TERVERIFIKASI (warna/ukuran diperiksa secara visual/komputasi) |
@@ -164,7 +164,6 @@ Diukur pada production build (build uji `0nYZqKBLKTr6U_yCmphCl`, sumber sama den
 - Bank Soal masih menampilkan jawaban benar segera setelah memilih (perilaku lama).
 
 ### Checklist manual tersisa
-- Uji API idempoten & akun A/B dengan database uji: ID sama user sama, ID sama user lain, dua request bersamaan, sesi kedaluwarsa, logout/ganti akun, item outbox tertahan.
 - Verifikasi aktual stempel SW di Vercel (log build + `/sw.js`).
 - Jalankan checklist iOS/Safari dan Android nyata, 2G/3G nyata.
 - Audit kontras WCAG formal dan pembaca layar.
@@ -205,9 +204,21 @@ Diukur pada production build (build uji `0nYZqKBLKTr6U_yCmphCl`, sumber sama den
 - PWA: manifest/ikon maskable, theme-color, orientasi, dan pembukaan dari home screen.
 - Uji storage quota ditekan dan Clear Website Data (dampak ke catatan/progres/poin/unduhan).
 
+### Verifikasi DB uji 2026-12-02
+- Server uji dijalankan dari salinan build terpisah, hanya memuat `DATABASE_URL` dari `.env.test` + secret sementara di proses. File `.env`/`.env.local` tidak disentuh; isi env tidak ditampilkan/di-commit.
+- Registrasi A/B: 303; `/api/points` mengenali username masing-masing.
+- Idempoten: POST pertama 200; kiriman ulang ID sama 200 `duplicate:true`, skor tersimpan tetap 15 (tidak ditimpa). ID sama dengan akun B → 403 tanpa `id`/`score`. DB: 1 baris, milik A.
+- Dua POST bersamaan ID sama: keduanya 200; DB 1 baris.
+- Request lama tanpa `attemptId`: diterima dua kali dan membuat 2 baris (non-idempoten, sesuai catatan).
+- Validasi: `attemptId` tidak valid 400; owner body tidak cocok 403 tanpa baris; skor nonangka 400; skor/durasi berlebih di-clamp (20/1800).
+- Poin: 55 idempoten; kiriman nilai lebih rendah diabaikan; B tetap 7 terpisah; nilai nonangka 400; leaderboard menunjukkan A 55 dan penanda "Kamu" hanya untuk A.
+- Outbox browser A/B: item milik A ditahan saat login B (tidak dikirim atas nama B); item tamu dan item lama tanpa pemilik ditahan, item lama permanen; saat A kembali, item A terkirim. Sesi kedaluwarsa (cookie tidak valid) menahan item; setelah A login lagi item terkirim.
+- Verifikasi DB: baris item A (3 percobaan) semuanya milik A; item tamu 0 baris; item lama 0 baris; akun/attempt audit dibersihkan (2 user terhapus, 0 baris tersisa).
+- Sesi tryout A/B: key `tryout-session:<username>:...` terpisah; B tidak melihat sesi A dan mendapat tombol Mulai; A kembali melihat "Lanjutkan tryout".
+
 ## Kesimpulan
-**BELUM SIAP deploy penuh.** UI, routing, offline, sesi tryout, outbox, dan regresi browser LOLOS di lingkungan uji. API idempoten/kepemilikan serta skenario akun A/B dan sesi terautentikasi belum terverifikasi karena database uji belum siap; stempel build Vercel aktual dan uji perangkat nyata juga belum; tampilan kosong sudah terverifikasi.
+**BELUM SIAP deploy penuh.** API idempoten, kepemilikan, akun A/B, sesi kedaluwarsa, dan outbox terautentikasi sekarang LOLOS dengan database uji. Yang masih belum: verifikasi aktual stempel SW di Vercel, iOS/Safari dan perangkat nyata, audit WCAG formal, serta jalur unduhan media.
 
 ## Sisa pekerjaan
-- Uji API/DB seperti checklist di atas setelah database uji dinyatakan siap.
+- Uji UI Peringkat dengan data login (API sudah diuji) dan flush outbox dua tab terautentikasi secara khusus jika diperlukan.
 - Pertimbangkan kebijakan pembersihan cache lama bila pertumbuhan ±2,1 MB/build menjadi masalah kuota.
