@@ -2485,6 +2485,8 @@ html.dark { color-scheme: dark; }
 .hub-sidebar__foot { margin-top: auto; display: flex; flex-direction: column; gap: 16px; }
 .hub-sidebar__foot .hub-start { width: 100%; justify-content: center; }
 .hub-sidebar__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+/* Badge sync yang tersembunyi tidak boleh memesan ruang lebar (max-w-0 kalah oleh max-w-xs). */
+.hub-sidebar__actions > [aria-hidden="true"] { display: none; }
 .hub-frame { min-width: 0; display: flex; flex-direction: column; min-height: 100svh; }
 .hub-frame .hub-footer { margin-top: auto; }
 .dark .hub-sidebar { background: #0b1120; border-color: #263244; }
@@ -2504,6 +2506,7 @@ html.dark { color-scheme: dark; }
     height: auto;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
     gap: 0 12px;
     padding: 12px 16px;
     border-right: 0;
@@ -2512,7 +2515,8 @@ html.dark { color-scheme: dark; }
     -webkit-backdrop-filter: blur(14px) saturate(1.1);
     backdrop-filter: blur(14px) saturate(1.1);
   }
-  .hub-sidebar__head { grid-column: 1; grid-row: 1; }
+  .hub-sidebar__head { grid-column: 1; grid-row: 1; min-width: max-content; }
+  .hub-sidebar__head .hub-brand { min-width: max-content; }
   .hub-sidebar__menu { grid-column: 1 / -1; grid-row: 2; gap: 0; }
   .hub-sidebar__label { display: none; }
   .hub-sidebar__nav {
@@ -2523,8 +2527,9 @@ html.dark { color-scheme: dark; }
     padding-top: 8px;
   }
   .hub-sidebar__nav a {
-    height: 34px;
+    height: 44px;
     padding: 0 0 8px;
+    gap: 6px;
     border-radius: 0;
     font-size: 14px;
     white-space: nowrap;
@@ -2544,7 +2549,16 @@ html.dark { color-scheme: dark; }
     gap: 8px;
   }
   .hub-sidebar__foot .hub-start { display: none; }
-  .hub-sidebar__actions { gap: 8px; }
+  .hub-sidebar__actions { gap: 8px; flex-wrap: nowrap; min-width: 0; }
+  .hub-sidebar__actions > button { width: 44px; height: 44px; }
+  .hub-sidebar__actions .hub-account {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .hub-main { padding-top: 24px; }
+  .learning-filters label { font-size: 14px; }
+  .learning-filters select { height: 44px; min-height: 44px; }
   .hub-frame { min-height: 0; }
   .dark .hub-sidebar { background: rgba(11, 17, 32, 0.92); }
 }
@@ -3182,6 +3196,14 @@ html.dark { color-scheme: dark; }
    ========================================================================= */
 .learning-filters { grid-template-columns: minmax(0, 1fr) minmax(0, .65fr) minmax(0, 1.4fr); }
 .chapter-list { margin-top: 8px; }
+/* Daftar bab bukan section layar penuh: lewati ritme global main > section. */
+.hub-main > section.chapter-list,
+.hub-main > div.chapter-list {
+  height: auto;
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
 .chapter-list__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid var(--hub-line); }
 .chapter-list__eyebrow { display: block; margin-bottom: 4px; color: var(--hub-muted); font: 500 12px/1.3 var(--font-text, inherit); letter-spacing: .02em; text-transform: uppercase; }
 .chapter-list__head h2 { margin: 0; color: var(--hub-ink); font-size: clamp(22px, 2.4vw, 30px); font-weight: 500; letter-spacing: -.035em; }
