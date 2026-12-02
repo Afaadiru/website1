@@ -119,6 +119,19 @@ export function BankSoalDetail() {
   }
 
   const question = questions[index]
+  if (!question) {
+    return (
+      <HubShell section="bank-soal">
+        <div style={{ maxWidth: 640 }}>
+          <a className="detail-back" href="/bank-soal">
+            <ArrowLeft size={16} aria-hidden="true" /> Kembali ke daftar bab
+          </a>
+          <h1 style={{ marginTop: 16 }}>Soal tidak tersedia</h1>
+          <p className="hub-lead">Soal bab ini belum dapat dimuat. Coba muat ulang halaman.</p>
+        </div>
+      </HubShell>
+    )
+  }
   const answeredCount = Object.keys(answers).length
   const allAnswered = answeredCount >= questions.length
 

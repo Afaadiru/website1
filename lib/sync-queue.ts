@@ -10,6 +10,7 @@
  */
 
 import { dbDelete, dbGet, dbGetAll, dbPut, dbPutSafe, type LocalAttemptRecord, type OutboxItem } from "./db"
+import { timeoutSignal } from "./fetch-timeout"
 
 export type SyncState = "saved-local" | "syncing" | "synced" | "error"
 
@@ -106,7 +107,7 @@ async function currentServerIdentity(): Promise<Identity | null> {
   try {
     const response = await fetch("/api/points", {
       cache: "no-store",
-      signal: AbortSignal.timeout(6000),
+      signal: timeoutSignal(6000),
     })
     if (!response.ok) return null
     const data = (await response.json()) as { authenticated?: boolean; username?: string }
@@ -168,7 +169,7 @@ async function flushInner(): Promise<{ synced: number; failed: number }> {
           method: item.method,
           headers: { "Content-Type": "application/json" },
           body: item.body,
-          signal: AbortSignal.timeout(15000),
+          signal: timeoutSignal(15000),
         })
 
         if (res.ok) {

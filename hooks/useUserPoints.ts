@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react"
 import { useSession } from "next-auth/react"
 import { useNetworkStatus } from "@/hooks/useNetworkStatus"
 import { clearCachedOwner, readCachedOwner, writeCachedOwner } from "@/lib/identity"
+import { timeoutSignal } from "@/lib/fetch-timeout"
 
 export type PointsStoreState = {
   points: number
@@ -110,7 +111,7 @@ export function useUserPoints() {
     }
     setIdentitySettled(false)
     let active = true
-    fetch("/api/points", { cache: "no-store", signal: AbortSignal.timeout(6000) })
+    fetch("/api/points", { cache: "no-store", signal: timeoutSignal(6000) })
       .then((r) => r.json())
       .then((data: { authenticated?: boolean; username?: string; points?: number }) => {
         if (!active) return
