@@ -11,7 +11,7 @@
  * - Navigasi network-first dengan batas 12 detik; online lambat tidak disebut offline.
  */
 
-const VERSION = "Bfv1e8E5CMoZB3PMPaAa_"
+const VERSION = "0XzRC0A0NDyvEMLHiQkMS"
 const SHELL_CACHE = `triks-shell-${VERSION}`
 const ASSET_CACHE = `triks-assets-${VERSION}`
 const CONTENT_CACHE = `triks-content-${VERSION}`

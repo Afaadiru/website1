@@ -227,7 +227,16 @@ export function TryoutPrep() {
               </a>
             </div>
           ) : finalizing ? (
-            <p className="hub-lead">Menyelesaikan tryout…</p>
+            <>
+              <p className="hub-lead">Menyelesaikan tryout…</p>
+              {error && session && (
+                <div className="tryout-actions">
+                  <button type="button" className="hub-button" onClick={() => void settle(session)}>
+                    Coba finalisasi lagi
+                  </button>
+                </div>
+              )}
+            </>
           ) : (
             <div className="tryout-actions">
               <button type="button" className="hub-button" onClick={() => void start()} disabled={busy}>

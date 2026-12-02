@@ -247,6 +247,23 @@ export function TryoutRunner() {
     return <div className="tryout-runner"><div className="tryout-result-screen"><p className="hub-lead">Memeriksa sesi tryout…</p></div></div>
   }
 
+  if (error && !session && !result) {
+    return (
+      <div className="tryout-runner">
+        <div className="tryout-result-screen">
+          <div className="tryout-prep-card">
+            <h1>Tryout tidak dapat dibuka</h1>
+            <p className="storage-error" role="alert">{error}</p>
+            <div className="tryout-actions">
+              <a className="hub-button" href={prepHref}>Kembali ke persiapan</a>
+              <a className="hub-button subtle" href="/tryout">Daftar tryout</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   if (!session && !result) {
     return <div className="tryout-runner"><div className="tryout-result-screen"><p className="hub-lead">Mengalihkan ke halaman persiapan…</p></div></div>
   }
