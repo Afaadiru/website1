@@ -121,11 +121,11 @@
 | Console bebas #418/#423 | LOLOS |
 | API idempoten (ID sama/akun lain/unique race) | BELUM TERVERIFIKASI |
 | Akun A/B, sesi kedaluwarsa, flush outbox terautentikasi | BELUM TERVERIFIKASI |
-| Stempel versi SW di Vercel | BELUM TERVERIFIKASI (script build/vercel-build dikonfigurasi) |
+| Stempel versi SW di Vercel | Simulasi `vercel-build` LOLOS; Vercel aktual BELUM TERVERIFIKASI |
 | iOS/Safari, perangkat nyata, 2G/3G nyata | BELUM TERVERIFIKASI |
 | Audit WCAG formal | BELUM TERVERIFIKASI (warna/ukuran diperiksa secara visual/komputasi) |
 | Unduhan media PDF/video (jalur lama, tidak dipakai halaman baru) | BELUM TERVERIFIKASI |
-| Tampilan kosong daftar | BELUM TERVERIFIKASI (tidak bisa dicapai dengan data nyata) |
+| Tampilan kosong daftar | LOLOS (diuji di salinan lokal dengan data dipaksa kosong) |
 | Peringkat dengan data login | BELUM TERVERIFIKASI (halaman tampil, DB uji belum siap) |
 
 **GAGAL:** tidak ada temuan fungsional yang gagal.
@@ -165,11 +165,10 @@ Diukur pada production build (build uji `0nYZqKBLKTr6U_yCmphCl`, sumber sama den
 
 ### Checklist manual tersisa
 - Uji API idempoten & akun A/B dengan database uji: ID sama user sama, ID sama user lain, dua request bersamaan, sesi kedaluwarsa, logout/ganti akun, item outbox tertahan.
-- Uji stempel SW di Vercel (build + perilaku update).
-- Uji iOS Safari, perangkat Android nyata, 2G/3G nyata.
+- Verifikasi aktual stempel SW di Vercel (log build + `/sw.js`).
+- Jalankan checklist iOS/Safari dan Android nyata, 2G/3G nyata.
 - Audit kontras WCAG formal dan pembaca layar.
 - Uji unduhan media jika fitur itu nanti dipakai.
-- Uji tampilan kosong dengan data yang dikosongkan.
 
 ### Cara membatalkan
 1. `git revert <commit tahap 1..6>` atau kembali ke `main`.
@@ -177,8 +176,37 @@ Diukur pada production build (build uji `0nYZqKBLKTr6U_yCmphCl`, sumber sama den
 3. Browser yang sudah memasang SW baru: setelah deploy lama, SW lama akan dipasang kembali dan **dapat menghapus cache build baru**; cache media `triks-media-v1` berisiko terhapus oleh SW lama. Data IndexedDB tetap. Untuk penghapusan bersih: Site settings → Clear site data, atau hapus cache `triks-*` manual.
 4. Tanpa deploy, pengguna tetap memakai SW baru sampai ada versi SW berbeda; rollback hanya efektif setelah build/deploy versi lama.
 
+### Verifikasi tambahan 2026-12-02
+
+#### 1. Stempel versi SW di Vercel
+- Simulasi perintah Vercel di salinan terpisah: `npm run vercel-build` (prisma generate + next build + stamp) — **LOLOS**.
+- `.next/BUILD_ID` = `vE7nIK6Z9YXca9Iyf9qEE`; `public/sw.js` distempel dengan versi yang sama; `match: true`; exit 0.
+- Syarat di Vercel: Build Command harus menjalankan `vercel-build`/`npm run build`, bukan `next build` saja (setelan dashboard bisa menimpa). File `public/sw.js` hasil postbuild harus ikut ter-deploy.
+- Verifikasi aktual di deployment: cari log `[stamp-sw] public/sw.js distempel untuk build <ID>`; lalu `curl -s https://<preview>/sw.js | grep 'const VERSION'` harus menunjukkan ID yang sama. Belum dilakukan karena tidak ada akses project Vercel.
+
+#### 2. Tampilan kosong
+- Diuji di salinan lokal terpisah (`/tmp/triks-empty`) dengan `chaptersFor("bindo")` dipaksa kosong; server dev port 3700; data asli tidak diubah.
+- Semua fitur (`materi`, `diktat`, `bank-soal`, `tryout`): 0 kartu, teks "Belum ada bab untuk pilihan ini.", tombol "Kembali ke pilihan awal", catatan kurikulum tampil, tanpa konten bab, tanpa error hidrasi.
+- Klik reset kembali ke Matematika: 6 kartu; URL default diperbarui.
+- 375px + mode gelap: tanpa overflow horizontal; border/tema gelap benar.
+
+#### 3. Checklist manual iOS/Safari (belum dijalankan)
+- Buka di Safari iOS (HTTPS), tunggu service worker aktif, lalu Add to Home Screen; uji start_url `/materi` dan tampilan standalone.
+- Offline setelah kunjungan pertama: semua daftar, detail bab yang belum dibuka, Tryout persiapan/pengerjaan, Back/Forward, refresh.
+- Update SW: buka tab lama + tryout aktif, deploy build baru, cek tidak ada reload paksa, timer/answers tetap, cache/media/IDB/localStorage utuh.
+- Safari ITP/eviction: biarkan aplikasi tidak dipakai beberapa hari, cek apakah SW/cache/IndexedDB masih ada; uji pemulihan.
+- Background Sync tidak tersedia di Safari: uji outbox flush saat online/visibilitychange, bukan saat background.
+- Timer saat layar terkunci/background: cek hitungan tetap berdasarkan endsAt dan UI mengejar setelah resume; uji waktu habis saat belum dibuka.
+- Web Locks/dua tab: buka dua tab Safari, jawab pertanyaan berbeda, finalisasi bersamaan; pastikan satu attempt/outbox/poin.
+- Catatan: keyboard virtual, textarea, zoom input, `100svh`, safe-area notch, tombol Keluar/confirm.
+- Simpan ringkasan: pastikan ID unduhan lama tetap dikenali dan tidak menampilkan "Disimpan" saat penyimpanan gagal.
+- Video YouTube: blokir/hemat kuota, pastikan kartu video nonaktif dan tidak error.
+- Peringkat: dengan akun login, tampilan tidak berubah; cek fetch leaderboard offline tidak mengganggu.
+- PWA: manifest/ikon maskable, theme-color, orientasi, dan pembukaan dari home screen.
+- Uji storage quota ditekan dan Clear Website Data (dampak ke catatan/progres/poin/unduhan).
+
 ## Kesimpulan
-**BELUM SIAP deploy penuh.** UI, routing, offline, sesi tryout, outbox, dan regresi browser LOLOS di lingkungan uji. API idempoten/kepemilikan serta skenario akun A/B dan sesi terautentikasi belum terverifikasi karena database uji belum siap; stempel build Vercel dan uji perangkat nyata juga belum.
+**BELUM SIAP deploy penuh.** UI, routing, offline, sesi tryout, outbox, dan regresi browser LOLOS di lingkungan uji. API idempoten/kepemilikan serta skenario akun A/B dan sesi terautentikasi belum terverifikasi karena database uji belum siap; stempel build Vercel aktual dan uji perangkat nyata juga belum; tampilan kosong sudah terverifikasi.
 
 ## Sisa pekerjaan
 - Uji API/DB seperti checklist di atas setelah database uji dinyatakan siap.
