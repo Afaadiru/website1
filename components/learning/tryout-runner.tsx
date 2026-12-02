@@ -364,6 +364,11 @@ export function TryoutRunner() {
         </div>
 
         <div className="bank-question-panel">
+          {question.passage && (
+            <div className="question-passage" aria-label="Teks bacaan">
+              {question.passage}
+            </div>
+          )}
           <p className="question-prompt">
             <Latex>{question.prompt}</Latex>
           </p>

@@ -1,7 +1,7 @@
 import { getSnbtQuestions } from "@/lib/snbt-bank"
 
 export type Course = { id: string; name: string; chapters: string[] }
-type Question = { id: number; prompt: string; options: string[]; answer: number; explanation: string; source?: string }
+type Question = { id: number; prompt: string; options: string[]; answer: number; explanation: string; source?: string; passage?: string }
 
 export const courses: Course[] = [
   { id: "mtk", name: "Matematika", chapters: ["Eksponen dan logaritma", "Persamaan dan pertidaksamaan", "Fungsi dan grafik", "Sistem persamaan", "Trigonometri", "Geometri dan pengukuran", "Statistika", "Peluang", "Barisan dan deret", "Matriks", "Komposisi dan invers fungsi", "Limit fungsi", "Turunan", "Integral", "Vektor dan geometri ruang"] },

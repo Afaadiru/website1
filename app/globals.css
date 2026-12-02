@@ -3360,6 +3360,23 @@ html.dark { color-scheme: dark; }
 .bank-progress > i > b { display: block; width: 100%; height: 100%; background: var(--hub-accent); transform-origin: left center; transition: transform 180ms ease; }
 .bank-question-panel { border: 1px solid var(--hub-line); border-radius: 16px; background: #fff; padding: clamp(18px, 3vw, 30px); }
 .bank-question-panel .question-prompt { margin: 0 0 18px; color: var(--hub-ink); font-size: 17px; line-height: 1.7; }
+.question-passage {
+  max-height: 340px;
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  overflow-y: auto;
+  border: 1px solid var(--hub-line);
+  border-radius: 10px;
+  background: #f7f7f8;
+  color: var(--hub-ink);
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+.dark .question-passage { background: #111c2e; border-color: #263244; color: #e2e8f0; }
+@media (max-width: 760px) {
+  .question-passage { max-height: 280px; font-size: 14px; }
+}
 .bank-question-panel .choices button { min-height: 50px; font-size: 15px; }
 .bank-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; }
 .bank-nav__spacer { flex: 1; }

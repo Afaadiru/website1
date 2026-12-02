@@ -182,7 +182,7 @@ export function BankSoalDetail() {
             </span>
             <h1>{chapter}</h1>
           </div>
-          <span className="detail-chip">20 soal · pembahasan</span>
+          <span className="detail-chip">{questions.length} soal · pembahasan</span>
         </div>
 
         <div
@@ -202,6 +202,11 @@ export function BankSoalDetail() {
         </div>
 
         <div className="bank-question-panel">
+          {question.passage && (
+            <div className="question-passage" aria-label="Teks bacaan">
+              {question.passage}
+            </div>
+          )}
           <p className="question-prompt">
             <Latex>{question.prompt}</Latex>
           </p>
@@ -265,7 +270,7 @@ export function BankSoalDetail() {
         )}
         {summary && !allAnswered && (
           <p className="bank-finish-note">
-            Jawab seluruh 20 soal lalu tekan Selesai untuk menandai bab ini selesai.
+            Jawab seluruh {questions.length} soal lalu tekan Selesai untuk menandai bab ini selesai.
           </p>
         )}
         {completedNotice && <p className="hub-notice" role="status">{completedNotice}</p>}
