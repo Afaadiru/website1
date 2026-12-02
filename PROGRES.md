@@ -1,0 +1,41 @@
+# PROGRES — Rombak layout, routing detail, dan offline
+
+- Branch: `rombak-layout`
+- Commit dasar: `b2c7e68`
+- Mulai: 2026-12-02
+- Database uji: **BELUM SIAP** — uji API idempoten dan akun A/B akan ditandai BELUM TERVERIFIKASI
+- Server milik pengguna di `:3100` tidak disentuh; build/uji dilakukan di salinan terpisah dan port lain
+- 42 perubahan file AI tool dibiarkan tidak di-stage/di-commit
+
+## Status tahap
+
+| Tahap | Status | Commit | Tes |
+|---|---|---|---|
+| 0. Prototipe offline opsi E | Selesai (laporan di chat) | — | Teruji di salinan terpisah |
+| 1. Hidrasi, daftar bab bersama, fondasi shell/SW | Selesai | (commit berikut) | tsc OK, build OK, offline daftar OK |
+| 2. Bank Soal | Belum | — | — |
+| 3. Diktat | Belum | — | — |
+| 4. Materi | Belum | — | — |
+| 5. Tryout, API idempoten, outbox | Belum | — | — |
+| 6. Regresi menyeluruh | Belum | — | — |
+
+## Keputusan
+- Opsi E disetujui: satu shell offline kanonik per fitur; klien membaca `window.location.pathname` dari shell.
+- Navigasi ke detail memakai anchor dokumen agar shell offline selalu terpakai.
+- Detail tanpa query; filter terakhir di `sessionStorage`, default diturunkan dari pelajaran/bab.
+- Key lama catatan/progres/poin/unduhan dipertahankan.
+- `useNetworkStatus` akan dibuat sama antara SSR dan render klien pertama (online), lalu disinkronkan setelah mount.
+
+## Hasil tes
+### Tahap 1
+- `npx tsc --noEmit` LOLOS.
+- `npm run build` (di `/tmp/triks-build`) LOLOS; `scripts/stamp-sw.mjs` berjalan otomatis.
+- Daftar bab: 3 filter (Kurikulum/Kelas/Pelajaran), tanpa dropdown Bab, 6 kartu, 2 kolom desktop (481px + 481px), status berlabel.
+- UTBK: filter Kelas hilang, 3 bab, URL tanpa `kelas`.
+- Offline (server dimatikan): `/materi`, `/diktat`, `/bank-soal`, `/tryout` tampil; ganti pelajaran offline menjadi Bahasa Indonesia berhasil.
+- Hydrasi: tidak ada #418/#423 (penyebab `useNetworkStatus` SSR diperbaiki).
+- SW install atomik berhasil; shell 14 entri + aset 58 entri (tahap 1, belum ada shell detail).
+- Belum diuji: detail (belum dibuat), mobile, lambat, update build, tryout.
+
+## Sisa pekerjaan
+- Semua tahap 1–6.

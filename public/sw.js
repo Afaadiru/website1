@@ -1,40 +1,25 @@
 /**
- * Triks Offline-First Service Worker
- * Dirancang untuk koneksi lambat (2G/3G), putus-nyambung, dan kuota terbatas.
+ * Triks service worker.
+ * Versi cache diisi otomatis dari .next/BUILD_ID oleh scripts/stamp-sw.mjs.
  *
- * STRATEGI CACHING PER ROUTE:
- * 1. App Shell (HTML inti, manifest, offline.html, ikon) -> Precache saat install
- * 2. /api/ping & /api/auth/*                            -> Network Only (tidak boleh stale)
- * 3. /api/* (selain ping & auth, mis. /api/attempts)    -> Network First (timeout 3 detik) -> fallback Cache
- * 4. /_next/static/*, /assets/*, font & CSS/JS statis   -> Cache First (long TTL)
- * 5. Gambar & materi teks                               -> Cache First (hemat kuota)
- * 6. Video / Audio / PDF                                -> Cache on Demand (hanya saat user klik "Unduh untuk offline")
- * 7. Navigasi halaman HTML                              -> Network First (timeout 3 detik) -> Cache -> /offline.html
- *
- * BATAS CACHE & EVICTION:
- * - Total batas cache runtime: 50 MB (50 * 1024 * 1024 bytes)
- * - Eviction: LRU (Least Recently Used) berdasarkan waktu akses terakhir di IndexedDB
+ * Prinsip:
+ * - Shell offline generik per fitur dirender dari data bundle; URL detail tetap.
+ * - Install atomik: semua shell + aset wajib harus tersimpan, jika tidak SW
+ *   baru gagal dan SW lama tetap dipakai.
+ * - Cache versi lama tidak dihapus otomatis; tab lama dan sesi tryout masih
+ *   membutuhkannya. Cache media tidak pernah dihapus.
+ * - Navigasi network-first dengan batas 12 detik; online lambat tidak disebut offline.
  */
 
-const CACHE_VERSION = "v3"
-const SHELL_CACHE = `triks-shell-${CACHE_VERSION}`
-const STATIC_CACHE = `triks-static-${CACHE_VERSION}`
-const CONTENT_CACHE = `triks-content-${CACHE_VERSION}`
-const API_CACHE = `triks-api-${CACHE_VERSION}`
-const MEDIA_CACHE = `triks-media-${CACHE_VERSION}`
+const VERSION = "CpFeMZpmn9Q-6XyGSjP9u"
+const SHELL_CACHE = `triks-shell-${VERSION}`
+const ASSET_CACHE = `triks-assets-${VERSION}`
+const CONTENT_CACHE = `triks-content-${VERSION}`
 
-const ALL_CACHES = [SHELL_CACHE, STATIC_CACHE, CONTENT_CACHE, API_CACHE, MEDIA_CACHE]
-const MAX_CACHE_BYTES = 50 * 1024 * 1024 // 50 MB
-const NETWORK_TIMEOUT_MS = 3000
-
-const PRECACHE_URLS = [
-  "/",
-  "/materi",
-  "/diktat",
-  "/bank-soal",
-  "/tryout",
-  "/ranking",
+const LIST_URLS = ["/", "/materi", "/diktat", "/bank-soal", "/tryout", "/ranking"]
+const STATIC_PRECACHE = [
   "/offline.html",
+  "/slow.html",
   "/manifest.json",
   "/brand/triks-mark.svg",
   "/icons/icon.svg",
@@ -43,295 +28,355 @@ const PRECACHE_URLS = [
   "/icons/icon-maskable-512.png",
 ]
 
-// --- Lightweight LRU metadata in IndexedDB ---
-const LRU_DB_NAME = "triks-sw-meta"
-const LRU_STORE = "lru"
+/**
+ * Shell detail per fitur. Ditambah per tahap implementasi; semua entri di sini
+ * wajib berhasil di-precache agar install dianggap siap.
+ * Bentuk: { key, url, test(pathname) }
+ */
+const SHELLS = []
 
-function openLruDb() {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open(LRU_DB_NAME, 1)
-    req.onupgradeneeded = () => {
-      const db = req.result
-      if (!db.objectStoreNames.contains(LRU_STORE)) {
-        const store = db.createObjectStore(LRU_STORE, { keyPath: "url" })
-        store.createIndex("lastAccess", "lastAccess", { unique: false })
+const EXPLICIT_ASSETS = [
+  "/assets/system.css",
+  "/assets/ui/cards.css",
+  "/assets/motion/motion.css",
+  "/assets/backgrounds/backgrounds.css",
+  "/assets/layout/layout.css",
+  "/assets/icons/icon.css",
+]
+
+const NETWORK_TIMEOUT_MS = 12000
+const INSTALL_TIMEOUT_MS = 15000
+
+function timeoutSignal(ms) {
+  try {
+    return AbortSignal.timeout(ms)
+  } catch {
+    const controller = new AbortController()
+    setTimeout(() => controller.abort(), ms)
+    return controller.signal
+  }
+}
+
+function fetchWithTimeout(request, ms = NETWORK_TIMEOUT_MS) {
+  return fetch(request, { signal: timeoutSignal(ms) })
+}
+
+function absolute(raw, base) {
+  try {
+    return new URL(raw, base || self.location.origin).href
+  } catch {
+    return null
+  }
+}
+
+function isSameOrigin(url) {
+  return url.startsWith(self.location.origin + "/")
+}
+
+function extractHtmlAssets(html, baseUrl) {
+  const out = new Set()
+  const attr = /(?:src|href)="([^"]+)"/g
+  let match
+  while ((match = attr.exec(html))) {
+    const url = absolute(match[1], baseUrl)
+    if (!url) continue
+    if (
+      isSameOrigin(url) &&
+      (url.startsWith(self.location.origin + "/_next/") ||
+        url.startsWith(self.location.origin + "/assets/") ||
+        url.startsWith(self.location.origin + "/brand/") ||
+        url.startsWith(self.location.origin + "/icons/"))
+    ) {
+      out.add(url)
+    } else if (
+      url.startsWith("https://fonts.googleapis.com/") ||
+      url.startsWith("https://fonts.gstatic.com/")
+    ) {
+      out.add(url)
+    }
+  }
+  return out
+}
+
+function extractCssDeps(css, baseUrl) {
+  const out = new Set()
+  const urlRe = /url\(\s*(['"]?)([^'")]+)\1\s*\)/g
+  let match
+  while ((match = urlRe.exec(css))) {
+    const raw = match[2]
+    // Lewati data URI, filter SVG (url(#id)), dan placeholder dokumentasi CSS.
+    if (raw.startsWith("data:") || raw.startsWith("#") || raw.includes("...")) continue
+    const url = absolute(raw, baseUrl)
+    if (url) out.add(url)
+  }
+  const importRe = /@import\s+(?:url\(\s*)?(['"]?)([^'")\s;]+)\1/g
+  while ((match = importRe.exec(css))) {
+    const url = absolute(match[2], baseUrl)
+    if (url) out.add(url)
+  }
+  return out
+}
+
+function shouldSkipAsset(url) {
+  try {
+    const pathname = new URL(url).pathname
+    let decoded = pathname
+    try {
+      decoded = decodeURIComponent(pathname)
+    } catch {}
+    if (decoded.includes("#") || decoded.includes("...") || pathname.includes("%23")) return true
+    // Browser modern memakai woff2. Salinan woff/ttf hanya membengkakkan cache.
+    return /\.(woff|ttf|map)$/i.test(pathname)
+  } catch {
+    return true
+  }
+}
+
+async function cacheAsset(url, visited, requiredSet) {
+  if (!url || visited.has(url)) return
+  visited.add(url)
+  if (shouldSkipAsset(url)) return
+  const required = requiredSet.has(url)
+  let response
+  try {
+    response = await fetch(url, {
+      cache: "reload",
+      signal: timeoutSignal(required ? INSTALL_TIMEOUT_MS : 5000),
+    })
+  } catch {
+    if (required) throw new Error(`Aset wajib gagal: ${url}`)
+    return
+  }
+  if (!response || (!response.ok && response.type !== "opaque")) {
+    if (required) throw new Error(`Aset wajib gagal: ${url} (HTTP ${response && response.status})`)
+    return
+  }
+  const cache = await caches.open(ASSET_CACHE)
+  await cache.put(url, response.clone())
+  const contentType = response.headers.get("content-type") || ""
+  if (contentType.includes("text/css")) {
+    const css = await response.clone().text()
+    for (const dep of extractCssDeps(css, url)) {
+      if (isSameOrigin(dep) && !shouldSkipAsset(dep)) requiredSet.add(dep)
+      await cacheAsset(dep, visited, requiredSet)
+    }
+  }
+}
+
+async function precacheAll() {
+  const shellCache = await caches.open(SHELL_CACHE)
+  const htmlAssets = new Set()
+  const requiredAssets = new Set()
+
+  const requiredUrls = [...LIST_URLS, ...STATIC_PRECACHE, ...SHELLS.map((shell) => shell.url)]
+  for (const url of requiredUrls) {
+    let response
+    try {
+      response = await fetch(url, { cache: "reload", signal: timeoutSignal(INSTALL_TIMEOUT_MS) })
+    } catch (error) {
+      throw new Error(`Precache wajib gagal: ${url}`)
+    }
+    if (!response.ok) throw new Error(`Precache wajib gagal: ${url} (HTTP ${response.status})`)
+    await shellCache.put(url, response.clone())
+    if ((response.headers.get("content-type") || "").includes("text/html")) {
+      const html = await response.clone().text()
+      for (const asset of extractHtmlAssets(html, absolute(url))) {
+        htmlAssets.add(asset)
+        if (isSameOrigin(asset)) requiredAssets.add(asset)
       }
     }
-    req.onsuccess = () => resolve(req.result)
-    req.onerror = () => reject(req.error)
-  })
-}
-
-async function touchLru(url, cacheName, sizeBytes) {
-  try {
-    const db = await openLruDb()
-    const tx = db.transaction(LRU_STORE, "readwrite")
-    tx.objectStore(LRU_STORE).put({
-      url,
-      cacheName,
-      sizeBytes: sizeBytes || 0,
-      lastAccess: Date.now(),
-    })
-    await new Promise((res, rej) => {
-      tx.oncomplete = res
-      tx.onerror = rej
-    })
-    db.close()
-  } catch {
-    // Abaikan error metadata agar tidak mengganggu respon utama
   }
-}
 
-async function enforceCacheLimit() {
-  try {
-    const db = await openLruDb()
-    const tx = db.transaction(LRU_STORE, "readonly")
-    const entries = await new Promise((resolve, reject) => {
-      const req = tx.objectStore(LRU_STORE).getAll()
-      req.onsuccess = () => resolve(req.result || [])
-      req.onerror = () => reject(req.error)
-    })
-    db.close()
-
-    let total = entries.reduce((sum, e) => sum + (e.sizeBytes || 0), 0)
-    if (total <= MAX_CACHE_BYTES) return
-
-    // Urutkan dari yang paling lama tidak diakses (LRU)
-    entries.sort((a, b) => (a.lastAccess || 0) - (b.lastAccess || 0))
-
-    const toDelete = []
-    for (const entry of entries) {
-      if (total <= MAX_CACHE_BYTES * 0.85) break
-      if (entry.cacheName === SHELL_CACHE) continue // Jangan hapus app shell inti
-      toDelete.push(entry)
-      total -= entry.sizeBytes || 0
+  for (const asset of EXPLICIT_ASSETS) {
+    const url = absolute(asset)
+    if (url) {
+      htmlAssets.add(url)
+      requiredAssets.add(url)
     }
+  }
 
-    if (toDelete.length === 0) return
-
-    const delDb = await openLruDb()
-    const delTx = delDb.transaction(LRU_STORE, "readwrite")
-    const store = delTx.objectStore(LRU_STORE)
-
-    for (const item of toDelete) {
-      const cache = await caches.open(item.cacheName)
-      await cache.delete(item.url)
-      store.delete(item.url)
-    }
-
-    await new Promise((res) => {
-      delTx.oncomplete = res
-      delTx.onerror = res
-    })
-    delDb.close()
-  } catch {
-    // Abaikan jika IndexedDB belum siap
+  const visited = new Set()
+  for (const asset of htmlAssets) {
+    await cacheAsset(asset, visited, requiredAssets)
   }
 }
 
-async function estimateSize(response) {
-  const headerLen = response.headers.get("content-length")
-  if (headerLen) return Number(headerLen) || 0
+async function clearPartialInstall() {
   try {
-    const buf = await response.clone().arrayBuffer()
-    return buf.byteLength
+    await caches.delete(SHELL_CACHE)
+    await caches.delete(ASSET_CACHE)
   } catch {
-    return 0
+    // abaikan
   }
 }
 
-async function putInCache(cacheName, request, response) {
-  if (!response || (!response.ok && response.type !== "opaque")) return
-  const cache = await caches.open(cacheName)
-  await cache.put(request, response.clone())
-  const size = await estimateSize(response)
-  const key = typeof request === "string" ? request : request.url
-  await touchLru(key, cacheName, size)
-  // Jalankan eviction secara asynchronous agar respon tidak tertunda
-  enforceCacheLimit().catch(() => {})
-}
-
-function fetchWithTimeout(request, timeoutMs = NETWORK_TIMEOUT_MS) {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), timeoutMs)
-  return fetch(request, { signal: controller.signal }).finally(() => clearTimeout(timer))
-}
-
-// --- Install: Precache App Shell ---
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(SHELL_CACHE).then(async (cache) => {
-      // Cache satu per satu agar kegagalan satu route tidak menggagalkan seluruh install
-      await Promise.allSettled(
-        PRECACHE_URLS.map(async (url) => {
-          try {
-            const res = await fetch(url, { cache: "reload" })
-            if (res.ok) await cache.put(url, res)
-          } catch {
-            // Skip jika sedang offline saat install
-          }
-        })
-      )
-    })
+    (async () => {
+      try {
+        await precacheAll()
+      } catch (error) {
+        await clearPartialInstall()
+        throw error
+      }
+      await self.skipWaiting()
+    })()
   )
-  self.skipWaiting()
 })
 
-// --- Activate: Bersihkan cache versi lama ---
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(keys.filter((k) => !ALL_CACHES.includes(k)).map((k) => caches.delete(k)))
-      )
-      .then(() => self.clients.claim())
-  )
+  // Cache versi lama, cache media, dan IndexedDB/localStorage tidak disentuh.
+  event.waitUntil(self.clients.claim())
 })
 
-// --- Fetch: Routing strategi caching ---
+async function matchCurrent(request, pathnameOnly = false) {
+  const content = await caches.open(CONTENT_CACHE)
+  const fromContent = pathnameOnly
+    ? await content.match(new URL(request.url).pathname)
+    : await content.match(request)
+  if (fromContent) return fromContent
+  const shell = await caches.open(SHELL_CACHE)
+  return pathnameOnly ? shell.match(new URL(request.url).pathname) : shell.match(request)
+}
+
+async function matchAny(request, pathnameOnly = false) {
+  const direct = pathnameOnly ? await caches.match(new URL(request.url).pathname) : await caches.match(request)
+  return direct || null
+}
+
+function shellFor(pathname) {
+  for (const shell of SHELLS) {
+    if (shell.test(pathname)) return shell.url
+  }
+  return null
+}
+
+async function serveShell(url) {
+  const current = await caches.open(SHELL_CACHE)
+  const response = (await current.match(url)) || (await caches.match(url))
+  if (!response) return null
+  const headers = new Headers(response.headers)
+  headers.set("X-Triks-Offline-Shell", "1")
+  return new Response(response.body, { status: 200, headers })
+}
+
+async function serveNavigation(event) {
+  const request = event.request
+  const url = new URL(request.url)
+  try {
+    const response = await fetchWithTimeout(request)
+    if (response && response.ok) {
+      const cache = await caches.open(CONTENT_CACHE)
+      await cache.put(request, response.clone())
+    }
+    return response
+  } catch {
+    const currentExact = await matchCurrent(request)
+    if (currentExact) return currentExact
+    const anyExact = await matchAny(request)
+    if (anyExact) return anyExact
+    const currentPath = await matchCurrent(request, true)
+    if (currentPath) return currentPath
+    const anyPath = await matchAny(request, true)
+    if (anyPath) return anyPath
+    const shellUrl = shellFor(url.pathname)
+    if (shellUrl) {
+      const shell = await serveShell(shellUrl)
+      if (shell) return shell
+    }
+    const online = Boolean(self.navigator && self.navigator.onLine)
+    const fallbackUrl = online ? "/slow.html" : "/offline.html"
+    const fallback = (await caches.match(fallbackUrl)) || (await caches.match(fallbackUrl, { ignoreSearch: true }))
+    return fallback || new Response(online ? "Koneksi lambat." : "Offline.", { status: 503 })
+  }
+}
+
 self.addEventListener("fetch", (event) => {
   const { request } = event
   const url = new URL(request.url)
+  if (url.protocol !== "http:" && url.protocol !== "https:") return
+  if (request.method !== "GET") return
 
-  // Hanya tangani HTTP/HTTPS dan abaikan request non-GET (POST/PUT ditangani outbox client)
-  if (!url.protocol.startsWith("http") || request.method !== "GET") return
-
-  // 1. Network Only untuk /api/ping & /api/auth/*
   if (url.pathname === "/api/ping" || url.pathname.startsWith("/api/auth/")) {
     event.respondWith(fetch(request))
     return
   }
 
-  // 2. API Data (/api/*): Network First dengan timeout 3 detik -> fallback Cache
-  //    Endpoint personal (peringkat & poin) TIDAK boleh di-cache: isinya bergantung
-  //    pada sesi user dan bisa basi (mis. peserta baru belum ikut tampil).
   if (url.pathname.startsWith("/api/")) {
-    const isPersonalized = url.pathname === "/api/leaderboard" || url.pathname === "/api/points"
     event.respondWith(
-      fetchWithTimeout(request, NETWORK_TIMEOUT_MS)
-        .then(async (res) => {
-          if (res.ok && !isPersonalized) await putInCache(API_CACHE, request, res)
-          return res
-        })
-        .catch(async () => {
-          if (!isPersonalized) {
-            const cached = await caches.match(request)
-            if (cached) {
-              touchLru(request.url, API_CACHE, 0).catch(() => {})
-              return cached
-            }
-          }
-          return new Response(
-            JSON.stringify({ error: "Offline", offline: true, entries: [] }),
-            { status: 503, headers: { "Content-Type": "application/json" } }
-          )
-        })
+      fetchWithTimeout(request)
+        .then((response) => response)
+        .catch(
+          () =>
+            new Response(JSON.stringify({ error: "Offline", offline: true, entries: [] }), {
+              status: 503,
+              headers: { "Content-Type": "application/json" },
+            })
+        )
     )
     return
   }
 
-  // 3. Video / Audio / PDF: Cache on Demand (hanya layani dari cache jika sudah diunduh,
-  //    atau fetch dari jaringan tanpa auto-cache agar kuota tidak bocor)
-  const isHeavyMedia = /\.(mp4|webm|mp3|ogg|wav|m4a|pdf)(\?|$)/i.test(url.pathname)
-  if (isHeavyMedia) {
+  const isMedia = /\.(mp4|webm|mp3|ogg|wav|m4a|pdf)(\?|$)/i.test(url.pathname)
+  if (isMedia) {
     event.respondWith(
-      caches.open(MEDIA_CACHE).then(async (cache) => {
-        const cached = await cache.match(request)
-        if (cached) {
-          touchLru(request.url, MEDIA_CACHE, 0).catch(() => {})
-          return cached
-        }
+      (async () => {
+        // Cache media v1 maupun v3 lama tetap dilayani dan tidak pernah dihapus.
+        const cached = await caches.match(request)
+        if (cached) return cached
         return fetch(request)
-      })
+      })()
     )
     return
   }
 
-  // 4. Font & Asset Statis (_next/static, /assets, Google Fonts): Cache First (Long TTL)
-  const isStaticAsset =
+  const isStatic =
     url.pathname.startsWith("/_next/static/") ||
     url.pathname.startsWith("/assets/") ||
     url.hostname === "fonts.googleapis.com" ||
     url.hostname === "fonts.gstatic.com" ||
     /\.(woff2?|ttf|otf|css|js)(\?|$)/i.test(url.pathname)
 
-  if (isStaticAsset) {
+  if (isStatic) {
     event.respondWith(
-      caches.match(request).then(async (cached) => {
-        if (cached) {
-          touchLru(request.url, STATIC_CACHE, 0).catch(() => {})
-          return cached
+      (async () => {
+        const current = await caches.open(ASSET_CACHE)
+        const fromCurrent = await current.match(request)
+        if (fromCurrent) return fromCurrent
+        const fromAny = await caches.match(request)
+        if (fromAny) return fromAny
+        const response = await fetch(request)
+        if (response.ok || response.type === "opaque") {
+          await current.put(request, response.clone())
         }
-        const res = await fetch(request)
-        if (res.ok || res.type === "opaque") {
-          await putInCache(STATIC_CACHE, request, res)
-        }
-        return res
-      })
+        return response
+      })()
     )
     return
   }
 
-  // 5. Gambar: Cache First (hemat kuota, cache lama tetap valid)
-  const isImage = /\.(png|jpe?g|webp|gif|svg|ico)(\?|$)/i.test(url.pathname)
-  if (isImage) {
-    event.respondWith(
-      caches.match(request).then(async (cached) => {
-        if (cached) {
-          touchLru(request.url, CONTENT_CACHE, 0).catch(() => {})
-          return cached
-        }
-        try {
-          const res = await fetch(request)
-          if (res.ok || res.type === "opaque") {
-            await putInCache(CONTENT_CACHE, request, res)
-          }
-          return res
-        } catch {
-          return new Response("", { status: 404 })
-        }
-      })
-    )
-    return
-  }
-
-  // 6. Navigasi Halaman HTML: Network First (timeout 3s) -> Cache -> /offline.html
   if (request.mode === "navigate" || (request.headers.get("accept") || "").includes("text/html")) {
-    event.respondWith(
-      fetchWithTimeout(request, NETWORK_TIMEOUT_MS)
-        .then(async (res) => {
-          if (res.ok) await putInCache(CONTENT_CACHE, request, res)
-          return res
-        })
-        .catch(async () => {
-          const cached = (await caches.match(request)) || (await caches.match(url.pathname))
-          if (cached) {
-            touchLru(request.url, CONTENT_CACHE, 0).catch(() => {})
-            return cached
-          }
-          const offlinePage = await caches.match("/offline.html")
-          return offlinePage || new Response("Offline", { status: 503 })
-        })
-    )
+    event.respondWith(serveNavigation(event))
     return
   }
 
-  // 7. Fallback umum: Network First 3s -> Cache
   event.respondWith(
-    fetchWithTimeout(request, NETWORK_TIMEOUT_MS)
-      .then(async (res) => {
-        if (res.ok) await putInCache(CONTENT_CACHE, request, res)
-        return res
-      })
-      .catch(async () => {
-        const cached = await caches.match(request)
-        return cached || new Response("Offline", { status: 503 })
-      })
+    fetchWithTimeout(request).catch(async () => {
+      const current = await matchCurrent(request)
+      if (current) return current
+      const any = await matchAny(request)
+      return any || new Response("Offline", { status: 503 })
+    })
   )
 })
 
-// --- Background Sync API: Trigger flush outbox saat koneksi kembali ---
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting()
+  }
+})
+
+// Daftarkan Background Sync agar outbox sempat dikirim saat koneksi kembali.
 self.addEventListener("sync", (event) => {
   if (event.tag === "triks-sync-outbox") {
     event.waitUntil(
@@ -341,13 +386,5 @@ self.addEventListener("sync", (event) => {
         }
       })
     )
-  }
-})
-
-// --- Pesan dari Client ---
-self.addEventListener("message", (event) => {
-  if (!event.data) return
-  if (event.data.type === "SKIP_WAITING") {
-    self.skipWaiting()
   }
 })

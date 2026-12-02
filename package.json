@@ -4,10 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build",
+    "build": "prisma generate && next build && node scripts/stamp-sw.mjs",
     "postinstall": "prisma generate",
     "db:push": "prisma db push",
-    "vercel-build": "prisma generate && next build",
+    "vercel-build": "prisma generate && next build && node scripts/stamp-sw.mjs",
     "start": "next start",
     "lint": "next lint"
   },
