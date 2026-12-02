@@ -49,6 +49,16 @@ const SHELLS = [
     url: "/materi/mtk/eksponen-dan-logaritma",
     test: (pathname) => /^\/materi\/[^/]+\/[^/]+\/?$/.test(pathname),
   },
+  {
+    key: "tryout-work",
+    url: "/tryout/mtk/eksponen-dan-logaritma/kerja",
+    test: (pathname) => /^\/tryout\/[^/]+\/[^/]+\/kerja\/?$/.test(pathname),
+  },
+  {
+    key: "tryout-prep",
+    url: "/tryout/mtk/eksponen-dan-logaritma",
+    test: (pathname) => /^\/tryout\/[^/]+\/[^/]+\/?$/.test(pathname),
+  },
 ]
 
 const EXPLICIT_ASSETS = [

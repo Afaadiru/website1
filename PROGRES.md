@@ -16,7 +16,7 @@
 | 2. Bank Soal | Selesai | (commit berikut) | tsc OK, build OK, online/offline OK |
 | 3. Diktat | Selesai | (commit berikut) | tsc OK, build OK, online/offline OK |
 | 4. Materi | Selesai | (commit berikut) | tsc OK, build OK, online/offline OK |
-| 5. Tryout, API idempoten, outbox | Belum | — | — |
+| 5. Tryout, API idempoten, outbox | Selesai kecuali uji DB | (commit berikut) | tsc OK, build OK, online/offline/two-tab OK; API & A/B BELUM TERVERIFIKASI |
 | 6. Regresi menyeluruh | Belum | — | — |
 
 ## Keputusan
@@ -55,6 +55,21 @@
 - Offline: shell Diktat melayani bab/pelajaran/level lain dan UTBK; video dinonaktifkan; "Latihan bab" membuka Bank Soal bab yang sama lewat shell.
 - Tanpa #418/#423.
 
+### Tahap 5 — Tryout, API, outbox
+- `npx tsc --noEmit` LOLOS; `npm run build` LOLOS. Cache SW: shell 19 entri, aset 64 entri (5 shell + daftar).
+- Persiapan: tanpa timer berjalan dan tanpa "Soal 1/20"; informasi 20 soal/30 menit/1 sesi.
+- Pengerjaan: tanpa sidebar/footer, timer dan satu penanda progres selalu terlihat; jawaban disimpan tiap pilih; refresh tidak mereset timer/jawaban.
+- Keluar dengan konfirmasi: timer tetap berjalan; persiapan menampilkan "Lanjutkan tryout".
+- Finalisasi: attemptId UUID tetap, satu attempt, satu outbox deterministik `attempt:<attemptId>`, poin sekali, progres completed.
+- Dua tab: jawaban pertanyaan berbeda tergabung; finalisasi bersamaan menghasilkan satu attempt/outbox/poin.
+- Finalisasi terputus (fase finalizing tanpa result) dilanjutkan setelah reload dan selesai.
+- Waktu habis disimulasikan dengan endsAt lampau: finalisasi otomatis, hasil tampil.
+- Setelah final, "Mulai tryout baru" membuat attemptId baru.
+- Offline (instalasi pertama, server dimatikan): persiapan dan pengerjaan dari shell; mulai, jawab, refresh, finalisasi, hasil, dan kembali ke persiapan berhasil. Outbox tamu ditahan (owner `guest`) dan tidak dikirim.
+- API idempoten, kepemilikan server, skenario akun A/B, sesi kedaluwarsa, dan flush terautentikasi: **BELUM TERVERIFIKASI** karena database uji belum siap. Mock tidak dipakai.
+- Outbox: ID deterministik, owner, backoff 5–60 detik, item permanen ditahan, item belum terkirim tidak dihapus, flush memakai Web Lock.
+- Identitas owner lokal dipakai agar sesi tryout tetap ditemukan setelah reload offline; dihapus saat keluar eksplisit.
+
 ### Tahap 4 — Materi
 - `npx tsc --noEmit` LOLOS; `npm run build` LOLOS.
 - Detail `/materi/mtk/trigonometri`: lebar baca 605px, teks 16px, KaTeX, catatan, unduhan, "Buka diktat" dan "Latihan bab" ke bab yang sama.
@@ -64,6 +79,21 @@
 - Tombol unduhan memakai ID `materi:mtk:Trigonometri`; teks baru "Simpan ringkasan"/"Ringkasan tersimpan".
 - Offline: shell Materi melayani bab/pelajaran/level/UTBK lain; catatan offline bertahan; "Buka diktat" membuka Diktat bab yang sama.
 - Tanpa #418/#423.
+
+### Tahap 5 — Tryout, API, outbox
+- `npx tsc --noEmit` LOLOS; `npm run build` LOLOS. Cache SW: shell 19 entri, aset 64 entri (5 shell + daftar).
+- Persiapan: tanpa timer berjalan dan tanpa "Soal 1/20"; informasi 20 soal/30 menit/1 sesi.
+- Pengerjaan: tanpa sidebar/footer, timer dan satu penanda progres selalu terlihat; jawaban disimpan tiap pilih; refresh tidak mereset timer/jawaban.
+- Keluar dengan konfirmasi: timer tetap berjalan; persiapan menampilkan "Lanjutkan tryout".
+- Finalisasi: attemptId UUID tetap, satu attempt, satu outbox deterministik `attempt:<attemptId>`, poin sekali, progres completed.
+- Dua tab: jawaban pertanyaan berbeda tergabung; finalisasi bersamaan menghasilkan satu attempt/outbox/poin.
+- Finalisasi terputus (fase finalizing tanpa result) dilanjutkan setelah reload dan selesai.
+- Waktu habis disimulasikan dengan endsAt lampau: finalisasi otomatis, hasil tampil.
+- Setelah final, "Mulai tryout baru" membuat attemptId baru.
+- Offline (instalasi pertama, server dimatikan): persiapan dan pengerjaan dari shell; mulai, jawab, refresh, finalisasi, hasil, dan kembali ke persiapan berhasil. Outbox tamu ditahan (owner `guest`) dan tidak dikirim.
+- API idempoten, kepemilikan server, skenario akun A/B, sesi kedaluwarsa, dan flush terautentikasi: **BELUM TERVERIFIKASI** karena database uji belum siap. Mock tidak dipakai.
+- Outbox: ID deterministik, owner, backoff 5–60 detik, item permanen ditahan, item belum terkirim tidak dihapus, flush memakai Web Lock.
+- Identitas owner lokal dipakai agar sesi tryout tetap ditemukan setelah reload offline; dihapus saat keluar eksplisit.
 
 ## Sisa pekerjaan
 - Semua tahap 1–6.

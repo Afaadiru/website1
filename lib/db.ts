@@ -36,9 +36,15 @@ export type OutboxItem = {
   method: "POST" | "PUT"
   body: string
   attemptId?: string
+  /** Pemilik item (username server atau "guest"). Item lama mungkin tidak punya. */
+  owner?: string
   createdAt: number
   retries: number
   lastError?: string
+  nextAttemptAt?: number
+  lastAttemptAt?: number
+  blocked?: boolean
+  permanent?: boolean
 }
 
 export type DownloadRecord = {

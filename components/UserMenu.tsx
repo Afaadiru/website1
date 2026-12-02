@@ -6,6 +6,7 @@ import { signOut, useSession } from "next-auth/react"
 import { ChevronDown, LogOut, Award, Settings } from "lucide-react"
 import { useNetworkStatus } from "@/hooks/useNetworkStatus"
 import { useUserPoints } from "@/hooks/useUserPoints"
+import { clearCachedOwner } from "@/lib/identity"
 
 const MENU_ID = "user-menu-panel"
 
@@ -172,6 +173,7 @@ export function UserMenu({ className = "hub-account" }: { className?: string }) 
             tabIndex={-1}
             onClick={() => {
               close()
+              clearCachedOwner()
               void signOut({ callbackUrl: "/masuk" })
             }}
             className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium text-red-600 outline-none transition-colors hover:bg-red-50 focus-visible:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/50 dark:focus-visible:bg-red-950/50"

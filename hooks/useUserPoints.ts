@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react"
 import { useSession } from "next-auth/react"
 import { useNetworkStatus } from "@/hooks/useNetworkStatus"
+import { clearCachedOwner, readCachedOwner, writeCachedOwner } from "@/lib/identity"
 
 export type PointsStoreState = {
   points: number
@@ -71,9 +72,18 @@ export function useUserPoints() {
   const sessionName = session?.user?.email || session?.user?.name || null
   // Identitas server (nama pengguna yang tersimpan di database) diutamakan.
   const [serverUser, setServerUser] = useState<{ username: string; points: number } | null>(null)
+  const [cachedOwner, setCachedOwner] = useState<string | null>(null)
+  const [identitySettled, setIdentitySettled] = useState(false)
+  // userId poin mempertahankan perilaku lama (tamu digabung saat login).
   const userId = serverUser?.username || sessionName || "guest"
+  // Pemilik sesi tryout/outbox harus stabil saat offline dan terpisah per akun.
+  const ownerId = serverUser?.username || cachedOwner || sessionName || "guest"
 
   const [state, setState] = useState<PointsStoreState>(DEFAULT_STATE)
+
+  useEffect(() => {
+    setCachedOwner(readCachedOwner())
+  }, [])
 
   useEffect(() => {
     setState(readPoints(userId))
@@ -94,15 +104,28 @@ export function useUserPoints() {
 
   // Ambil identitas dari server, lalu gabungkan poin lokal dengan poin tersimpan.
   useEffect(() => {
-    if (!isOnline) return
+    if (!isOnline) {
+      setIdentitySettled(true)
+      return
+    }
+    setIdentitySettled(false)
     let active = true
-    fetch("/api/points", { cache: "no-store" })
+    fetch("/api/points", { cache: "no-store", signal: AbortSignal.timeout(6000) })
       .then((r) => r.json())
       .then((data: { authenticated?: boolean; username?: string; points?: number }) => {
-        if (!active || !data?.authenticated || !data.username) return
+        if (!active) return
+        if (!data?.authenticated || !data.username) {
+          // Server online menyatakan tidak ada sesi: jangan tampilkan sesi akun lama.
+          clearCachedOwner()
+          setCachedOwner(null)
+          setServerUser(null)
+          return
+        }
         const username = String(data.username)
         const serverPoints = Number(data.points) || 0
         setServerUser({ username, points: serverPoints })
+        setCachedOwner(username)
+        writeCachedOwner(username)
 
         const local = readPoints(username)
         const guest = readPoints("guest")
@@ -133,6 +156,9 @@ export function useUserPoints() {
         }
       })
       .catch(() => {})
+      .then(() => {
+        if (active) setIdentitySettled(true)
+      })
     return () => {
       active = false
     }
@@ -190,6 +216,8 @@ export function useUserPoints() {
 
   return {
     userId,
+    ownerId,
+    identityReady: identitySettled || !isOnline,
     isAuthenticated: Boolean(serverUser) || status === "authenticated",
     currentName: serverUser?.username || sessionName || "Kamu",
     points: state.points,

@@ -11,7 +11,7 @@
  * - Navigasi network-first dengan batas 12 detik; online lambat tidak disebut offline.
  */
 
-const VERSION = "9A0Yy0LXnXn346ig4j6Bz"
+const VERSION = "Bfv1e8E5CMoZB3PMPaAa_"
 const SHELL_CACHE = `triks-shell-${VERSION}`
 const ASSET_CACHE = `triks-assets-${VERSION}`
 const CONTENT_CACHE = `triks-content-${VERSION}`
@@ -48,6 +48,16 @@ const SHELLS = [
     key: "materi",
     url: "/materi/mtk/eksponen-dan-logaritma",
     test: (pathname) => /^\/materi\/[^/]+\/[^/]+\/?$/.test(pathname),
+  },
+  {
+    key: "tryout-work",
+    url: "/tryout/mtk/eksponen-dan-logaritma/kerja",
+    test: (pathname) => /^\/tryout\/[^/]+\/[^/]+\/kerja\/?$/.test(pathname),
+  },
+  {
+    key: "tryout-prep",
+    url: "/tryout/mtk/eksponen-dan-logaritma",
+    test: (pathname) => /^\/tryout\/[^/]+\/[^/]+\/?$/.test(pathname),
   },
 ]
 
