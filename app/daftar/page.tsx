@@ -12,11 +12,11 @@ export default function Page() {
       <div className="auth-theme">
         <ThemeToggle />
       </div>
-      <Link href="/" className="hub-brand">
-        <span className="mark" data-mark="triks" aria-hidden="true" />
-        Triks
-      </Link>
       <section className="auth-card">
+        <Link href="/" className="hub-brand" aria-label="Triks, beranda">
+          <span className="mark" data-mark="triks" aria-hidden="true" />
+          Triks
+        </Link>
         <span className="hub-eyebrow">Akun Triks</span>
         <h1>Buat akun belajar</h1>
         <p>

@@ -2580,6 +2580,7 @@ html.dark { color-scheme: dark; }
   position: relative;
   min-height: 100svh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 24px;
@@ -2593,7 +2594,11 @@ html.dark { color-scheme: dark; }
   background: transparent;
   box-shadow: none;
 }
-.auth-page .auth-card {
+.auth-page > section.auth-card,
+.auth-page > div.auth-card {
+  /* Lepas dari ritme global main > section (height/min-height 100svh). */
+  height: auto;
+  min-height: 0;
   width: min(430px, 100%);
   margin: 0;
   padding: 38px;
@@ -2601,6 +2606,14 @@ html.dark { color-scheme: dark; }
   border-radius: 20px;
   background: #fff;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 24px 48px -36px rgba(15, 23, 42, 0.35);
+}
+.auth-page .auth-theme {
+  position: static;
+  width: min(430px, 100%);
+  margin: 0 auto 12px;
+  display: flex;
+  justify-content: flex-end;
+  z-index: auto;
 }
 .dark .auth-page .auth-card { background: #0f172a; border-color: #263244; box-shadow: none; }
 .auth-page .auth-form-body { display: block; margin: 0; }
