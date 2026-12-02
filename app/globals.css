@@ -3110,6 +3110,18 @@ html.dark { color-scheme: dark; }
 
 /* Landing fixes: nav tablet, app preview legibility, mobile simplification */
 @media (max-width: 1180px) {
+  /* Navbar mobile: opak, di atas semua konten, dan tidak membuat containing
+     block untuk menu fixed (backdrop-filter sebelumnya mengurung menu). */
+  .landing .nav {
+    z-index: 1000;
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transform: none !important;
+  }
+  .landing .nav.is-open .nav__links {
+    z-index: 1000;
+  }
   .landing .nav__links { display: none; }
   .landing .nav__toggle {
     display: inline-grid;
@@ -3522,6 +3534,7 @@ html.dark { color-scheme: dark; }
 
   /* Hero */
   .lp-hero { min-height: 0; padding: calc(var(--nav) + 40px) 0 56px; }
+  .landing main > section.lp-hero { height: auto; min-height: 0; }
   .lp-hero .lp-wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .lp-hero h1 {
     font-size: clamp(2rem, 8vw, 2.6rem);
@@ -3547,7 +3560,8 @@ html.dark { color-scheme: dark; }
   }
   .lp-fact { margin-top: 26px; font-size: 15px; }
 
-  /* Kartu soal: di bawah teks, lebar penuh, tidak terpotong */
+  /* Kartu soal terlalu dominan di HP: disembunyikan di bawah 768px. */
+  .lp-exam { display: none; }
   .lp-exam {
     justify-self: stretch;
     width: 100%;
