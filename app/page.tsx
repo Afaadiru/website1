@@ -1,13 +1,17 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
-import { Menu, X } from "lucide-react"
+import { BookOpen, Menu, PencilLine, Trophy, X } from "lucide-react"
 import katex from "katex"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { SmoothScroll } from "@/components/SmoothScroll"
 import { UserMenu } from "@/components/UserMenu"
 import { ThemeToggle } from "@/components/ThemeToggle"
 import { useUserPoints } from "@/hooks/useUserPoints"
 import { isHomePath } from "@/lib/nav"
+import { courses } from "@/lib/catalog"
 
 type StudyMode = "materi" | "latihan" | "tryout"
 
@@ -38,6 +42,12 @@ const learningSteps = [
     body: "Simulasi tryout bertimer 30 menit. Hasil tersimpan otomatis dan ikut papan peringkat.",
   },
 ]
+
+const TOTAL_CHAPTERS = courses.reduce((sum, course) => sum + course.chapters.length, 0)
+const TOTAL_QUESTIONS = TOTAL_CHAPTERS * 20
+const SUBJECT_COUNT = courses.length
+const formattedQuestions = new Intl.NumberFormat("id-ID").format(TOTAL_QUESTIONS)
+const stepIcons = [BookOpen, PencilLine, Trophy]
 
 function Arrow() {
   return (
@@ -107,7 +117,8 @@ function PracticePreview({ mode, onModeChange }: { mode: StudyMode; onModeChange
   return (
     <div className="ui app-frame study-window" role="group" aria-label="Pratinjau aplikasi belajar Triks">
       <div className="window-bar">
-        <span>triks / ruang-belajar</span>
+        <span className="window-dots" aria-hidden="true"><i /><i /><i /></span>
+        <span className="window-title">triks / ruang-belajar</span>
         <span className="window-account">Contoh</span>
       </div>
       <div className="study-layout">
@@ -255,13 +266,16 @@ function Steps() {
           <h2 id="lp-steps-title">Satu alur, tiga langkah.</h2>
         </header>
         <div className="lp-steps__grid">
-          {learningSteps.map((step, index) => (
-            <article className="lp-step" key={step.title}>
-              <span className="lp-step__num">{String(index + 1).padStart(2, "0")}</span>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-            </article>
-          ))}
+          {learningSteps.map((step, index) => {
+            const Icon = stepIcons[index]
+            return (
+              <article className="lp-step" key={step.title}>
+                <span className="lp-step__icon"><Icon size={28} strokeWidth={1.75} aria-hidden="true" /></span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>
@@ -275,7 +289,11 @@ function Closing() {
         <div className="lp-close__main">
           <h2>Siapkan ujian berikutnya, satu bab setiap hari.</h2>
           <p>Mulai dari materi, latih per bab, lalu ukur kesiapan dengan tryout bertimer.</p>
-          <a className="btn btn--primary lp-btn" href="/materi">Mulai belajar <Arrow /></a>
+          <p className="lp-social-proof">
+            <span className="lp-social-proof__count" data-value={TOTAL_QUESTIONS}>{formattedQuestions}</span>
+            <span>+ soal · {SUBJECT_COUNT} mata pelajaran · Gratis</span>
+          </p>
+          <a className="btn btn--primary lp-btn lp-cta" href="/materi">Mulai belajar <Arrow /></a>
         </div>
         <div className="lp-close__foot">
           <div className="lp-close__brand">
@@ -292,6 +310,8 @@ function Closing() {
             <a href="/tryout">Tryout</a>
             <a href="/ranking">Peringkat</a>
             <a href="/masuk">Masuk</a>
+            <a href="#">Kebijakan Privasi</a>
+            <a href="#">Hubungi Kami</a>
           </nav>
           <div className="lp-close__legal">
             <span>© 2026 Triks</span>
@@ -305,9 +325,187 @@ function Closing() {
 
 export default function HomePage() {
   const [mode, setMode] = useState<StudyMode>("latihan")
+  const rootRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (typeof window === "undefined") return
+    const root = rootRef.current
+    if (!root) return
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (prefersReduced) return
+
+    gsap.registerPlugin(ScrollTrigger)
+
+    const triggers: ScrollTrigger[] = []
+    let cancelled = false
+    let refreshFrame = 0
+
+    const context = gsap.context(() => {
+      const q = gsap.utils.selector(root)
+      const sectionTargets = q(".lp-section") as HTMLElement[]
+      const heroCopy = root.querySelector<HTMLElement>(".lp-hero__copy")
+      const close = root.querySelector<HTMLElement>(".lp-close")
+      const exam = root.querySelector<HTMLElement>(".lp-exam")
+      const counterEl = root.querySelector<HTMLElement>(".lp-social-proof__count")
+      const stepGrid = root.querySelector<HTMLElement>(".lp-steps__grid")
+      const steps = q(".lp-step") as HTMLElement[]
+
+      // 2) Fade + slide per section (stagger internal 0.12s).
+      for (const section of sectionTargets) {
+        const isSteps = section.classList.contains("lp-steps")
+        const inner = isSteps
+          ? [section.querySelector<HTMLElement>(".lp-head")].filter(Boolean)
+          : [
+              section.querySelector<HTMLElement>(".lp-head"),
+              section.querySelector<HTMLElement>(".lp-app__frame"),
+            ].filter(Boolean)
+
+        gsap.set(section, { opacity: 0, y: 40 })
+        if (inner.length) gsap.set(inner, { opacity: 0, y: 24 })
+
+        triggers.push(
+          ScrollTrigger.create({
+            trigger: section,
+            start: "top 85%",
+            once: true,
+            onEnter: () => {
+              const timeline = gsap.timeline()
+              timeline.to(section, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 0)
+              if (inner.length) {
+                timeline.to(
+                  inner,
+                  { opacity: 1, y: 0, duration: 0.7, ease: "power2.out", stagger: 0.12 },
+                  0.08
+                )
+              }
+            },
+          })
+        )
+      }
+
+      // Hero copy: ScrollTrigger, one-shot.
+      if (heroCopy) {
+        gsap.set(heroCopy, { opacity: 0, y: 40 })
+        triggers.push(
+          ScrollTrigger.create({
+            trigger: heroCopy,
+            start: "top 85%",
+            once: true,
+            onEnter: () => {
+              gsap.to(heroCopy, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" })
+            },
+          })
+        )
+      }
+
+      // Closing CTA/footer: ScrollTrigger, one-shot.
+      if (close) {
+        gsap.set(close, { opacity: 0, y: 40 })
+        triggers.push(
+          ScrollTrigger.create({
+            trigger: close,
+            start: "top 85%",
+            once: true,
+            onEnter: () => {
+              gsap.to(close, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" })
+            },
+          })
+        )
+      }
+
+      // 3) Hero exam card: load animation, delay 0.3s (ends ~0.2s after hero copy).
+      if (exam) {
+        gsap.set(exam, { opacity: 0, y: 24, scale: 0.97 })
+        gsap.to(exam, {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.6,
+          ease: "power2.out",
+          delay: 0.3,
+        })
+      }
+
+      // 4) Social proof counter: 0 → 1460, once on viewport.
+      if (counterEl) {
+        const target = Number(counterEl.dataset.value || TOTAL_QUESTIONS)
+        const formatted = new Intl.NumberFormat("id-ID")
+        const value = { current: 0 }
+        counterEl.textContent = "0"
+        triggers.push(
+          ScrollTrigger.create({
+            trigger: counterEl,
+            start: "top 85%",
+            once: true,
+            onEnter: () => {
+              gsap.to(value, {
+                current: target,
+                duration: 1.4,
+                ease: "power1.out",
+                onUpdate: () => {
+                  counterEl.textContent = formatted.format(Math.round(value.current))
+                },
+              })
+            },
+          })
+        )
+      }
+
+      // 5) Three steps: stagger 0.15s.
+      if (stepGrid && steps.length) {
+        gsap.set(steps, { opacity: 0, y: 32 })
+        triggers.push(
+          ScrollTrigger.create({
+            trigger: stepGrid,
+            start: "top 85%",
+            once: true,
+            onEnter: () => {
+              gsap.to(steps, {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                ease: "power2.out",
+                stagger: 0.15,
+              })
+            },
+          })
+        )
+      }
+    }, root)
+
+    // Refresh after fonts/layout ready, not directly at mount.
+    const refresh = () => {
+      if (cancelled) return
+      ScrollTrigger.refresh()
+    }
+    const scheduleRefresh = () => {
+      if (cancelled) return
+      window.cancelAnimationFrame(refreshFrame)
+      refreshFrame = window.requestAnimationFrame(refresh)
+    }
+    const onLoad = () => scheduleRefresh()
+    if (document.readyState === "complete") {
+      scheduleRefresh()
+    } else {
+      window.addEventListener("load", onLoad, { once: true })
+    }
+    if (document.fonts && document.fonts.ready) {
+      void document.fonts.ready.then(scheduleRefresh).catch(() => {})
+    }
+
+    return () => {
+      cancelled = true
+      window.cancelAnimationFrame(refreshFrame)
+      window.removeEventListener("load", onLoad)
+      triggers.forEach((trigger) => trigger.kill())
+      context.revert()
+    }
+  }, [])
 
   return (
-    <div className="landing">
+    <div className="landing" ref={rootRef}>
+      <SmoothScroll />
       <Navbar onModeChange={setMode} />
       <main id="top">
         <Hero />
