@@ -11,7 +11,7 @@
  * - Navigasi network-first dengan batas 12 detik; online lambat tidak disebut offline.
  */
 
-const VERSION = "o9jPPQZyxSpSkORZ57Sr9"
+const VERSION = "9A0Yy0LXnXn346ig4j6Bz"
 const SHELL_CACHE = `triks-shell-${VERSION}`
 const ASSET_CACHE = `triks-assets-${VERSION}`
 const CONTENT_CACHE = `triks-content-${VERSION}`
@@ -43,6 +43,11 @@ const SHELLS = [
     key: "diktat",
     url: "/diktat/mtk/eksponen-dan-logaritma",
     test: (pathname) => /^\/diktat\/[^/]+\/[^/]+\/?$/.test(pathname),
+  },
+  {
+    key: "materi",
+    url: "/materi/mtk/eksponen-dan-logaritma",
+    test: (pathname) => /^\/materi\/[^/]+\/[^/]+\/?$/.test(pathname),
   },
 ]
 

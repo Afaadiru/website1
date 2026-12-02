@@ -44,6 +44,11 @@ const SHELLS = [
     url: "/diktat/mtk/eksponen-dan-logaritma",
     test: (pathname) => /^\/diktat\/[^/]+\/[^/]+\/?$/.test(pathname),
   },
+  {
+    key: "materi",
+    url: "/materi/mtk/eksponen-dan-logaritma",
+    test: (pathname) => /^\/materi\/[^/]+\/[^/]+\/?$/.test(pathname),
+  },
 ]
 
 const EXPLICIT_ASSETS = [

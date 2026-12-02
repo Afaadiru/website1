@@ -15,7 +15,7 @@
 | 1. Hidrasi, daftar bab bersama, fondasi shell/SW | Selesai | (commit berikut) | tsc OK, build OK, offline daftar OK |
 | 2. Bank Soal | Selesai | (commit berikut) | tsc OK, build OK, online/offline OK |
 | 3. Diktat | Selesai | (commit berikut) | tsc OK, build OK, online/offline OK |
-| 4. Materi | Belum | — | — |
+| 4. Materi | Selesai | (commit berikut) | tsc OK, build OK, online/offline OK |
 | 5. Tryout, API idempoten, outbox | Belum | — | — |
 | 6. Regresi menyeluruh | Belum | — | — |
 
@@ -53,6 +53,16 @@
 - "Tamatkan materi" menulis `progress.completed=true`; daftar menampilkan "Sudah dipelajari".
 - Tombol unduhan kini "Simpan ringkasan" / "Ringkasan tersimpan"; ID `diktat:mtk:Trigonometri` dan payload lama dipertahankan; pesan tidak lagi menjanjikan route offline dari bundel.
 - Offline: shell Diktat melayani bab/pelajaran/level lain dan UTBK; video dinonaktifkan; "Latihan bab" membuka Bank Soal bab yang sama lewat shell.
+- Tanpa #418/#423.
+
+### Tahap 4 — Materi
+- `npx tsc --noEmit` LOLOS; `npm run build` LOLOS.
+- Detail `/materi/mtk/trigonometri`: lebar baca 605px, teks 16px, KaTeX, catatan, unduhan, "Buka diktat" dan "Latihan bab" ke bab yang sama.
+- Materi otomatis menulis `completed=true` saat dibuka; daftar menampilkan "Sudah dipelajari".
+- Catatan memakai key lama `mtk::Trigonometri`; tersimpan dan bertahan setelah refresh serta offline.
+- "Tamatkan materi" menyimpan completed dan +15 poin; +5 poin belajar tetap sekali per bab.
+- Tombol unduhan memakai ID `materi:mtk:Trigonometri`; teks baru "Simpan ringkasan"/"Ringkasan tersimpan".
+- Offline: shell Materi melayani bab/pelajaran/level/UTBK lain; catatan offline bertahan; "Buka diktat" membuka Diktat bab yang sama.
 - Tanpa #418/#423.
 
 ## Sisa pekerjaan
