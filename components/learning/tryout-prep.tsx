@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react"
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, DatabaseZap, PlayCircle } from "lucide-react"
 import { curricula } from "@/lib/catalog"
+import { getSnbtQuestions } from "@/lib/snbt-bank"
 import { useUserPoints } from "@/hooks/useUserPoints"
 import { HubShell } from "@/components/learning/hub-shell"
 import { useDetailContext } from "@/components/learning/use-detail-context"
@@ -33,6 +34,9 @@ export function TryoutPrep() {
   const curriculum = filters?.curriculum ?? curricula[0]
   const courseId = target?.courseId ?? ""
   const chapter = target?.chapter ?? ""
+  const snbtBank = courseId && chapter ? getSnbtQuestions(courseId, chapter) : null
+  const usesSnbtBank = Boolean(snbtBank?.length)
+  const totalSoal = snbtBank?.length || TRYOUT_TOTAL
 
   const [session, setSession] = useState<TryoutSession | null>(null)
   const [loading, setLoading] = useState(true)
@@ -164,13 +168,18 @@ export function TryoutPrep() {
           </span>
           <h1>{chapter}</h1>
           <p className="tryout-prep-lead">
-            Simulasi 20 soal dengan batas waktu. Timer baru berjalan setelah kamu menekan Mulai
-            tryout.
+            Simulasi {totalSoal} soal dengan batas waktu. Timer baru berjalan setelah kamu menekan
+            Mulai tryout.
           </p>
+          {usesSnbtBank && (
+            <p className="tryout-bank-label">
+              Latihan dari bank soal SNBT 2026 · bukan soal resmi
+            </p>
+          )}
 
           <div className="tryout-facts" aria-label="Informasi tryout">
             <div className="tryout-fact">
-              <b>{TRYOUT_TOTAL}</b>
+              <b>{totalSoal}</b>
               <span>soal</span>
             </div>
             <div className="tryout-fact">
