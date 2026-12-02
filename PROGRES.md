@@ -14,7 +14,7 @@
 | 0. Prototipe offline opsi E | Selesai (laporan di chat) | — | Teruji di salinan terpisah |
 | 1. Hidrasi, daftar bab bersama, fondasi shell/SW | Selesai | (commit berikut) | tsc OK, build OK, offline daftar OK |
 | 2. Bank Soal | Selesai | (commit berikut) | tsc OK, build OK, online/offline OK |
-| 3. Diktat | Belum | — | — |
+| 3. Diktat | Selesai | (commit berikut) | tsc OK, build OK, online/offline OK |
 | 4. Materi | Belum | — | — |
 | 5. Tryout, API idempoten, outbox | Belum | — | — |
 | 6. Regresi menyeluruh | Belum | — | — |
@@ -46,6 +46,14 @@
 - Selesai dengan jawaban belum lengkap → ringkasan tampil, tetapi tidak menandai selesai.
 - Offline (server dimatikan): akses langsung bab lain, pelajaran lain, level lain, dan UTBK memakai shell Bank Soal; klik, refresh, Back/Forward berhasil; rumus KaTeX tampil.
 - Tanpa error hidrasi #418/#423.
+
+### Tahap 3 — Diktat
+- `npx tsc --noEmit` LOLOS; `npm run build` LOLOS.
+- Detail `/diktat/mtk/trigonometri`: lebar baca 605px, teks 16px, rumus KaTeX, video, tombol Tamatkan, dan "Latihan bab" ke `/bank-soal/mtk/trigonometri`.
+- "Tamatkan materi" menulis `progress.completed=true`; daftar menampilkan "Sudah dipelajari".
+- Tombol unduhan kini "Simpan ringkasan" / "Ringkasan tersimpan"; ID `diktat:mtk:Trigonometri` dan payload lama dipertahankan; pesan tidak lagi menjanjikan route offline dari bundel.
+- Offline: shell Diktat melayani bab/pelajaran/level lain dan UTBK; video dinonaktifkan; "Latihan bab" membuka Bank Soal bab yang sama lewat shell.
+- Tanpa #418/#423.
 
 ## Sisa pekerjaan
 - Semua tahap 1–6.

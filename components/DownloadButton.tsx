@@ -37,6 +37,7 @@ export function DownloadButton({
   const { isOnline } = useNetworkStatus()
   const [record, setRecord] = useState<DownloadRecord | undefined>()
   const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     let active = true
@@ -56,12 +57,16 @@ export function DownloadButton({
   const handleDownload = async () => {
     if (busy) return
     setBusy(true)
+    setError(null)
     try {
       if ((kind === "materi" || kind === "diktat") && textPayload !== undefined) {
         const saved = await saveTextBundleOffline({ id, title, kind, payload: textPayload })
         updateRecord(saved)
       } else if (mediaUrl && (kind === "pdf" || kind === "media")) {
-        if (!isOnline) return
+        if (!isOnline) {
+          setError("Butuh internet untuk mengunduh file ini.")
+          return
+        }
         const saved = await startOrResumeMediaDownload({
           id,
           title,
@@ -72,6 +77,8 @@ export function DownloadButton({
         })
         updateRecord(saved)
       }
+    } catch {
+      setError("Gagal menyimpan ke penyimpanan lokal. Periksa ruang penyimpanan perangkat.")
     } finally {
       setBusy(false)
     }
@@ -83,14 +90,20 @@ export function DownloadButton({
   }
 
   const handleRemove = async () => {
-    await removeOfflineDownload(id, mediaUrl)
-    updateRecord(undefined)
+    try {
+      await removeOfflineDownload(id, mediaUrl)
+      updateRecord(undefined)
+      setError(null)
+    } catch {
+      setError("Salinan lokal gagal dihapus.")
+    }
   }
 
   const isCompleted = record?.status === "completed"
   const isDownloading = record?.status === "downloading"
   const isPaused = record?.status === "paused"
   const needsInternet = Boolean(mediaUrl) && !isOnline && !isCompleted
+  const isTextSummary = kind === "materi" || kind === "diktat"
 
   const totalSize = record?.sizeBytes || estimatedBytes
   const progressPct =
@@ -100,35 +113,45 @@ export function DownloadButton({
 
   if (isCompleted) {
     return (
-      <div className="inline-flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1 rounded-md border border-emerald-700/60 bg-emerald-950/60 px-2.5 py-1 text-xs font-medium text-emerald-300">
-          <Check size={13} aria-hidden="true" />
-          Tersedia offline ({formatBytes(record.sizeBytes)})
-        </span>
-        <button
-          type="button"
-          onClick={() => void handleRemove()}
-          title="Hapus salinan offline untuk menghemat penyimpanan"
-          className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-800/80 px-2 py-1 text-xs text-slate-300 hover:text-white"
-        >
-          <Trash2 size={12} aria-hidden="true" />
-          <span>Hapus</span>
-        </button>
+      <div className="download-wrap">
+        <div className="download-actions">
+          <span className="download-badge is-done">
+            <Check size={13} aria-hidden="true" />
+            {isTextSummary ? "Ringkasan tersimpan" : "Tersedia offline"} ({formatBytes(record.sizeBytes)})
+          </span>
+          <button
+            type="button"
+            onClick={() => void handleRemove()}
+            title="Hapus salinan lokal untuk menghemat penyimpanan"
+            className="download-remove"
+          >
+            <Trash2 size={12} aria-hidden="true" />
+            <span>Hapus</span>
+          </button>
+        </div>
+        <p className="download-hint">
+          {isTextSummary
+            ? "Ringkasan ini disimpan di perangkat. Membaca bab tetap memakai cache aplikasi."
+            : "File tersimpan untuk dibuka tanpa internet."}
+        </p>
+        {error && (
+          <p className="download-error" role="alert">
+            {error}
+          </p>
+        )}
       </div>
     )
   }
 
   return (
-    <div className="inline-flex flex-col gap-1.5">
-      <div className="inline-flex flex-wrap items-center gap-2">
-        <span className="text-xs text-slate-400">⬇ Belum diunduh (~{formatBytes(totalSize)})</span>
+    <div className="download-wrap">
+      <div className="download-actions">
+        <span className="download-hint">
+          {isTextSummary ? "Belum disimpan" : "Belum diunduh"} (~{formatBytes(totalSize)})
+        </span>
 
         {isDownloading ? (
-          <button
-            type="button"
-            onClick={() => void handlePause()}
-            className="inline-flex items-center gap-1.5 rounded-md border border-amber-600/60 bg-amber-950/60 px-2.5 py-1 text-xs font-medium text-amber-200"
-          >
+          <button type="button" onClick={() => void handlePause()} className="download-button is-paused">
             <Pause size={13} aria-hidden="true" />
             <span>Jeda ({progressPct}%)</span>
           </button>
@@ -137,22 +160,39 @@ export function DownloadButton({
             type="button"
             onClick={() => void handleDownload()}
             disabled={needsInternet || busy}
-            title={needsInternet ? "Butuh internet untuk fitur ini" : "Simpan untuk belajar tanpa internet"}
-            className="inline-flex items-center gap-1.5 rounded-md border border-sky-600/60 bg-sky-950/70 px-2.5 py-1 text-xs font-medium text-sky-200 disabled:cursor-not-allowed disabled:opacity-50"
+            title={
+              needsInternet
+                ? "Butuh internet untuk mengunduh file ini"
+                : isTextSummary
+                  ? "Simpan salinan ringkasan di perangkat"
+                  : "Unduh untuk dibuka tanpa internet"
+            }
+            className="download-button"
           >
             {isPaused ? <Play size={13} aria-hidden="true" /> : <Download size={13} aria-hidden="true" />}
-            <span>{isPaused ? `Lanjutkan (${progressPct}%)` : "Unduh untuk offline"}</span>
+            <span>
+              {isPaused
+                ? `Lanjutkan (${progressPct}%)`
+                : isTextSummary
+                  ? "Simpan ringkasan"
+                  : "Unduh untuk offline"}
+            </span>
           </button>
         )}
       </div>
 
       {(isDownloading || isPaused) && (
-        <div className="h-1.5 w-44 overflow-hidden rounded-full bg-slate-800" aria-label="Progres unduhan">
-          <div
-            className="h-full bg-sky-400 transition-all duration-150"
-            style={{ width: `${progressPct}%` }}
-          />
+        <div className="download-progress" aria-label="Progres unduhan">
+          <div style={{ width: `${progressPct}%` }} />
         </div>
+      )}
+      {needsInternet && (
+        <p className="download-hint">Unduhan file membutuhkan internet.</p>
+      )}
+      {error && (
+        <p className="download-error" role="alert">
+          {error}
+        </p>
       )}
     </div>
   )

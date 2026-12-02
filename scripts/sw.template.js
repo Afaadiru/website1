@@ -39,6 +39,11 @@ const SHELLS = [
     url: "/bank-soal/mtk/eksponen-dan-logaritma",
     test: (pathname) => /^\/bank-soal\/[^/]+\/[^/]+\/?$/.test(pathname),
   },
+  {
+    key: "diktat",
+    url: "/diktat/mtk/eksponen-dan-logaritma",
+    test: (pathname) => /^\/diktat\/[^/]+\/[^/]+\/?$/.test(pathname),
+  },
 ]
 
 const EXPLICIT_ASSETS = [
