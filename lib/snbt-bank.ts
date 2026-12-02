@@ -1139,6 +1139,20 @@ export const SNBT_BANK: Record<string, Record<string, SnbtQuestion[]>> = {
     ],
     "memahami teks informatif": [
       {
+        "source": "SNBT 2026, Literasi Bahasa Indonesia, nomor 2",
+        "prompt": "Teks tersebut ditujukan kepada ....",
+        "options": [
+          "siswa",
+          "guru",
+          "sekolah",
+          "orang tua",
+          "pemerintah"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "passage": "Saat ini setiap sekolah memiliki kegiatan ekstrakurikuler yang cukup banyak. Kegiatan tersebut merupakan salah satu kegiatan yang bermanfaat untuk mengembangkan kreativitas atau hobi yang dimiliki setiap siswa. Ada banyak kategori dalam ekstrakurikuler tersebut, misalnya olahraga, bahasa asing, kesenian, teknologi, dan lainnya. Namun, masih saja terdapat beberapa murid yang malas mengikuti kagiatan ekstrakurikuler. Hal tersebut karena para siswa menganggap ekstrakurikuler tidak terlalu memberikan manfaat. Agar siswa mau mengikuti kegiatan ekstrakurikuler, guru harus memberikan masukan atau nasihat. Caranya dengan melakukan tes bakat dan minat kepada setiap siswa. Selanjutnya guru dapat membantu siswa untuk mengembangkan bakat dan minat yang mereka miliki melalui kategori ekstrakurikuler yang sesuai. (Diadaptasi dari https://voi.co.id)"
+      },
+      {
         "prompt": "Frasa hal tersebut pada paragraf 2 merujuk pada ....",
         "options": [
           "masih saja terdapat beberapa murid yang malas mengikuti kagiatan ekstrakurikuler",
@@ -1192,6 +1206,20 @@ export const SNBT_BANK: Record<string, Record<string, SnbtQuestion[]>> = {
         "answer": 3,
         "explanation": "",
         "source": "SNBT 2026, Literasi Bahasa Indonesia, nomor 6",
+        "passage": "Sehat sering kali dipersepsikan dari segi fisik saja. Padahal, sehat juga berarti tentang kesehatan jiwa. Sayangnya, persoalan kesehatan jiwa masih dianggap kalah penting dibandingkan kesehatan fisik. Padahal, saat ini sudah ada asuransi kesehatan yang [....] perlindungan terkait kesehatan mental. WHO menyebutkan bahwa anak muda alias generasi milenial saat ini lebih rentan terkena gangguan mental. Terlebih masa muda merupakan waktu di mana banyak perubahan dan penyesuaian terjadi baik secara psikologis, emosional, maupun finansial. Misalnya upaya untuk lulus kuliah, mencari pekerjaan, atau mulai mencicil rumah. Selain perubahan hidup, teknologi juga turut berkontribusi terhadap kesehatan mental generasi muda. Salah satunya adalah penggunaan media sosial. Media sosial seakan menciptakan gaya hidup ideal yang sebenarnya tidak seindah kenyataan. Hal inilah yang menciptakan tekanan dan beban pikiran pada generasi muda. (Diadaptasi dari https://www.cigna.co.id)"
+      },
+      {
+        "source": "SNBT 2026, Literasi Bahasa Indonesia, nomor 7",
+        "prompt": "Lawan kata rentan pada paragraf 2 adalah ....",
+        "options": [
+          "mudah",
+          "rawan",
+          "sulit",
+          "kuat",
+          "kokoh"
+        ],
+        "answer": 2,
+        "explanation": "",
         "passage": "Sehat sering kali dipersepsikan dari segi fisik saja. Padahal, sehat juga berarti tentang kesehatan jiwa. Sayangnya, persoalan kesehatan jiwa masih dianggap kalah penting dibandingkan kesehatan fisik. Padahal, saat ini sudah ada asuransi kesehatan yang [....] perlindungan terkait kesehatan mental. WHO menyebutkan bahwa anak muda alias generasi milenial saat ini lebih rentan terkena gangguan mental. Terlebih masa muda merupakan waktu di mana banyak perubahan dan penyesuaian terjadi baik secara psikologis, emosional, maupun finansial. Misalnya upaya untuk lulus kuliah, mencari pekerjaan, atau mulai mencicil rumah. Selain perubahan hidup, teknologi juga turut berkontribusi terhadap kesehatan mental generasi muda. Salah satunya adalah penggunaan media sosial. Media sosial seakan menciptakan gaya hidup ideal yang sebenarnya tidak seindah kenyataan. Hal inilah yang menciptakan tekanan dan beban pikiran pada generasi muda. (Diadaptasi dari https://www.cigna.co.id)"
       },
       {
@@ -1349,6 +1377,62 @@ export const SNBT_BANK: Record<string, Record<string, SnbtQuestion[]>> = {
         "passage": "(1) Kementerian Perdagangan semakin ketat mengawasi transaksi jual-beli di lokapasar alias marketplace. (2) Pengawasan itu difokuskan pada alat-alat kesehatan alias alkes dan kebutuhan pokok. (3) Berbagai jenis alkes dan kebutuhan pokok dijual di marketplace. (4) Pemerintah ingin memastikan tidak ada oknum yang mencurangi masyarakat di tengah pandemi. (5) Direktur Jenderal Perlindungan Konsumen dan Tertib Niaga Kementerian Perdagangan, Veri Anggrijono, menyebut kebijakan itu sebagai bagian dari upaya pemerintah untuk melindungi masyarakat. (6) Sejauh ini, kementerian telah [....] 169 pedagang yang menjual alkes berkualitas rendah dan 143 pedagang yang menjual bahan pangan di atas harga eceran tertinggi (HET). (7) Veri mengungkapkan bahwa produk kesehatan yang indikasinya dijual dengan harga tinggi atau berkualitas rendah, antara lain, hand sanitizar dan masker. (8) Sementara itu, untuk produk pangan yang dijual di atas HET adalah gula kristal putih atau GKP, minyak goreng, dan bawang putih. (Diadaptasi dari harian Jawa Pos)"
       },
       {
+        "source": "SNBT 2026, Literasi Bahasa Indonesia, nomor 22",
+        "prompt": "Mengapa Amar memanggil kakek dan neneknya dengan nama Yazic dan Yazici?",
+        "options": [
+          "Karena nama tersebut diambil dari nama seorang lelaki pandai yang berhati mulia.",
+          "K a r e n a k a k e k d a n n e n e k A m a r memintanya untuk memanggil mereka dengan nama itu.",
+          "Karena Yaz dan Yazici berarti pasangan yang menulis lagu dan menyanyikannya.",
+          "Karena Yaz dan Yazici adalah nama asli dari kakek dan nenek Amar.",
+          "Karena Amar sangat menyukai nama itu. Nene sebagai Yazic dan Yazici. Artinya, pasangan yang seorang pangeran. memanggil mereka dengan sebutan itu karena dalam cerita itu yang amat mencintai cucu mereka. Yaz, jadi bisa dibilang kakek buyutku. Eyang amat Rambutnya telah putih semua, juga jenggot lebatnya mengajariku menunggang harimau. Eyang juga biasa. orang dan memerangi kejahatan, bukan untuk Sumber: detik.com TIDAK pada pernyataan sesuai dengan isi cerpen YA TIDAK utama, yaitu Amar. dan selalu menggeram buyutnya secara turun- atau Yazic. dilahirkan kembali setelah"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "passage": "Harimau Terbang Anton Kurnia Namaku Amar. Aku adalah lelaki penunggang harimau. Seperti ayahku, Seperti kakek ku, Seperti kakek buyutku, Seperti ayah kakek buyutku. Harimauku gagah, belang putih-hitam. Namanya Hindu. Aku dan Hindu berteman sejak lama. Sejak aku dan dia masih kecil, hingga kini kami sama-sama remaja. Kami teman setia. Ke mana-mana nyaris selalu berdua. Hindu harimau yang gagah perkasa, tapi ia tunduk kepadaku. Kutunggangi punggungnya. Dia melompat, dia berlari, dia terbang melintasi langit. Aku menunggangi punggungnya, mencengkram rambutnya. Dia menggeram senang, aku tertawa riang. Ayahku tak punya harimau, tapi ia pandai bernyanyi. Suaranya indah sekali. Kalau Ata menyanyi—aku memanggil ayahku Ata dan ibuku Ana, dari bahasa Azeri, bahasa nenek moyang ibuku yang berasal dari Azerbaijan-orang yang halus perasaannya pasti menangis terharu dan lekas-lekas teringat kepada Tuhan yang penuh kasih. Ibuku cantik dan anggun. Dia tak pernah melarangku berteman dengan Hindu. Dia sayang sekali kepadaku. Namaku Amar. Amartya. Nama itu pemberian kakekku. Aku memanggilnya Yazic, disingkat Yaz. Kata Yaz, namaku itu diambil dari nama seorang lelaki pandai yang berhati mulia. Orang pintar yang membaktikan ilmunya untuk kesejahteraan orang banyak, orang-orang miskin yang terpinggirkan. Aku mencintai Yaz yang mencintaiku. Yaz pandai mengarang cerita. Dia seorang penulis terkenal. Dia berjanji akan menuliskan sebuah cerita indah untukku. Aku juga mencintai Yazici, istri Yaz, nenekku yang kupanggil Yazi dan amat mencintaiku. Yazi perempuan cantik dan penuh cinta. Cinta Yazi membuat semua orang bahagia. Ada sebuah cerita rakyat di Lankaran, kampung halaman Ana-ku di Azerbaijan, tentang sebutan Yazic dan Yazici. Kisah ini tentang seorang pangeran kecil yang dilahirkan kembali setelah dibunuh. Ia sudah hampir terlahir ke dunia dengan selamat sebagai seorang putra raja. Tapi kemudian, orang-orang jahat membunuh kedua orang tuanya dan bayi yang hampir lahir itu karena mereka menginginkan takhta kekuasaan. Ajaibnya, si bayi tidak tewas. Mereka mengira telah membunuhnya, tapi setelah mereka meninggalkan ketiga jasad itu, si bayi ternyata masih hidup. Atas kuasa Tuhan, secara ajaib si bayi mampu merayap sendirian ke rumah kakek dan neneknya. Baba dan Nene si bayi-sebutan umum untuk kakek dan nenek dalam bahasa Azeri-merawatnya dengan penuh kasih sayang. Setiap hari si Baba menulis sebuah lagu dan si Nene menyanyikannya agar sang pangeran kecil tidak menangis. Setiap hari terciptalah sebuah lagu. Ditulis oleh si Baba dengan penuh cinta dan dinyanyikan oleh si Nene dengan penuh kasih sayang. Mendengar lagu itu, si bayi menjadi tenang dan tak menangis. Mereka tak boleh membiarkan sang bayi menangis. Sebab, jika bayi itu sampai menangis, orang-orang akan mengetahui keberadaan bayi itu, sehingga orang-orang jahat pasti akan menangkapnya dan membunuhnya. Mereka terus melakukan hal itu sampai sang pangeran berumur 19 tahun dan telah siap merebut kembali takhta kerajaan yang menjadi haknya. Akhirnya, sang pangeran berhasil merebut takhta yang memang haknya dari orang-orang jahat dan kemudian menjadi raja yang adil dan bijaksana sehingga dicintai oleh rakyatnya. Orang-orang menyebut sang Baba dan sang Nene sebagai Yazic dan Yazici. Artinya, pasangan yang menulis lagu dan menyanyikannya untuk membesarkan seorang pangeran. Yazi dan Yaz menyukai cerita itu dan memintaku memanggil mereka dengan sebutan itu karena mereka amat mencintaiku seperti kakek dan nenek dalam cerita itu yang amat mencintai cucu mereka. Aku juga punya Eyang. Eyang adalah kakek Yaz, jadi bisa dibilang kakek buyutku. Eyang amat bijaksana dan banyak ilmunya. Wajahnya teduh. Rambutnya telah putih semua, juga jenggot lebatnya menyambung dengan cambangnya. Eyanglah yang mengajariku menunggang harimau. Eyang juga mengajariku berbagai ilmu kepandaian yang luar biasa. Kata Eyang, ilmu harus diamalkan untuk menolong orang dan memerangi kejahatan, bukan untuk disombong-sombongkan dan mencari keuntungan."
+      },
+      {
+        "source": "SNBT 2026, Literasi Bahasa Indonesia, nomor 23",
+        "prompt": "Topik yang tepat untuk isi cerita di atas adalah...",
+        "options": [
+          "Sebuah keluarga yang saling menyayangi.",
+          "Seorang anak yang bersahabat dengan harimau.",
+          "Keluarga yang memiliki nama panggilan unik.",
+          "Seorang kakek yang sangat menyayangi cucunya.",
+          "Kehidupan sebuah keluarga seorang penulis. Teks berikut digunakan untuk mengerjakan soal"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "passage": "Harimau Terbang Anton Kurnia Namaku Amar. Aku adalah lelaki penunggang harimau. Seperti ayahku, Seperti kakek ku, Seperti kakek buyutku, Seperti ayah kakek buyutku. Harimauku gagah, belang putih-hitam. Namanya Hindu. Aku dan Hindu berteman sejak lama. Sejak aku dan dia masih kecil, hingga kini kami sama-sama remaja. Kami teman setia. Ke mana-mana nyaris selalu berdua. Hindu harimau yang gagah perkasa, tapi ia tunduk kepadaku. Kutunggangi punggungnya. Dia melompat, dia berlari, dia terbang melintasi langit. Aku menunggangi punggungnya, mencengkram rambutnya. Dia menggeram senang, aku tertawa riang. Ayahku tak punya harimau, tapi ia pandai bernyanyi. Suaranya indah sekali. Kalau Ata menyanyi—aku memanggil ayahku Ata dan ibuku Ana, dari bahasa Azeri, bahasa nenek moyang ibuku yang berasal dari Azerbaijan-orang yang halus perasaannya pasti menangis terharu dan lekas-lekas teringat kepada Tuhan yang penuh kasih. Ibuku cantik dan anggun. Dia tak pernah melarangku berteman dengan Hindu. Dia sayang sekali kepadaku. Namaku Amar. Amartya. Nama itu pemberian kakekku. Aku memanggilnya Yazic, disingkat Yaz. Kata Yaz, namaku itu diambil dari nama seorang lelaki pandai yang berhati mulia. Orang pintar yang membaktikan ilmunya untuk kesejahteraan orang banyak, orang-orang miskin yang terpinggirkan. Aku mencintai Yaz yang mencintaiku. Yaz pandai mengarang cerita. Dia seorang penulis terkenal. Dia berjanji akan menuliskan sebuah cerita indah untukku. Aku juga mencintai Yazici, istri Yaz, nenekku yang kupanggil Yazi dan amat mencintaiku. Yazi perempuan cantik dan penuh cinta. Cinta Yazi membuat semua orang bahagia. Ada sebuah cerita rakyat di Lankaran, kampung halaman Ana-ku di Azerbaijan, tentang sebutan Yazic dan Yazici. Kisah ini tentang seorang pangeran kecil yang dilahirkan kembali setelah dibunuh. Ia sudah hampir terlahir ke dunia dengan selamat sebagai seorang putra raja. Tapi kemudian, orang-orang jahat membunuh kedua orang tuanya dan bayi yang hampir lahir itu karena mereka menginginkan takhta kekuasaan. Ajaibnya, si bayi tidak tewas. Mereka mengira telah membunuhnya, tapi setelah mereka meninggalkan ketiga jasad itu, si bayi ternyata masih hidup. Atas kuasa Tuhan, secara ajaib si bayi mampu merayap sendirian ke rumah kakek dan neneknya. Baba dan Nene si bayi-sebutan umum untuk kakek dan nenek dalam bahasa Azeri-merawatnya dengan penuh kasih sayang. Setiap hari si Baba menulis sebuah lagu dan si Nene menyanyikannya agar sang pangeran kecil tidak menangis. Setiap hari terciptalah sebuah lagu. Ditulis oleh si Baba dengan penuh cinta dan dinyanyikan oleh si Nene dengan penuh kasih sayang. Mendengar lagu itu, si bayi menjadi tenang dan tak menangis. Mereka tak boleh membiarkan sang bayi menangis. Sebab, jika bayi itu sampai menangis, orang-orang akan mengetahui keberadaan bayi itu, sehingga orang-orang jahat pasti akan menangkapnya dan membunuhnya. Mereka terus melakukan hal itu sampai sang pangeran berumur 19 tahun dan telah siap merebut kembali takhta kerajaan yang menjadi haknya. Akhirnya, sang pangeran berhasil merebut takhta yang memang haknya dari orang-orang jahat dan kemudian menjadi raja yang adil dan bijaksana sehingga dicintai oleh rakyatnya. Orang-orang menyebut sang Baba dan sang Nene sebagai Yazic dan Yazici. Artinya, pasangan yang menulis lagu dan menyanyikannya untuk membesarkan seorang pangeran. Yazi dan Yaz menyukai cerita itu dan memintaku memanggil mereka dengan sebutan itu karena mereka amat mencintaiku seperti kakek dan nenek dalam cerita itu yang amat mencintai cucu mereka. Aku juga punya Eyang. Eyang adalah kakek Yaz, jadi bisa dibilang kakek buyutku. Eyang amat bijaksana dan banyak ilmunya. Wajahnya teduh. Rambutnya telah putih semua, juga jenggot lebatnya menyambung dengan cambangnya. Eyanglah yang mengajariku menunggang harimau. Eyang juga mengajariku berbagai ilmu kepandaian yang luar biasa. Kata Eyang, ilmu harus diamalkan untuk menolong orang dan memerangi kejahatan, bukan untuk disombong-sombongkan dan mencari keuntungan."
+      },
+      {
+        "source": "SNBT 2026, Literasi Bahasa Indonesia, nomor 25",
+        "prompt": "Skala rata-rata keinginan masyarakat DKI Jakarta untuk bertanggung jawab pada masalah sampah sebesar 7,6 dari 10 menunjukkan bahwa ....",
+        "options": [
+          "Masyarakat Jakarta telah sadar akan dampak yang ditimbulkan dari menumpuknya sampah.",
+          "Pemerintah telah berhasil dalam memberikan edukasi masalah sampah kepada masyarakat.",
+          "M a s y a ra k a t m e m b e r i d u k u n g a n penuh kepada pemerintah untuk menanggulangi permasalahan sampah di Jakarta.",
+          "Permasalahan sampah di Jakarta dapat segera diselesaikan.",
+          "Ada harapan untuk menuju perubahan yang lebih baik."
+        ],
+        "answer": 4,
+        "explanation": "",
+        "passage": "Infografis Sampah Jakarta: setiap hari Jakarta menghasilkan 6.270 ton sampah, setara 25 kali berat paus biru dan dapat menutupi empat lapangan sepak bola. Komposisi sampah per orang per hari: 54% organik, 15% kertas, 14% plastik, 17% kaca/logam/dll. Sebanyak 79% sampah diolah di TPST Bantargebang dan 21% didaur ulang atau tidak terangkut. Sebanyak 65% masyarakat membayar retribusi sampah lebih dari Rp50.000 per bulan; 55% masyarakat tidak memahami ke mana sampah akhirnya dibuang. Dalam pemilahan, 98% memilih kantong kresek dan 2% recycle. Skala rata-rata keinginan masyarakat DKI Jakarta untuk bertanggung jawab atas masalah sampah adalah 7,6 dari 10; ada harapan apabila masyarakat mengelola sampahnya sendiri. Ajakan: mari bersama-sama wujudkan Indonesia Bebas Sampah 2020."
+      },
+      {
+        "source": "SNBT 2026, Literasi Bahasa Indonesia, nomor 26",
+        "prompt": "Tujuan penulisan infografis di atas adalah ....",
+        "options": [
+          "Menggambarkan kondisi produksi sampah harian di Jakarta.",
+          "M e n g a j a k m a s y a r a k a t u n t u k mewujudkan Indonesia bebas sampah.",
+          "Menunjukkan keprihatinan penulis pada kondisi sampah di Jakarta.",
+          "Menjelaskan jenis sampah yang paling banyak dihasilkan oleh masyarakat Jakarta.",
+          "Mengimbau pemerintah setempat untuk segera melakukan penanggulangan masalah sampah. Teks berikut digunakan untuk mengerjakan soal nomor 27 s.d. 30. Berenang merupakan salah satu olahraga yang cukup populer dan diminati, terlebih manfaat olahraga renang juga cukup banyak bagi kesehatan tubuh dan mental. Salah satu manfaat berenang adalah melatih otot tubuh hingga menghilangkan stres, dan masih banyak lagi. Nah, bagi Anda yang gemar berenang namun belum mengetahui apa manfaat berenang, yuk simak artikel berikut ini. Mengenal Olahraga Renang Renang merupakan salah satu cabang olahraga akuatik, di mana kecepatan gerakan kaki dan tangan menjadi kunci utamanya agar tubuh tetap mengapung. Manfaat berenang cukup beragam, hingga olahraga ini menjadi salah satu olahraga populer di seluruh dunia. Menariknya, olahraga ini dapat dilakukan oleh semua usia, bahkan mulai dari bayi. Anda pasti sering melihat seorang bayi sudah berlatih renang bukan? Berenang juga termasuk olahraga air yang cukup menyegarkan, sehingga sangat cocok dilakukan di musim panas. Salah satu manfaat renang bagi tubuh adalah meningkatkan metabolisme, sehingga membantu tubuh membakar kalori lebih banyak. Sehingga, olahraga ini juga dapat menjadi pilihan bagi Anda yang sedang dalam proses menurunkan berat badan. Manfaat Berenang Bagi Tubuh dan Mental Selain meningkatkan metabolisme, renang diketahui dapat membantu memperbaiki masalah postur tubuh sekaligus melatih ketahanan otot. Namun, tidak hanya sampai disitu, manfaat berenang adalah hal yang tak boleh terlewatkan, karena bukan hanya untuk kesehatan tubuh saja, tetapi juga mental. Pasalnya, renang juga berguna sebagai pengalihan dari stres. Untuk manfaat renang selengkapnya akan dibahas berikut ini."
+        ],
+        "answer": 1,
+        "explanation": "",
+        "passage": "Infografis Sampah Jakarta: setiap hari Jakarta menghasilkan 6.270 ton sampah, setara 25 kali berat paus biru dan dapat menutupi empat lapangan sepak bola. Komposisi sampah per orang per hari: 54% organik, 15% kertas, 14% plastik, 17% kaca/logam/dll. Sebanyak 79% sampah diolah di TPST Bantargebang dan 21% didaur ulang atau tidak terangkut. Sebanyak 65% masyarakat membayar retribusi sampah lebih dari Rp50.000 per bulan; 55% masyarakat tidak memahami ke mana sampah akhirnya dibuang. Dalam pemilahan, 98% memilih kantong kresek dan 2% recycle. Skala rata-rata keinginan masyarakat DKI Jakarta untuk bertanggung jawab atas masalah sampah adalah 7,6 dari 10; ada harapan apabila masyarakat mengelola sampahnya sendiri. Ajakan: mari bersama-sama wujudkan Indonesia Bebas Sampah 2020."
+      },
+      {
         "prompt": "Mengapa orang yang sedang menurunkan berat badan disarank an untuk rutin berolahraga renang?",
         "options": [
           "Karena berenang selama 1 jam dapat membakar lebih dari 700 kalori.",
@@ -1378,6 +1462,20 @@ export const SNBT_BANK: Record<string, Record<string, SnbtQuestion[]>> = {
       }
     ],
     "mengevaluasi bukti": [
+      {
+        "source": "SNBT 2026, Literasi Bahasa Indonesia, nomor 24",
+        "prompt": "Informasi yang tidak tepat berdasarkan infografis di atas adalah ....",
+        "options": [
+          "Produksi sampah di Jakarta setiap hari mencapai 6.270 ton yang setara dengan 25 kali berat paus biru.",
+          "Setiap hari per orang menghasilkan 54% sampah organik.",
+          "Produksi sampah harian Jakarta dapat menutupi empat lapangan sepak bola. nomor 24 s.d. 26. Sumber: nawasis.org",
+          "Metode pengurangan sampah dapat dilakukan dengan memilih produk kemasan yang berumur pakai pendek.",
+          "Plastik, kresek, kertas, kardus, logam, dan kaca merupakan sampah yang sulit membusuk."
+        ],
+        "answer": 3,
+        "explanation": "",
+        "passage": "Infografis Sampah Jakarta: setiap hari Jakarta menghasilkan 6.270 ton sampah, setara 25 kali berat paus biru dan dapat menutupi empat lapangan sepak bola. Komposisi sampah per orang per hari: 54% organik, 15% kertas, 14% plastik, 17% kaca/logam/dll. Sebanyak 79% sampah diolah di TPST Bantargebang dan 21% didaur ulang atau tidak terangkut. Sebanyak 65% masyarakat membayar retribusi sampah lebih dari Rp50.000 per bulan; 55% masyarakat tidak memahami ke mana sampah akhirnya dibuang. Dalam pemilahan, 98% memilih kantong kresek dan 2% recycle. Skala rata-rata keinginan masyarakat DKI Jakarta untuk bertanggung jawab atas masalah sampah adalah 7,6 dari 10; ada harapan apabila masyarakat mengelola sampahnya sendiri. Ajakan: mari bersama-sama wujudkan Indonesia Bebas Sampah 2020."
+      },
       {
         "prompt": "Berikut ini adalah manfaat yang dapat diperoleh dengan rutin berolahraga renang, kecuali ....",
         "options": [
