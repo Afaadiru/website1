@@ -3365,3 +3365,144 @@ html.dark { color-scheme: dark; }
 .dark .download-remove { background: #0f172a; border-color: #334155; color: #cbd5e1; }
 .dark .download-progress { background: #1e293b; }
 .dark .download-error { color: #fca5a5; }
+
+/* =========================================================================
+   LANDING — MOBILE (max-width: 768px)
+   Keterbacaan, target sentuh, dan tanpa overflow horizontal.
+   Desktop (>= 769px) tidak berubah.
+   ========================================================================= */
+.lp-app__mobile { display: none; }
+
+@media (max-width: 768px) {
+  /* Umum: gutter minimal 20px tiap sisi, tidak ada overflow horizontal */
+  .landing { overflow-x: clip; }
+  .lp-wrap { width: min(100% - 2 * max(20px, var(--gut, 24px)), 1280px); }
+  .lp-wrap > * { min-width: 0; }
+
+  /* Header landing di mobile tetap terbaca dan target sentuh aman */
+  .landing .nav:not(.is-open) .nav__actions .btn { font-size: 15px; }
+
+  /* Hero */
+  .lp-hero { min-height: 0; padding: calc(var(--nav) + 40px) 0 56px; }
+  .lp-hero .lp-wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .lp-hero h1 {
+    font-size: clamp(2rem, 8vw, 2.6rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+  .lp-hero__lead { max-width: none; margin-top: 18px; font-size: 16px; line-height: 1.6; }
+  .lp-kicker { font-size: 15px; }
+  .lp-actions { gap: 12px; margin-top: 26px; }
+  .lp-btn,
+  .landing .lp-btn.btn {
+    height: 48px;
+    min-height: 48px;
+    padding-inline: 20px;
+    font-size: 15px;
+  }
+  .lp-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+    font-size: 15px;
+  }
+  .lp-fact { margin-top: 26px; font-size: 15px; }
+
+  /* Kartu soal: di bawah teks, lebar penuh, tidak terpotong */
+  .lp-exam {
+    justify-self: stretch;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 20px;
+  }
+  .lp-exam__top,
+  .lp-exam__foot { font-size: 15px; }
+  .lp-exam__prompt {
+    margin: 20px 0 18px;
+    font-size: clamp(21px, 6.4vw, 26px);
+    overflow-wrap: anywhere;
+  }
+  .lp-exam__options { grid-template-columns: 1fr; }
+  .lp-exam__option { min-height: 48px; font-size: 15px; }
+  .lp-exam__option span { font-size: 15px; }
+  .lp-exam .katex { max-width: 100%; }
+
+  /* Ruang belajar: sembunyikan mockup, tampilkan tiga baris fitur */
+  .lp-app__frame { display: none; }
+  .lp-app__mobile {
+    display: grid;
+    gap: 12px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lp-app__mobile li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .lp-app__mobile-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: var(--accent);
+  }
+
+  /* Cara belajar: vertikal, gap konsisten >= 32px */
+  .lp-steps__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    border-top: 0;
+  }
+  .lp-step {
+    padding: 0;
+    border-top: 0;
+    border-right: 0;
+  }
+  .lp-step:first-child { padding-top: 0; }
+  .lp-step::before,
+  .lp-step::after { display: none !important; content: none !important; }
+  .lp-step__icon { color: var(--accent); }
+  .lp-step__icon svg { width: 28px; height: 28px; }
+
+  /* Judul section */
+  .lp-head { margin-bottom: 28px; }
+  .lp-head h2 { font-size: clamp(30px, 7.4vw, 38px); }
+  .lp-head p { font-size: 16px; }
+
+  /* CTA bawah */
+  .lp-close { padding-top: var(--s-7); }
+  .lp-close__main h2 { font-size: clamp(34px, 9.6vw, 48px); }
+  .lp-close__main p { font-size: 16px; }
+  .lp-social-proof {
+    margin: 16px 0 20px !important;
+    font-size: 15px !important;
+    text-align: center;
+  }
+  .lp-close .lp-cta,
+  .lp-close .btn.lp-cta {
+    width: 100%;
+    height: 52px;
+    min-height: 52px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .lp-close__brand p,
+  .lp-close__foot nav a,
+  .lp-close__legal { font-size: 15px; }
+  .lp-close__legal { flex-direction: column; gap: 6px; }
+}

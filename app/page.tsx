@@ -252,6 +252,20 @@ function AppSection({ mode, onModeChange }: { mode: StudyMode; onModeChange: (mo
         <div className="lp-app__frame">
           <PracticePreview mode={mode} onModeChange={onModeChange} />
         </div>
+        <ul className="lp-app__mobile" aria-label="Fitur ruang belajar">
+          <li>
+            <span className="lp-app__mobile-icon" aria-hidden="true"><BookOpen size={18} strokeWidth={1.75} /></span>
+            Materi ringkas per bab
+          </li>
+          <li>
+            <span className="lp-app__mobile-icon" aria-hidden="true"><PencilLine size={18} strokeWidth={1.75} /></span>
+            Bank soal dengan pembahasan
+          </li>
+          <li>
+            <span className="lp-app__mobile-icon" aria-hidden="true"><Trophy size={18} strokeWidth={1.75} /></span>
+            Tryout bertimer 30 menit
+          </li>
+        </ul>
       </div>
     </section>
   )
