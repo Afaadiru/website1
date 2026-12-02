@@ -16,6 +16,8 @@ export function UserMenu({ className = "hub-account" }: { className?: string }) 
   const { isOnline } = useNetworkStatus()
   const { points, pendingPoints } = useUserPoints()
   const [open, setOpen] = useState(false)
+  const [panelShift, setPanelShift] = useState(0)
+  const [openUp, setOpenUp] = useState(false)
   const [imgFailed, setImgFailed] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -25,6 +27,33 @@ export function UserMenu({ className = "hub-account" }: { className?: string }) 
     setOpen(false)
     if (restoreFocus) buttonRef.current?.focus()
   }, [])
+
+  /**
+   * Panel default-nya `right:0`. Jika sisi kiri panel akan keluar viewport
+   * (mis. tombol ada di sidebar kiri), geser panel secukupnya agar tetap
+   * terlihat utuh di lebar layar berapa pun.
+   */
+  const openMenu = useCallback(() => {
+    const root = rootRef.current
+    if (root && typeof window !== "undefined") {
+      const rect = root.getBoundingClientRect()
+      const margin = 12
+      const width = Math.min(256, window.innerWidth - 32)
+      const leftEdge = rect.right - width
+      const maxLeft = window.innerWidth - width - margin
+      setPanelShift(Math.min(Math.max(margin, leftEdge), maxLeft) - leftEdge)
+      // Tombol di paruh bawah layar: buka panel ke atas agar tetap terlihat.
+      setOpenUp(rect.bottom > window.innerHeight / 2)
+    }
+    setOpen(true)
+  }, [])
+
+  useEffect(() => {
+    if (!open) return
+    const onResize = () => openMenu()
+    window.addEventListener("resize", onResize)
+    return () => window.removeEventListener("resize", onResize)
+  }, [open, openMenu])
 
   useEffect(() => {
     if (!open) return
@@ -91,11 +120,11 @@ export function UserMenu({ className = "hub-account" }: { className?: string }) 
         ref={buttonRef}
         id="user-menu-trigger"
         type="button"
-        onClick={() => (open ? close() : setOpen(true))}
+        onClick={() => (open ? close() : openMenu())}
         onKeyDown={(e) => {
           if (e.key === "ArrowDown" && !open) {
             e.preventDefault()
-            setOpen(true)
+            openMenu()
           }
         }}
         aria-expanded={open}
@@ -138,7 +167,8 @@ export function UserMenu({ className = "hub-account" }: { className?: string }) 
           role="menu"
           aria-labelledby="user-menu-trigger"
           onKeyDown={onPanelKeyDown}
-          className="absolute right-0 z-50 mt-2 w-64 max-w-[calc(100vw-3rem)] rounded-md border border-slate-200 bg-white p-1.5 text-sm text-slate-700 shadow-lg ring-1 ring-black/5 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:ring-white/10"
+          style={panelShift ? { transform: `translateX(${panelShift}px)` } : undefined}
+          className={`absolute right-0 z-50 w-64 max-w-[calc(100vw-2rem)] rounded-md border border-slate-200 bg-white p-1.5 text-sm text-slate-700 shadow-lg ring-1 ring-black/5 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:ring-white/10 ${openUp ? "bottom-full mb-2" : "mt-2"}`}
         >
           {/* Header: nama lengkap + email */}
           <div className="px-3 py-2.5" role="none">
