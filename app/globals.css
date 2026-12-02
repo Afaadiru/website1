@@ -3210,15 +3210,44 @@ html.dark { color-scheme: dark; }
 .learning-filters { grid-template-columns: minmax(0, 1fr) minmax(0, .65fr) minmax(0, 1.4fr); }
 .chapter-list { margin-top: 8px; }
 /* Grup halaman tryout (UTBK / TKA) */
+.chapter-group { margin-top: 32px; }
 .chapter-group__title {
-  margin: 24px 0 16px;
+  margin: 0 0 16px;
   color: var(--hub-ink);
   font-size: clamp(22px, 2.4vw, 30px);
   font-weight: 500;
   letter-spacing: -0.035em;
 }
-.chapter-group--empty { margin-top: 40px; }
-.chapter-group--empty .chapter-group__title { margin-top: 0; }
+.tryout-course-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.tryout-course-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--hub-line);
+  border-radius: 999px;
+  color: var(--hub-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+.tryout-course-links a:hover { border-color: var(--hub-accent); color: var(--hub-ink); }
+.tryout-course-links a[aria-current="true"] {
+  border-color: var(--hub-accent);
+  color: var(--hub-accent);
+  background: #f1f4fb;
+}
+.dark .tryout-course-links a[aria-current="true"] { background: #111c2e; }
+.learning-filters.learning-filters--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* Daftar bab bukan section layar penuh: lewati ritme global main > section. */
 .hub-main > section.chapter-list,
 .hub-main > div.chapter-list,

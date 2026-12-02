@@ -6,6 +6,7 @@ import { chaptersFor, courses } from "@/lib/catalog"
 import { dbGetAllSafe, type ProgressRecord } from "@/lib/db"
 import {
   SECTION_COPY,
+  TRYOUT_CHAPTERS,
   curriculumNote,
   defaultFilters,
   detailHref,
@@ -22,22 +23,27 @@ import { curricula, levels } from "@/lib/catalog"
 export function ChapterList({
   section,
   initialFilters,
-  groupTitle,
+  courseIds,
+  showHeader = true,
+  showCourseSelect = true,
 }: {
   section: Section
   initialFilters: Filters
-  groupTitle?: string
+  courseIds?: readonly string[]
+  showHeader?: boolean
+  showCourseSelect?: boolean
 }) {
   const copy = SECTION_COPY[section]
+  const allowedCourses = courseIds ? courses.filter((course) => courseIds.includes(course.id)) : courses
   const [filters, setFilters] = useState<Filters>(initialFilters)
   const [progress, setProgress] = useState<Record<string, boolean>>({})
   const [progressReady, setProgressReady] = useState(false)
   const [storageError, setStorageError] = useState<string | null>(null)
 
   const applyFilters = useCallback(
-    (next: Filters, syncUrl: boolean) => {
+    (next: Filters, syncUrl: boolean, persist = true) => {
       setFilters(next)
-      saveLastFilters(section, next)
+      if (persist) saveLastFilters(section, next)
       if (syncUrl && typeof window !== "undefined") {
         window.history.replaceState(lineState(), "", `/${section}${filtersToSearch(next)}`)
       }
@@ -48,11 +54,22 @@ export function ChapterList({
   useEffect(() => {
     if (typeof window === "undefined") return
     const fromWindow = parseListFilters(window.location.search)
-    applyFilters(fromWindow, false)
+    // Daftar yang dibatasi (mis. grup UTBK/TKA) mengabaikan mapel milik grup lain.
+    const fallbackId = courseIds?.[0]
+    const next =
+      courseIds && fallbackId && !courseIds.includes(fromWindow.courseId)
+        ? {
+            ...fromWindow,
+            courseId: fallbackId,
+            level: isUtbkCourse(fallbackId) ? "UTBK" : fromWindow.level === "UTBK" ? "X" : fromWindow.level,
+          }
+        : fromWindow
+    // Jangan menulis sessionStorage saat mount: dua daftar grup tidak boleh saling menimpa.
+    applyFilters(next, false, false)
     const onPopState = () => applyFilters(parseListFilters(window.location.search), false)
     window.addEventListener("popstate", onPopState)
     return () => window.removeEventListener("popstate", onPopState)
-  }, [applyFilters])
+  }, [applyFilters, courseIds])
 
   useEffect(() => {
     let active = true
@@ -75,9 +92,10 @@ export function ChapterList({
   }, [])
 
   const utbk = isUtbkCourse(filters.courseId)
+  const limitedChapters = section === "tryout" ? TRYOUT_CHAPTERS[filters.courseId] : undefined
   const chapterList = useMemo(
-    () => chaptersFor(filters.courseId, utbk ? "X" : filters.level),
-    [filters.courseId, filters.level, utbk]
+    () => limitedChapters ?? chaptersFor(filters.courseId, utbk ? "X" : filters.level),
+    [limitedChapters, filters.courseId, filters.level, utbk]
   )
   const courseName = courses.find((course) => course.id === filters.courseId)?.name ?? ""
 
@@ -100,15 +118,21 @@ export function ChapterList({
 
   return (
     <>
-      <div className="hub-eyebrow">
-        Ruang belajar <span>·</span> {utbk ? "Persiapan UTBK–SNBT" : `Kelas ${filters.level}`}
-      </div>
-      <h1>{copy.title}</h1>
-      <p className="hub-lead">{copy.subtitle}</p>
+      {showHeader && (
+        <>
+          <div className="hub-eyebrow">
+            Ruang belajar <span>·</span> {utbk ? "Persiapan UTBK–SNBT" : `Kelas ${filters.level}`}
+          </div>
+          <h1>{copy.title}</h1>
+          <p className="hub-lead">{copy.subtitle}</p>
+        </>
+      )}
 
-      {groupTitle && <h2 className="chapter-group__title">{groupTitle}</h2>}
-
-      <div className="hub-filters learning-filters" role="group" aria-label="Filter bab">
+      <div
+        className={`hub-filters learning-filters${showCourseSelect ? "" : " learning-filters--two"}`}
+        role="group"
+        aria-label="Filter bab"
+      >
         <label>
           Kurikulum
           <select value={filters.curriculum} onChange={(event) => updateCurriculum(event.target.value)}>
@@ -131,16 +155,18 @@ export function ChapterList({
             </select>
           </label>
         )}
-        <label>
-          Pelajaran
-          <select value={filters.courseId} onChange={(event) => updateCourse(event.target.value)}>
-            {courses.map((course) => (
-              <option key={course.id} value={course.id}>
-                {course.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        {showCourseSelect && (
+          <label>
+            Pelajaran
+            <select value={filters.courseId} onChange={(event) => updateCourse(event.target.value)}>
+              {allowedCourses.map((course) => (
+                <option key={course.id} value={course.id}>
+                  {course.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
       </div>
 
       <section className="chapter-list" aria-label={copy.listLabel}>

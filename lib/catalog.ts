@@ -9,7 +9,7 @@ export const courses: Course[] = [
   { id: "ppu", name: "Pengetahuan dan Pemahaman Umum (UTBK)", chapters: ["Makna kata dan relasi", "Ide pokok dan simpulan", "Informasi tersurat dan tersirat", "Kohesi dan koherensi"] },
   { id: "pbm", name: "Pemahaman Bacaan dan Menulis (UTBK)", chapters: ["Kalimat efektif", "Ejaan dan tanda baca", "Kepaduan paragraf", "Perbaikan dan penyuntingan"] },
   { id: "pk", name: "Pengetahuan Kuantitatif (UTBK)", chapters: ["Bilangan dan operasi", "Aljabar", "Rasio dan proporsi", "Geometri", "Statistika dan peluang"] },
-  { id: "lit-id", name: "Literasi Bahasa Indonesia (UTBK)", chapters: ["Memahami teks informatif", "Menganalisis argumen", "Mengevaluasi bukti", "Membandingkan dua teks"] },
+  { id: "lit-id", name: "Literasi Bahasa Indonesia (UTBK)", chapters: ["Memahami teks informatif", "Menganalisis argumen", "Mengevaluasi bukti", "Membandingkan dua teks", "Teks laporan hasil observasi", "Teks eksposisi dan argumentasi", "Anekdot dan kritik sosial", "Teks prosedur", "Teks eksplanasi", "Ceramah dan editorial"] },
   { id: "lit-en", name: "Literasi Bahasa Inggris (UTBK)", chapters: ["Gagasan utama dan detail", "Inference and reference", "Purpose, tone and structure", "Evidence and comparison"] },
   { id: "pm", name: "Penalaran Matematika (UTBK)", chapters: ["Pemodelan matematika", "Penalaran aljabar", "Geometri kontekstual", "Data dan ketidakpastian"] },
 ]

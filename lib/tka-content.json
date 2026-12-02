@@ -94,8 +94,118 @@
       ]
     },
     "bindo": {
-      "label": "Bahasa Indonesia (Kelas XI dan XII)",
+      "label": "Bahasa Indonesia (Kelas X–XII)",
       "topics": [
+        {
+          "title": "Teks laporan hasil observasi",
+          "summary": "Teks yang menyajikan informasi tentang objek atau fenomena berdasarkan pengamatan sistematis dan fakta, bukan pendapat pribadi.",
+          "points": [
+            "Struktur: pernyataan umum/klasifikasi, deskripsi bagian, lalu deskripsi manfaat atau simpulan.",
+            "Bersifat faktual, objektif, sistematis, dan informatif.",
+            "Gunakan nomina, istilah teknis, kalimat definisi/deskripsi, dan verba relasional (adalah, merupakan, memiliki).",
+            "Contoh: laporan tanaman mangga dari klasifikasi, ciri akar sampai buah, hingga manfaatnya."
+          ]
+        },
+        {
+          "title": "Teks eksposisi dan argumentasi",
+          "summary": "Teks yang memaparkan gagasan atau pendapat disertai alasan, fakta, data, dan contoh agar pembaca memahami atau meyakini suatu isu.",
+          "points": [
+            "Struktur: tesis/pernyataan pendapat, rangkaian argumentasi, penegasan ulang.",
+            "Bedakan klaim, alasan, dan bukti; bukti harus relevan dan akurat.",
+            "Ciri bahasa: konjungsi sebab-akibat dan pertentangan, kata pendapat seperti menurut penulis atau sebaiknya.",
+            "Contoh: tesis pengurangan plastik sekali pakai didukung dampak lingkungan dan contoh kebijakan."
+          ]
+        },
+        {
+          "title": "Anekdot dan kritik sosial",
+          "summary": "Cerita singkat berunsur humor, ironi, atau kejutan yang menyampaikan sindiran atau kritik terhadap keadaan sosial.",
+          "points": [
+            "Struktur: abstraksi (opsional), orientasi, krisis, reaksi, koda (opsional).",
+            "Humor dan kejutan menjadi alat kritik; pesan dapat tersirat.",
+            "Ciri bahasa: kalimat langsung, konjungsi waktu, kata kerja tindakan, dan pertanyaan retoris.",
+            "Contoh: warga yang dipindah antarloket tanpa penjelasan mengkritik pelayanan publik yang tidak efektif."
+          ]
+        },
+        {
+          "title": "Hikayat dan cerpen",
+          "summary": "Hikayat adalah prosa lama bernuansa kerajaan dan keajaiban; cerpen adalah prosa fiksi singkat yang berfokus pada satu konflik.",
+          "points": [
+            "Unsur intrinsik: tema, tokoh dan penokohan, alur, latar, sudut pandang, amanat, gaya bahasa.",
+            "Hikayat memakai bahasa Melayu klasik (hatta, syahdan) dan sering anonim.",
+            "Cerpen lebih dekat dengan kehidupan sehari-hari dan ruang ceritanya terbatas.",
+            "Bandingkan latar budaya, bahasa, konflik, dan nilai kedua bentuk."
+          ]
+        },
+        {
+          "title": "Teks negosiasi",
+          "summary": "Teks komunikasi antara dua pihak atau lebih dengan kepentingan berbeda untuk mencapai kesepakatan yang dapat diterima.",
+          "points": [
+            "Struktur: orientasi, pengajuan, penawaran, persetujuan, penutup.",
+            "Mengutamakan komunikasi dua arah dan solusi yang realistis.",
+            "Ciri bahasa: kalimat persuasif, interogatif, dan deklaratif; kata santun seperti bolehkah atau bagaimana jika.",
+            "Contoh: negosiasi jadwal piket dengan saling bertukar alasan hingga mencapai kesepakatan."
+          ]
+        },
+        {
+          "title": "Biografi dan keteladanan",
+          "summary": "Teks yang menceritakan riwayat hidup tokoh berdasarkan fakta dan menyoroti nilai atau sikap yang dapat diteladani.",
+          "points": [
+            "Struktur: orientasi, rangkaian peristiwa penting, reorientasi (opsional).",
+            "Berbeda dari autobiografi karena ditulis oleh orang lain.",
+            "Ciri bahasa: kata ganti orang ketiga, verba tindakan, konjungsi temporal, dan keterangan waktu/tempat.",
+            "Nilai keteladanan harus didukung peristiwa, bukan hanya disebutkan."
+          ]
+        },
+        {
+          "title": "Teks prosedur",
+          "summary": "Teks yang menjelaskan cara melakukan atau membuat sesuatu melalui tahapan yang tersusun dan dapat diikuti.",
+          "points": [
+            "Struktur: judul, tujuan, alat dan bahan, langkah-langkah, penutup.",
+            "Instruksi harus jelas, spesifik, dan tidak menimbulkan tafsir ganda.",
+            "Ciri bahasa: kalimat imperatif, verba material, konjungsi temporal, dan kata peringatan.",
+            "Contoh: prosedur membuat teh dari memanaskan air hingga menyajikan."
+          ]
+        },
+        {
+          "title": "Teks eksplanasi",
+          "summary": "Teks yang menjelaskan proses dan hubungan sebab-akibat terjadinya fenomena alam, sosial, atau ilmu pengetahuan.",
+          "points": [
+            "Struktur: pernyataan umum, deretan penjelas, interpretasi/penutup (opsional).",
+            "Fokus pada bagaimana dan mengapa suatu fenomena terjadi, bukan instruksi melakukan sesuatu.",
+            "Ciri bahasa: konjungsi kausalitas dan kronologis, istilah teknis, kata kerja material/relasional.",
+            "Contoh: proses hujan dari penguapan, kondensasi, hingga titik air jatuh."
+          ]
+        },
+        {
+          "title": "Ceramah dan editorial",
+          "summary": "Ceramah menyampaikan gagasan atau nasihat secara lisan; editorial menyatakan sikap resmi redaksi terhadap isu aktual.",
+          "points": [
+            "Ceramah: pembukaan, isi, penutup; dapat bersifat informatif, persuasif, atau rekreatif.",
+            "Editorial: pengenalan isu, argumentasi, penegasan atau rekomendasi.",
+            "Ciri bahasa: sapaan, kata ajakan, konjungsi argumentatif, dan bahasa formal untuk editorial.",
+            "Contoh: ceramah kedisiplinan mengajak mengatur waktu; editorial kemacetan menilai kebijakan transportasi."
+          ]
+        },
+        {
+          "title": "Proposal dan karya ilmiah",
+          "summary": "Proposal merencanakan kegiatan atau penelitian; karya ilmiah membahas masalah secara sistematis dengan metode, data, dan sumber.",
+          "points": [
+            "Proposal kegiatan: latar belakang, tujuan, bentuk kegiatan, sasaran, waktu/tempat, anggaran.",
+            "Proposal penelitian: rumusan masalah, tujuan, manfaat, teori, metode, dan jadwal.",
+            "Karya ilmiah: pendahuluan, tinjauan pustaka, metode, hasil dan pembahasan, simpulan, daftar pustaka.",
+            "Gunakan bahasa objektif dan sumber yang dapat dipertanggungjawabkan; hindari klaim tanpa bukti."
+          ]
+        },
+        {
+          "title": "Drama dan apresiasi sastra",
+          "summary": "Drama menggambarkan kehidupan melalui dialog dan tindakan untuk dipentaskan; apresiasi sastra menilai karya berdasarkan unsur dan alasan yang jelas.",
+          "points": [
+            "Unsur: prolog (opsional), dialog, petunjuk laku/kramagung, epilog (opsional), serta unsur intrinsik cerita.",
+            "Konflik dan dialog menjadi penggerak cerita, bukan narasi panjang.",
+            "Apresiasi menyebut alasan berbasis unsur karya, bukan sekadar suka atau tidak suka.",
+            "Contoh: drama persahabatan yang konfliknya terungkap melalui dialog dan perubahan sikap tokoh."
+          ]
+        },
         {
           "title": "Surat Lamaran Kerja",
           "summary": "Teks surat resmi perorangan yang memuat permohonan pekerjaan secara sistematis, santun, dan sesuai kaidah bahasa baku.",

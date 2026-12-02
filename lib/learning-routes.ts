@@ -1,6 +1,15 @@
 import { chaptersFor, courses, curricula, levels } from "@/lib/catalog"
 
 export const UTBK_COURSES = ["pu", "ppu", "pbm", "pk", "lit-id", "lit-en", "pm"] as const
+export const TKA_COURSES = ["mtk", "bindo", "bing"] as const
+
+/**
+ * Batas bab tryout per mapel. Bahasa Indonesia hanya memakai topik kelas XI
+ * sesuai pemetaan konten; mapel lain tidak dibatasi.
+ */
+export const TRYOUT_CHAPTERS: Record<string, readonly string[]> = {
+  bindo: ["Teks prosedur", "Teks eksplanasi", "Ceramah dan editorial", "Proposal dan karya ilmiah", "Drama dan apresiasi sastra"],
+}
 export type Section = "materi" | "diktat" | "bank-soal" | "tryout"
 
 export type Filters = {

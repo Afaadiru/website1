@@ -97,6 +97,42 @@ function languageLesson(courseId: string, chapter: string): Omit<LearningLesson,
   return { objective: `Read ${chapter.toLowerCase()} for purpose, organization, and evidence.`, explanation: "Reading well means identifying what the text says, how its parts work together, and which details support an interpretation. Context helps resolve unfamiliar vocabulary, but a plausible guess still needs textual evidence.", points: ["Locate the main claim or purpose.", "Use nearby sentences to infer the meaning of a word.", "Support an answer with a detail from the passage."], example: "When a pronoun such as ‘they’ appears, trace it to the nearest noun phrase that agrees in number and meaning." }
 }
 
+const LIT_ID_TOPICS = new Set([
+  "teks laporan hasil observasi",
+  "teks eksposisi dan argumentasi",
+  "anekdot dan kritik sosial",
+  "teks prosedur",
+  "teks eksplanasi",
+  "ceramah dan editorial",
+])
+
+const litIdExamples: Record<string, string> = {
+  "teks laporan hasil observasi":
+    "Laporan tanaman mangga dimulai dari klasifikasi, lalu mendeskripsikan akar sampai buah, kemudian manfaatnya.",
+  "teks eksposisi dan argumentasi":
+    "Tesis pengurangan plastik sekali pakai didukung data dampak lingkungan dan contoh kebijakan, lalu ditegaskan ulang.",
+  "anekdot dan kritik sosial":
+    "Warga yang dipindah antarloket tanpa penjelasan menjadi sindiran terhadap pelayanan publik yang tidak efektif.",
+  "teks prosedur": "Prosedur membuat teh memuat tujuan, bahan, dan langkah berurutan hingga disajikan.",
+  "teks eksplanasi": "Proses hujan dijelaskan dari penguapan dan kondensasi hingga titik air jatuh.",
+  "ceramah dan editorial":
+    "Ceramah kedisiplinan mengajak mengatur waktu; editorial kemacetan menilai kebijakan transportasi.",
+}
+
+/** Materi UTBK lit-id untuk topik Bahasa Indonesia yang dipetakan dari konten SMA. */
+function litIdTopicLesson(chapter: string): Omit<LearningLesson, "source"> | null {
+  const key = chapter.trim().toLowerCase()
+  if (!LIT_ID_TOPICS.has(key)) return null
+  const topic = tkaContent.courses.bindo.topics.find((item) => item.title.trim().toLowerCase() === key)
+  if (!topic) return null
+  return {
+    objective: topic.summary,
+    explanation: topic.summary,
+    points: topic.points,
+    example: litIdExamples[key] ?? "Gunakan struktur dan ciri kebahasaan untuk menganalisis contoh teks.",
+  }
+}
+
 export function getLesson(curriculum: string, courseId: string, chapter: string): LearningLesson {
   const base = courseId === "mtk" ? mathLesson(chapter) : ["pu", "ppu", "pbm", "pk", "lit-id", "lit-en", "pm"].includes(courseId) ? utbkLesson(courseId, chapter) : languageLesson(courseId, chapter)
   const source = courseId.startsWith("lit-") || ["pu", "ppu", "pbm", "pk", "pm"].includes(courseId)
@@ -146,6 +182,11 @@ function utbkLesson(courseId: string, chapter: string): Omit<LearningLesson, "so
     "lit-en": { objective: "Reading and evaluating English texts by tracing claims, evidence, purpose, and context.", explanation: "English literacy asks readers to understand and assess written information across contexts. A defensible answer follows the passage and distinguishes what it states from what it merely suggests.", points: ["Locate the claim and the evidence offered for it.", "Use context to infer vocabulary and pronoun reference.", "Limit conclusions to the population, time, and conditions described."], example: "A survey of one class can describe that class; it does not by itself establish what every student thinks." },
     pm: { objective: "Menerjemahkan situasi nyata ke model matematika, menyelesaikan model, lalu menafsirkan hasilnya.", explanation: "Penalaran Matematika menguji pemilihan model dan interpretasi, bukan sekadar hitung cepat. Definisikan variabel, nyatakan asumsi, selesaikan model, dan cek satuan serta batas konteks.", points: ["Pilih informasi yang relevan dan abaikan rincian yang tidak diperlukan.", "Representasikan hubungan dengan tabel, diagram, persamaan, atau peluang.", "Tafsirkan kembali hasil ke situasi awal dan periksa kewajarannya."], example: "Jika biaya sewa sepeda Rp10.000 ditambah Rp5.000 per jam, biaya untuk h jam ialah 10.000+5.000h rupiah.", formula: "B(h)=10.000+5.000h" },
   }
+  if (courseId === "lit-id") {
+    const topicLesson = litIdTopicLesson(chapter)
+    if (topicLesson) return topicLesson
+  }
+
   const lesson = lessons[courseId]
   const base = lesson
     ? { ...lesson, explanation: `${lesson.explanation} Fokus bab: ${chapter.toLowerCase()}.` }
