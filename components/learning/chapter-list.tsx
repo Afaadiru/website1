@@ -22,9 +22,11 @@ import { curricula, levels } from "@/lib/catalog"
 export function ChapterList({
   section,
   initialFilters,
+  groupTitle,
 }: {
   section: Section
   initialFilters: Filters
+  groupTitle?: string
 }) {
   const copy = SECTION_COPY[section]
   const [filters, setFilters] = useState<Filters>(initialFilters)
@@ -103,6 +105,8 @@ export function ChapterList({
       </div>
       <h1>{copy.title}</h1>
       <p className="hub-lead">{copy.subtitle}</p>
+
+      {groupTitle && <h2 className="chapter-group__title">{groupTitle}</h2>}
 
       <div className="hub-filters learning-filters" role="group" aria-label="Filter bab">
         <label>

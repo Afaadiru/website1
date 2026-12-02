@@ -3209,9 +3209,20 @@ html.dark { color-scheme: dark; }
    ========================================================================= */
 .learning-filters { grid-template-columns: minmax(0, 1fr) minmax(0, .65fr) minmax(0, 1.4fr); }
 .chapter-list { margin-top: 8px; }
+/* Grup halaman tryout (UTBK / TKA) */
+.chapter-group__title {
+  margin: 24px 0 16px;
+  color: var(--hub-ink);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+.chapter-group--empty { margin-top: 40px; }
+.chapter-group--empty .chapter-group__title { margin-top: 0; }
 /* Daftar bab bukan section layar penuh: lewati ritme global main > section. */
 .hub-main > section.chapter-list,
-.hub-main > div.chapter-list {
+.hub-main > div.chapter-list,
+.hub-main > section.chapter-group {
   height: auto;
   min-height: 0;
   padding-top: 0;
@@ -3264,6 +3275,51 @@ html.dark { color-scheme: dark; }
 .reading-column .lesson-points { font-size: 16px; }
 .reading-column .video-card b { font-size: 14px; }
 .reading-column .video-card small { font-size: 13px; }
+
+/* Video pembelajaran di halaman Materi (embed youtube-nocookie) */
+.lesson-video { margin-top: 28px; }
+.reading-column .lesson-video__heading {
+  margin: 0 0 12px;
+  color: var(--hub-ink);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.lesson-video__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--hub-line);
+  border-radius: var(--r-md);
+  background: #000;
+}
+.lesson-video__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.reading-column .lesson-video__title {
+  margin: 10px 0 0;
+  color: var(--hub-ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Materi TKA (muncul hanya jika lesson.tka tersedia) */
+.lesson-tka { margin-top: 28px; min-width: 0; }
+.lesson-tka .concept-card { min-width: 0; }
+.lesson-tka .lesson-points li { min-width: 0; overflow-x: auto; }
+.reading-column .lesson-tka__heading {
+  margin: 0 0 12px;
+  color: var(--hub-ink);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
 
 /* Bank soal */
 .bank-soal-main { width: min(100%, 800px); margin: 0 auto; }

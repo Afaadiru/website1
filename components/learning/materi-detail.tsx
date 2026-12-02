@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { ArrowLeft, ArrowRight, Award } from "lucide-react"
+import katex from "katex"
 import { curricula } from "@/lib/catalog"
 import { getLesson } from "@/lib/learning-content"
 import { makeQuestions } from "@/lib/catalog"
@@ -20,6 +21,27 @@ import {
 } from "@/lib/learning-routes"
 
 const SECTION: Section = "materi"
+
+/** Render teks TKA yang memuat rumus inline $...$ dengan KaTeX. */
+function TkaText({ text }: { text: string }) {
+  const parts = text.split(/\$([^$]+)\$/g)
+  return (
+    <>
+      {parts.map((part, index) =>
+        index % 2 ? (
+          <span
+            key={index}
+            dangerouslySetInnerHTML={{
+              __html: katex.renderToString(part, { throwOnError: false, output: "htmlAndMathml" }),
+            }}
+          />
+        ) : (
+          <span key={index}>{part}</span>
+        )
+      )}
+    </>
+  )
+}
 
 export function MateriDetail() {
   const { ready, context } = useDetailContext(SECTION)
@@ -219,6 +241,46 @@ export function MateriDetail() {
             </div>
           )}
         </div>
+
+        {lesson.video && (
+          <section className="lesson-video" aria-labelledby="lesson-video-title">
+            <h2 id="lesson-video-title" className="lesson-video__heading">
+              Video pembelajaran
+            </h2>
+            <div className="lesson-video__frame">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${lesson.video.youtubeId}`}
+                title={lesson.video.title}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+            <p className="lesson-video__title">{lesson.video.title}</p>
+          </section>
+        )}
+
+        {lesson.tka && (
+          <section className="lesson-tka" aria-labelledby="lesson-tka-title">
+            <h2 id="lesson-tka-title" className="lesson-tka__heading">
+              Materi TKA
+            </h2>
+            <div className="concept-card">
+              <span className="card-label">{lesson.tka.title}</span>
+              <p>
+                <TkaText text={lesson.tka.summary} />
+              </p>
+              <ul className="lesson-points">
+                {lesson.tka.points.map((point, index) => (
+                  <li key={index}>
+                    <TkaText text={point} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         <div className="hub-note">
           <div className="hub-note__head">

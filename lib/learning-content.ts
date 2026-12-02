@@ -1,9 +1,38 @@
+import tkaContent from "@/lib/tka-content.json"
+
+export type TkaMaterial = {
+  title: string
+  summary: string
+  points: string[]
+}
+
+type TkaContentFile = { courses: Record<string, { topics: TkaMaterial[] }> }
+
+/** Materi TKA dari lib/tka-content.json, dikunci per courseId + judul bab. */
+const tkaByCourseChapter: Record<string, Record<string, TkaMaterial>> = (() => {
+  const map: Record<string, Record<string, TkaMaterial>> = {}
+  for (const [courseId, course] of Object.entries((tkaContent as TkaContentFile).courses)) {
+    const topics: Record<string, TkaMaterial> = {}
+    for (const topic of course.topics) {
+      topics[topic.title.trim().toLowerCase()] = {
+        title: topic.title,
+        summary: topic.summary,
+        points: topic.points,
+      }
+    }
+    map[courseId] = topics
+  }
+  return map
+})()
+
 export type LearningLesson = {
   objective: string
   explanation: string
   points: string[]
   example: string
   formula?: string
+  video?: { title: string; youtubeId: string }
+  tka?: TkaMaterial
   source: { label: string; href: string }
 }
 
@@ -75,10 +104,39 @@ export function getLesson(curriculum: string, courseId: string, chapter: string)
     : curriculum === "Kurikulum 2013"
       ? curriculumSources.K13.default
       : curriculumSources.Merdeka[courseId as "mtk" | "bindo" | "bing"] ?? curriculumSources.K13.default
-  return { ...base, source }
+  const tka = tkaByCourseChapter[courseId]?.[chapter.trim().toLowerCase()]
+  return tka ? { ...base, source, tka } : { ...base, source }
 }
 
 function utbkLesson(courseId: string, chapter: string): Omit<LearningLesson, "source"> {
+  // Video per bab (kunci memakai nama bab huruf kecil agar cocok dengan katalog).
+  const videos: Record<string, Record<string, { title: string; youtubeId: string }>> = {
+    pu: {
+      "penalaran induktif": { title: "Penalaran Induktif", youtubeId: "kkhtKqc0Qao" },
+      "penalaran deduktif": { title: "Penalaran Deduktif", youtubeId: "sMYlvkg_Wl4" },
+      "penalaran kuantitatif": { title: "Penalaran Kuantitatif", youtubeId: "F8y8a6nRnO0" },
+    },
+    ppu: {
+      "makna kata dan relasi": { title: "Makna Kata dan Relasi", youtubeId: "wS1qdWb4lNc" },
+      "ide pokok dan simpulan": { title: "Ide Pokok dan Simpulan", youtubeId: "C1_29KxV7SI" },
+      "informasi tersurat dan tersirat": { title: "Informasi Tersurat dan Tersirat", youtubeId: "479J3b5-gTI" },
+      "kohesi dan koherensi": { title: "Kohesi dan Koherensi", youtubeId: "kReVh98_yLE" },
+    },
+    pbm: {
+      "kalimat efektif": { title: "Kalimat Efektif", youtubeId: "MSCNEGjb5zE" },
+      "ejaan dan tanda baca": { title: "Ejaan dan Tanda Baca", youtubeId: "mogAO0SVvNM" },
+      "kepaduan paragraf": { title: "Kepaduan Paragraf", youtubeId: "z9tnhPEDSNE" },
+      "perbaikan dan penyuntingan": { title: "Perbaikan dan Penyuntingan", youtubeId: "HCTjKx23r_E" },
+    },
+    pk: {
+      "bilangan dan operasi": { title: "Bilangan dan Operasi", youtubeId: "wqrsZIG_Rlo" },
+      aljabar: { title: "Aljabar", youtubeId: "kb-yp_JdfH4" },
+      "rasio dan proporsi": { title: "Rasio dan Proporsi", youtubeId: "bwPsvJeFPa0" },
+      geometri: { title: "Geometri", youtubeId: "elG-U__wG7g" },
+      "statistika dan peluang": { title: "Statistika dan Peluang", youtubeId: "MCvRs3eaobA" },
+    },
+  }
+
   const lessons: Record<string, Omit<LearningLesson, "source">> = {
     pu: { objective: "Menarik kesimpulan dan menguji pola atau hubungan berdasarkan informasi yang diberikan.", explanation: "Penalaran umum menilai bagaimana peserta mengolah aturan dan bukti. Untuk soal induktif, cari pola yang konsisten pada contoh; untuk deduktif, gunakan premis tanpa menambahkan asumsi di luar premis.", points: ["Pisahkan premis, aturan, dan simpulan.", "Uji apakah simpulan wajib benar atau hanya mungkin benar.", "Pada pola bilangan, bandingkan selisih atau rasio beberapa suku."], example: "Premis: semua anggota klub membaca. Rani anggota klub. Maka Rani membaca. Simpulan ini valid karena mengikuti premis." },
     ppu: { objective: "Memahami makna, hubungan gagasan, dan informasi tersirat dalam konteks bacaan.", explanation: "Pengetahuan dan Pemahaman Umum menguji pemahaman kata serta hubungan antaride. Makna kata ditentukan konteks; simpulan harus tetap dibatasi oleh informasi yang tersedia.", points: ["Periksa kata sebelum dan sesudah istilah yang ditanyakan.", "Kenali hubungan sebab, pertentangan, contoh, dan penegasan.", "Jangan menganggap pengetahuan luar sebagai bukti yang tertulis."], example: "Dalam ‘upaya itu belum membuahkan hasil’, kata ‘membuahkan’ berarti menghasilkan, bukan berkaitan dengan buah secara harfiah." },
@@ -89,6 +147,10 @@ function utbkLesson(courseId: string, chapter: string): Omit<LearningLesson, "so
     pm: { objective: "Menerjemahkan situasi nyata ke model matematika, menyelesaikan model, lalu menafsirkan hasilnya.", explanation: "Penalaran Matematika menguji pemilihan model dan interpretasi, bukan sekadar hitung cepat. Definisikan variabel, nyatakan asumsi, selesaikan model, dan cek satuan serta batas konteks.", points: ["Pilih informasi yang relevan dan abaikan rincian yang tidak diperlukan.", "Representasikan hubungan dengan tabel, diagram, persamaan, atau peluang.", "Tafsirkan kembali hasil ke situasi awal dan periksa kewajarannya."], example: "Jika biaya sewa sepeda Rp10.000 ditambah Rp5.000 per jam, biaya untuk h jam ialah 10.000+5.000h rupiah.", formula: "B(h)=10.000+5.000h" },
   }
   const lesson = lessons[courseId]
-  return lesson ? { ...lesson, explanation: `${lesson.explanation} Fokus bab: ${chapter.toLowerCase()}.` } : { objective: `Menganalisis ${chapter.toLowerCase()} sesuai kerangka UTBK–SNBT.`, explanation: "Gunakan informasi pada soal sebagai bukti dan nyatakan batas simpulan secara tepat.", points: ["Tandai informasi yang relevan.", "Pilih aturan atau bukti yang tepat.", "Periksa kembali apakah simpulan mengikuti informasi."], example: "Tuliskan langkah penalaran agar asumsi yang dipakai mudah diperiksa." }
+  const base = lesson
+    ? { ...lesson, explanation: `${lesson.explanation} Fokus bab: ${chapter.toLowerCase()}.` }
+    : { objective: `Menganalisis ${chapter.toLowerCase()} sesuai kerangka UTBK–SNBT.`, explanation: "Gunakan informasi pada soal sebagai bukti dan nyatakan batas simpulan secara tepat.", points: ["Tandai informasi yang relevan.", "Pilih aturan atau bukti yang tepat.", "Periksa kembali apakah simpulan mengikuti informasi."], example: "Tuliskan langkah penalaran agar asumsi yang dipakai mudah diperiksa." }
+  const video = videos[courseId]?.[chapter.trim().toLowerCase()]
+  return video ? { ...base, video } : base
 }
 
